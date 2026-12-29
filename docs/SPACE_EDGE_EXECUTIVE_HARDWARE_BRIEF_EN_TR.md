@@ -15,7 +15,7 @@ Modern orbital wildfire satellites (e.g., 6U/8U LEO CubeSats running edge CNNs o
 2. **Partial Sensor Bus Failure (`50%` Channel / Band Dropout) & Rotor EMI:** Missing spectral bands or dead IMU/actuator channels corrupt standard convolutional filters.
 3. **Radiation-Induced SRAM Single-Event Upsets (SEU):** Megabyte- or tens-of-kilobyte FP32 weight memories suffer catastrophic collapse (`70-90%` failure rate at `BER = 1e-3`) under LEO proton/heavy-ion bit flips.
 
-Across **four verified engineering sprints** spanning **three real aerospace datasets** (`2,466` Sentinel-2/5P wildfire tiles in `Sen2Fire`, `1,255` real PX4 flights in `UAV-SEAD`, and `107` real 27-gram Crazyflie 2.1 flights in `NanoBench`), we benchmarked a **three-track architecture** from Python all the way to **zero-malloc bare-metal C99** and **real Yosys 0.33 silicon synthesis on a $5 Lattice `iCE40UP5K` FPGA**.
+Across **five verified engineering sprints** spanning **four real aerospace benchmarks** (`2,466` Sentinel-2/5P wildfire tiles in `Sen2Fire`, `1,255` real PX4 flights in `UAV-SEAD`, `107` real 27-gram Crazyflie 2.1 flights in `NanoBench`, and `333` multi-day 23-channel `WildfireSpreadTS` 2D+Time wildfire & atmospheric cubes across 2018-2021), we benchmarked a **three-track architecture** from Python all the way to **zero-malloc bare-metal C99** and **real Yosys 0.33 silicon synthesis on a $5 Lattice `iCE40UP5K` FPGA**.
 
 ### Verified End-to-End Hardware & Aerospace Scorecard
 
@@ -24,6 +24,7 @@ Across **four verified engineering sprints** spanning **three real aerospace dat
 | **Sprint 1: `Sen2Fire` Stress AUROC (`R1-R4`)** | `0.705` (`238.4 KB`) | `0.663` (`224 B`) | **`0.725`** (`296 B`) | `0.699` (`24 B`, `#1` AP `6/6`) | Tier B `0.725` + Tier A reflex |
 | **Sprint 2A: `UAV-SEAD` Stress AUROC (`R1-R4`)** | `0.615` (`63.7 KB`) | `0.626` (`292 B`) | **`0.640`** (`364 B`, `R1 P=1.00`) | `0.623` (`24 B`, `#1` EMI F1) | Tier B `0.640` + Tier A reflex |
 | **Sprint 2B: `NanoBench` Stress AUROC (`R1-R4`)** | `0.809` (`66.4 KB`) | `0.844` (`348 B`) | **`0.958`** (`420 B`, **4/4 `P=1.00`**) | `0.789` (`24 B`, `#1` EMI `0.946`) | Tier B `0.958` + Tier A reflex |
+| **Sprint 5: `WildfireSpreadTS` 2D+Time Stress (`Full / Frontier AP`)** | `0.251 / 0.157` (`247.2 KB` U-Net, `100%` SEU col.) | `0.411 / 0.212` (`148 B`, `shape`/`along`/`Lag-1`) | **`0.426 / 0.227`** (`456 B` Full TMR, **`0%` SEU col.**) | `0.410 / 0.219` (`24 B`, `#1` R2 glitch & `0.970` AUROC) | Tier B `0.426` + Tier A `11.95 ms` reflex |
 | **Bare-Metal C99 (`gcc -Os`, 0 B `.data/.bss`)** | PyTorch runtime (`MBs`) | `6,209 B` `.text` (T1+T2) | `6,209 B` `.text` (0 `malloc`) | **`3,759 B` `.text`** (0 `malloc`) | `9,968 B` total flash (`< 10 KB`) |
 | **C99 Single-Core Speed (`UAV-SEAD` / `NanoBench`)** | `0.97 / 0.89 kHz` (PyTorch) | `23.03 / 8.15 kHz` | `20.42 / 6.77 kHz` (`14.4 / 5.9` @ 50% drop) | **`89.12 / 47.41 kHz`** (`23 ns` Q16) | `20-89 kHz` dual-rate MCU |
 | **C99 vs Python Numerical Parity (`5,776` windows)** | N/A | `<= 8.9e-8` (1 ULP) | `<= 8.9e-8` (incl. 50% drop) | **`0.0`** (exact bit-for-bit) | Verified bit-exact / 1-ULP |
@@ -33,6 +34,8 @@ Across **four verified engineering sprints** spanning **three real aerospace dat
 ![All-3-Tracks Zero-Malloc C99 Speed and Unified Dual-Tier iCE40UP5K FPGA Matrix](../results/figures/fig7_sprint4_all3_c99_and_dual_tier_fpga.png)
 
 ![Full-Weight 3x TMR vs Bare SRAM and Edge 1D-TCN Radiation SEU Curves](../results/figures/fig8_sprint4_full_tmr_seu_all_tracks.png)
+
+![Sprint 5 WildfireSpreadTS 2D+Time Full-Scene and Anti-Tautology Frontier Stress Matrix](../results/figures/fig9_sprint5_wsts_spatiotemporal_stress.png)
 
 ### Proposed Integration Paths (NDA-Ready)
 1. **CubeSat / Satellite Wildfire Payload (`Plan-S` / `OroraTech`-Class LEO Missions):** Deploy the **Unified Dual-Tier RTL (`1,436 SB_LUT4`, `0` BRAM)** on a milliwatt-class companion FPGA (`iCE40UP5K` or `180 nm GF180MCU` ASIC) in front of the primary thermal/SWIR sensor to reject sun-glint and radiation glitches (`Lag-1` + `Patch P6`) and emit `24-byte <IffffBBH CRC-16` downlink alert frames (`> 3,000x` bandwidth compression vs raw imagery).
@@ -44,7 +47,7 @@ Across **four verified engineering sprints** spanning **three real aerospace dat
 
 Alçak yörüngedeki orman yangını uyduları (`10-20 W` Jetson sınıfı modüller) ve otonom İHA uçuş bilgisayarları sahada üç temel donanım darboğazıyla karşılaşır: **sensör kalibrasyon/parlaklık kayması (`0.2x-5.0x`)**, **sensör kanallarının yarısının aniden kopması (`%50` kayıp) + motor EMI paraziti** ve **radyasyon kaynaklı SRAM bit hataları (SEU)**.
 
-Dört mühendislik sprinti boyunca **üç gerçek havacılık-uzay verisi** (`Sen2Fire` 2.466 uydu karosu, `UAV-SEAD` 1.255 gerçek PX4 uçuşu ve `NanoBench` 107 gerçek 27 gramlık Crazyflie uçuşu) üzerinde üç kulvarlı mimarimizi Python'dan çıkarıp **sıfır-`malloc` bare-metal C99** ve **gerçek 5 dolarlık `Lattice iCE40UP5K` FPGA silisyum sentezine** kadar uçtan uca doğruladık:
+Beş mühendislik sprinti boyunca **dört gerçek havacılık-uzay verisi** (`Sen2Fire` 2.466 uydu karosu, `UAV-SEAD` 1.255 gerçek PX4 uçuşu, `NanoBench` 107 gerçek 27 gramlık Crazyflie uçuşu ve `WildfireSpreadTS` 2018-2021 23 kanallı çok-günlü 2B+Zaman orman yangını yayılım küpleri) üzerinde üç kulvarlı mimarimizi Python'dan çıkarıp **sıfır-`malloc` bare-metal C99** ve **gerçek 5 dolarlık `Lattice iCE40UP5K` FPGA silisyum sentezine** kadar uçtan uca doğruladık:
 
 1. **Tek 5 Dolarlık FPGA'da Çift Katmanlı Uzay-Kenar Çipi (`werr_dual_tier_avionics_top`):**
    - Gerçek `Yosys 0.33` sentezinde **Katman A (Kulvar 3: `24 B` / `72 B` TMR Q16.16 refleks)** ile **Katman B (Kulvar 1+2: `Lag-1` EMI filtresi + bölmesiz `Patch P6` ölçekleyici + `%50` kanal-onarım + akan 3x ağırlık TMR + `24 B` CRC-16)** birlikte tek bir 5 dolarlık `iCE40UP5K` çipinin yalnızca **`%27,20` mantık hücresini (`1.436 / 5.280 SB_LUT4`)**, **`4 / 8` DSP çarpıcısını (%50)** ve **`0 / 30` Blok RAM'ini (%0)** kullanıyor. Çipin **%72,8'i ve tüm dahili belleği boş kalıyor**.

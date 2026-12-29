@@ -10,17 +10,19 @@
 [![Sprint 2](https://img.shields.io/badge/Sprint%202-UAV--SEAD%20%2B%20NanoBench%20SEALED-059669?style=flat)](results/SPRINT2_UAV_3TRACK_REPORT.md)
 [![Sprint 3](https://img.shields.io/badge/Sprint%203-C99%20%2B%20iCE40UP5K%20RTL%20SEALED-059669?style=flat)](results/SPRINT3_HARDWARE_SILICON_REPORT.md)
 [![Sprint 4](https://img.shields.io/badge/Sprint%204-All--3%20C99%20%2B%20Dual--Tier%20FPGA%20SEALED-059669?style=flat)](results/SPRINT4_ALL3_HARDWARE_SILICON_REPORT.md)
+[![Sprint 5](https://img.shields.io/badge/Sprint%205-WildfireSpreadTS%202D%2BTime%20SEALED-059669?style=flat)](results/SPRINT5_WILDFIRESPREADTS_REPORT.md)
 
 ---
 
 ## 1. Purpose & Three-Track Architecture
 
-This repository benchmarks lightweight, radiation-tolerant, and interpretable physics/neuromorphic edge algorithms across **three real aerospace benchmarks** under identical zero-leakage splits and orbital/field stress tests:
+This repository benchmarks lightweight, radiation-tolerant, and interpretable physics/neuromorphic edge algorithms across **four real aerospace benchmarks** under identical zero-leakage splits and orbital/field stress tests:
 - **Sprint 1 (`Sen2Fire`, Satellite Wildfire):** `2,466` real Sentinel-2 + Sentinel-5P tiles (Zenodo `10881058`), blind test on unseen `scene4` (`504` tiles).
 - **Sprint 2A (`UAV-SEAD`, Full-Scale PX4 UAVs):** `1,255` real categorized PX4 flights across `140` dates (*arXiv:2602.13900*), blind test on `28` unseen flight dates (`215` flights, `4,835` windows).
 - **Sprint 2B (`NanoBench`, 27g Crazyflie 2.1 Nano-Quadrotors):** `107` real flights (`435,394` 100 Hz rows, *arXiv:2603.09908*), blind test on `21` unseen flights detecting real mm-accurate Vicon-verified onboard EKF divergence (`> 0.20 m`) from onboard sensors only.
 - **Sprint 3 (Bare-Metal C99, Lattice `iCE40UP5K` Silicon RTL & 5-Seed / SEU Rigor):** Zero-malloc C99 (`3,759 B` `.text`, `0 B` `.data/.bss`, **`102.34 kHz`**, `0.0` bit-exact diff vs Python across `5,776` UAV windows), real `Yosys 0.33` synthesis onto a $5 Lattice `iCE40UP5K` FPGA (**`999 SB_LUT4` [`18.92%`], `3/8` DSPs, `0` BRAM, `iverilog PASS`**), `5`-seed TCN + `1,000`-resample paired bootstrap `95%` CIs (`P = 1.000` on severe stress), and `5`-point Monte Carlo SRAM SEU curves (`BER = 1e-6..1e-3`).
 - **Sprint 4 (All-3-Tracks Zero-Malloc C99, Full-Weight 3x TMR SEU & Unified Dual-Tier $5 FPGA):** Brings **Track 1 & Track 2** into `< 10 KB` total zero-malloc C99 (`23.03 / 20.42 / 89.12 kHz` on `UAV-SEAD`, `<= 8.9e-8` parity across `5,776` windows), proves **`100.0%` exact survival / `0.0%` collapse** for Full-Weight 3x TMR Track 2 (`900-1,068 B`) at `BER = 1e-3` (vs `4-6%` bare Track 1 and `70-90%` 1D-TCN), and synthesizes **ALL 3 TRACKS + Unified Dual-Tier Avionics Top (`1,436 SB_LUT4` [`27.2%`], `4/8` DSPs, `0` BRAM)** onto ONE $5 `iCE40UP5K` FPGA (`iverilog PASS`).
+- **Sprint 5 (`WildfireSpreadTS`, Official 2018-2021 Spatiotemporal 2D+Time Wildfire & Atmospheric Spread):** `333` multi-day 23-channel `375 m` VIIRS + GridMET + GFS + terrain triplets (`Zenodo 8006177`), blind test on unseen **2021** wildfire season (`14` fires, `82` triplets, `1.34M` exact pixels), auditing both Full-Scene AP and **Anti-Tautology Newly-Burned Expansion Frontier AP (`fire_t == 0`)** against a strong 40-epoch `247 KB` `EdgeFireSpreadUNet` (`0.429` clean AP). Track 2 (`456 B` Full 3x TMR) wins **#1 overall (`0.440` clean / `0.426` mean stress Full AP; `0.233` clean / `0.227` mean stress Frontier AP)**, Track 1 (`148 B`) exposes verbatim `shape(g)`/`along(g)`/`Lag-1` as the top learned physical spread drivers, and Track 3 (`24 B`) wins `R2` glitch stress (`0.403` AP), global AUROC (`0.970`), and speed (`11.95 ms`, `4.34x` faster than U-Net).
 
 | Track | Folder | Technology Scope & Explicit Source Attribution |
 | :---: | :--- | :--- |
@@ -30,13 +32,14 @@ This repository benchmarks lightweight, radiation-tolerant, and interpretable ph
 
 ---
 
-## 2. Cross-Benchmark Headline Summary (3/3 Real Aerospace Datasets)
+## 2. Cross-Benchmark Headline Summary (4/4 Real Aerospace Benchmarks)
 
-| Real Benchmark | Best Mean Stress AUROC (R1-R4) | Edge Deep Baseline Mean Stress AUROC | Fastest 1-Thread Edge Latency | Hardware SRAM SEU (`BER = 1e-3`) |
+| Real Benchmark | Best Mean Stress Metric (R1-R4) | Edge Deep Baseline Mean Stress | Fastest 1-Thread Edge Latency | Hardware SRAM SEU (`BER = 1e-3`) |
 | :--- | :---: | :---: | :---: | :---: |
-| **Sprint 1: `Sen2Fire` Satellite Wildfire** | **Track 2 Hybrid (`0.725`)** (`296 B`) | Edge CNN FP32 (`0.705`, `232.8 KB`) | **Track 3 (`79.7 ms`)** (`24 B` core) | Edge CNN `0.000` F1 vs **TMR `576/576`, CRC `192/192`** |
-| **Sprint 2A: `UAV-SEAD` (1,255 PX4 Flights)** | **Track 2 Hybrid (`0.640`)** (`364 B`) | Edge 1D-TCN FP32 (`0.615`, `62.2 KB`) | **Track 3 (`628 us / 1,593 Hz`)** (`24 B`) | Edge TCN `0.000` F1 vs **TMR `576/576`, CRC `192/192`** |
-| **Sprint 2B: `NanoBench` (107 Crazyflie 2.1)** | **Track 2 Hybrid (`0.958`)** (`420 B`) | Edge 1D-TCN FP32 (`0.809`, `64.8 KB`) | **Track 3 (`697 us / 1,435 Hz`)** (`24 B`) | Edge TCN `0.000` F1 vs **TMR `576/576`, CRC `192/192`** |
+| **Sprint 1: `Sen2Fire` Satellite Wildfire** | **Track 2 Hybrid (`0.725` AUROC)** (`296 B`) | Edge CNN FP32 (`0.705`, `232.8 KB`) | **Track 3 (`79.7 ms`)** (`24 B` core) | Edge CNN `0.000` F1 vs **TMR `576/576`, CRC `192/192`** |
+| **Sprint 2A: `UAV-SEAD` (1,255 PX4 Flights)** | **Track 2 Hybrid (`0.640` AUROC)** (`364 B`) | Edge 1D-TCN FP32 (`0.615`, `62.2 KB`) | **Track 3 C99 (`11.2 us / 89.1 kHz`)** (`24 B`) | Edge TCN `70-90%` col. vs **T2 Full TMR `0%` (50/50)** |
+| **Sprint 2B: `NanoBench` (107 Crazyflie 2.1)** | **Track 2 Hybrid (`0.958` AUROC)** (`420 B`) | Edge 1D-TCN FP32 (`0.809`, `64.8 KB`) | **Track 3 C99 (`21.1 us / 47.4 kHz`)** (`24 B`) | Edge TCN `70-90%` col. vs **T2 Full TMR `0%` (50/50)** |
+| **Sprint 5: `WildfireSpreadTS` (2D+Time 2021)** | **Track 2 Hybrid (`0.426` Full / `0.227` Frontier AP)** (`456 B`) | Edge U-Net FP32 (`0.251 / 0.157`, `247.2 KB`) | **Track 3 (`11.95 ms / 83.7 Hz`)** (`24 B`) | Edge U-Net **`100%` col. (`F1=0.000`)** vs **T2 Full TMR `0%` (50/50)** |
 
 ---
 
@@ -123,9 +126,27 @@ Full report: [`results/SPRINT4_ALL3_HARDWARE_SILICON_REPORT.md`](results/SPRINT4
 
 ---
 
-## 7. Master Documents & Unit Tests
+## 7. Sprint 5 Sealed Spatiotemporal 2D+Time Wildfire & Atmospheric Spread (`WildfireSpreadTS`, Blind 2021)
+
+Full report: [`results/SPRINT5_WILDFIRESPREADTS_REPORT.md`](results/SPRINT5_WILDFIRESPREADTS_REPORT.md) · Plain-language TR: [`results/SPRINT5_PLAIN_LANGUAGE_SUMMARY_TR.md`](results/SPRINT5_PLAIN_LANGUAGE_SUMMARY_TR.md) · JSON: [`results/sprint5/sprint5_wildfirespreadts_results.json`](results/sprint5/sprint5_wildfirespreadts_results.json) (`SHA-256: c2118be4...`)
+
+| Model / Track | R0 Clean 2021 (`Full AP / Frontier AP`) | R1 Scale Drift (`0.2x-5.0x`) | R2 Noise + VIIRS Glitches | R3a `50%` Met Outage | R3b `50%` Random Loss | R4 `2x` Coarse (`375m->750m`) | Mean Stress (`Full / Frontier AP`) | Weight SRAM | 1-Thread `p50` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Persistence Ring (`0 B`)** | `0.395 / 0.222` | `0.395 / 0.222` | `0.373 / 0.219` | `0.395 / 0.222` | `0.395 / 0.222` | `0.392 / 0.219` | `0.390 / 0.221` | `0 B` | N/A |
+| **Edge U-Net FP32 (`62K`)** | `0.429 / 0.202` | `0.040 / 0.089` | `0.230 / 0.160` | `0.417 / 0.207` | `0.392 / 0.181` | `0.178 / 0.147` | `0.251 / 0.157` | `247,172 B` | `51.90 ms` |
+| **Track 1: Joint 2D+T Physics** | `0.439 / 0.229` | `0.439 / 0.229` | `0.382 / 0.202` | `0.436 / 0.219` | `0.361 / 0.179` | `0.437 / 0.232` | `0.411 / 0.212` | `0 B` ops (`148 B`) | `21.31 ms` |
+| **Track 2: Hybrid + Full TMR** | **`0.440 / 0.233`** | **`0.440 / 0.233`** | `0.373 / 0.200` | **`0.439 / 0.232`** | **`0.439 / 0.235`** | **`0.439 / 0.237`** | **`0.426 / 0.227`** | `456 B` (3x TMR) | `28.41 ms` |
+| **Track 3: Pure WERR Native** | `0.417 / 0.224` | `0.417 / 0.224` | **`0.403 / 0.219`** | `0.422 / 0.221` | `0.399 / 0.211` | `0.411 / 0.221` | `0.410 / 0.219` (`AUROC 0.970`) | **`24 B`** (`72 B` TMR) | **`11.95 ms`** |
+
+![Sprint 5 WildfireSpreadTS Full-Scene and Anti-Tautology Frontier Stress Matrix](results/figures/fig9_sprint5_wsts_spatiotemporal_stress.png)
+
+![Sprint 5 Top Readable Physical Spread Drivers and Monte Carlo SRAM SEU Curves](results/figures/fig10_sprint5_wsts_interpretability_and_seu.png)
+
+---
+
+## 8. Master Documents & Unit Tests
 
 - **[`docs/SPACE_EDGE_EXECUTIVE_HARDWARE_BRIEF_EN_TR.md`](docs/SPACE_EDGE_EXECUTIVE_HARDWARE_BRIEF_EN_TR.md)**: NDA-safe 2-page bilingual executive brief for `ISERA (TURQ NPU)`, `Plan-S`, and aerospace hardware partners.
 - **[`docs/STEP2_STRATEGIC_ANALYSIS_AND_ROADMAP_TR.md`](docs/STEP2_STRATEGIC_ANALYSIS_AND_ROADMAP_TR.md)**: Strategic analysis of OroraTech, ISERA (`TURQ NPU`), Dr. M. Umut Demirezen, Dr. Umut A. Yildiz (`Plan-S`), `UAV-SEAD`, `NanoBench`, `LifeLens`, and `GEMOT`.
 - **[`docs/IP_AND_TRACK_BOUNDARIES.md`](docs/IP_AND_TRACK_BOUNDARIES.md)**: Explicit three-track attribution, `WERR-STD-2026-REV4.1` terminology rules, and `TR 2026/016633` patent guardrails (public Zenodo v2.0.0 interface only).
-- **Unit & Invariance Tests:** Run `python tests/test_three_tracks_unit.py` (Sprint 1), `python tests/test_sprint2_uav_unit.py` (Sprint 2), `python tests/test_sprint3_unit.py` (Sprint 3), and `python tests/test_sprint4_unit.py` (Sprint 4).
+- **Unit & Invariance Tests:** Run `python tests/test_three_tracks_unit.py` (Sprint 1), `python tests/test_sprint2_uav_unit.py` (Sprint 2), `python tests/test_sprint3_unit.py` (Sprint 3), `python tests/test_sprint4_unit.py` (Sprint 4), and `python tests/test_sprint5_unit.py` (Sprint 5).
