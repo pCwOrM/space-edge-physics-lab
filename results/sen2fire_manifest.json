@@ -1,0 +1,216 @@
+{
+  "zenodo_record": "10881058",
+  "total_npz": 2466,
+  "scene_counts": {
+    "scene1": 864,
+    "scene2": 594,
+    "scene3": 504,
+    "scene4": 504
+  },
+  "scene_stats": {
+    "scene1": {
+      "patches": 864,
+      "fire_patches": 115,
+      "total_fire_pixels": 7779854,
+      "total_pixels": 226492416
+    },
+    "scene2": {
+      "patches": 594,
+      "fire_patches": 38,
+      "total_fire_pixels": 1784143,
+      "total_pixels": 155713536
+    },
+    "scene3": {
+      "patches": 504,
+      "fire_patches": 94,
+      "total_fire_pixels": 4694012,
+      "total_pixels": 132120576
+    },
+    "scene4": {
+      "patches": 504,
+      "fire_patches": 102,
+      "total_fire_pixels": 7632679,
+      "total_pixels": 132120576
+    }
+  },
+  "sample_info": [
+    {
+      "file": "scene1/scene_1_patch_10_1.npz",
+      "keys": {
+        "image": {
+          "shape": [
+            12,
+            512,
+            512
+          ],
+          "dtype": "int16",
+          "min": 23.0,
+          "max": 5932.0
+        },
+        "aerosol": {
+          "shape": [
+            512,
+            512
+          ],
+          "dtype": "float32",
+          "min": -0.9736449718475342,
+          "max": -0.4063633680343628
+        },
+        "label": {
+          "shape": [
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "file": "scene1/scene_1_patch_10_10.npz",
+      "keys": {
+        "image": {
+          "shape": [
+            12,
+            512,
+            512
+          ],
+          "dtype": "int16",
+          "min": 1.0,
+          "max": 15157.0
+        },
+        "aerosol": {
+          "shape": [
+            512,
+            512
+          ],
+          "dtype": "float32",
+          "min": 0.735660970211029,
+          "max": 3.690169095993042
+        },
+        "label": {
+          "shape": [
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "min": 0.0,
+          "max": 1.0
+        }
+      }
+    },
+    {
+      "file": "scene1/scene_1_patch_10_11.npz",
+      "keys": {
+        "image": {
+          "shape": [
+            12,
+            512,
+            512
+          ],
+          "dtype": "int16",
+          "min": 1.0,
+          "max": 15155.0
+        },
+        "aerosol": {
+          "shape": [
+            512,
+            512
+          ],
+          "dtype": "float32",
+          "min": 0.735660970211029,
+          "max": 4.735856056213379
+        },
+        "label": {
+          "shape": [
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "min": 0.0,
+          "max": 1.0
+        }
+      }
+    },
+    {
+      "file": "scene1/scene_1_patch_10_12.npz",
+      "keys": {
+        "image": {
+          "shape": [
+            12,
+            512,
+            512
+          ],
+          "dtype": "int16",
+          "min": 139.0,
+          "max": 5277.0
+        },
+        "aerosol": {
+          "shape": [
+            512,
+            512
+          ],
+          "dtype": "float32",
+          "min": 3.9599132537841797,
+          "max": 4.797616958618164
+        },
+        "label": {
+          "shape": [
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "min": 0.0,
+          "max": 1.0
+        }
+      }
+    },
+    {
+      "file": "scene1/scene_1_patch_10_13.npz",
+      "keys": {
+        "image": {
+          "shape": [
+            12,
+            512,
+            512
+          ],
+          "dtype": "int16",
+          "min": 194.0,
+          "max": 4972.0
+        },
+        "aerosol": {
+          "shape": [
+            512,
+            512
+          ],
+          "dtype": "float32",
+          "min": 4.088720321655273,
+          "max": 6.266133785247803
+        },
+        "label": {
+          "shape": [
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "min": 0.0,
+          "max": 1.0
+        }
+      }
+    }
+  ],
+  "baseline_code_files": [
+    "Test.py",
+    "Train.py",
+    "dataset/Sen2Fire_Dataset.py",
+    "dataset/__init__.py",
+    "dataset/test.txt",
+    "dataset/train.txt",
+    "dataset/val.txt",
+    "model/Networks.py",
+    "model/__init__.py",
+    "utils/__init__.py",
+    "utils/tools.py"
+  ]
+}
