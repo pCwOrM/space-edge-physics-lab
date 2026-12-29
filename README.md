@@ -7,44 +7,46 @@
 [![Track 2](https://img.shields.io/badge/Track%202-Hybrid%20Fusion-7c3aed?style=flat)](track2_hybrid_fusion/)
 [![Track 3](https://img.shields.io/badge/Track%203-WERR%20Native-059669?style=flat)](track3_werr_native/)
 [![Sprint 1](https://img.shields.io/badge/Sprint%201-Sen2Fire%20SEALED-059669?style=flat)](results/SPRINT1_SEN2FIRE_3TRACK_REPORT.md)
+[![Sprint 2](https://img.shields.io/badge/Sprint%202-UAV--SEAD%20%2B%20NanoBench%20SEALED-059669?style=flat)](results/SPRINT2_UAV_3TRACK_REPORT.md)
 
 ---
 
 ## 1. Purpose & Three-Track Architecture
 
-This repository benchmarks lightweight, radiation-tolerant, and interpretable physics/neuromorphic edge algorithms on real satellite wildfire imagery (**Sprint 1: Sen2Fire**, 2,466 real Sentinel-2 + Sentinel-5P patches, Zenodo `10881058`) and real UAV flight anomaly logs (**Sprint 2: UAV-SEAD / NanoBench**), targeting space-edge CubeSat payloads (OroraTech-class thermal/multispectral wildfire alerting) and domestic neuromorphic / edge NPU accelerators (`ISERA TURQ NPU`, `Plan-S` CubeSat constellations, `iCE40UP5K` FPGA, `180 nm GF180MCU`).
+This repository benchmarks lightweight, radiation-tolerant, and interpretable physics/neuromorphic edge algorithms across **three real aerospace benchmarks** under identical zero-leakage splits and orbital/field stress tests:
+- **Sprint 1 (`Sen2Fire`, Satellite Wildfire):** `2,466` real Sentinel-2 + Sentinel-5P tiles (Zenodo `10881058`), blind test on unseen `scene4` (`504` tiles).
+- **Sprint 2A (`UAV-SEAD`, Full-Scale PX4 UAVs):** `1,255` real categorized PX4 flights across `140` dates (*arXiv:2602.13900*), blind test on `28` unseen flight dates (`215` flights, `4,835` windows).
+- **Sprint 2B (`NanoBench`, 27g Crazyflie 2.1 Nano-Quadrotors):** `107` real flights (`435,394` 100 Hz rows, *arXiv:2603.09908*), blind test on `21` unseen flights detecting real mm-accurate Vicon-verified onboard EKF divergence (`> 0.20 m`) from onboard sensors only.
 
-All three tracks plus an OroraTech-style depthwise-separable MobileNet-UNet (`EdgeFireNet`, `59,609` params) run on the **exact same official scene-grouped split** (`train`: `scene1+2` [1,458], `val`: `scene3` [504], blind `test`: `scene4` [504]) and **identical 6 orbital stress regimes** under [`benchmarks/sen2fire/`](benchmarks/sen2fire/):
-
-| Track | Folder | Technology Scope & Attribution |
+| Track | Folder | Technology Scope & Explicit Source Attribution |
 | :---: | :--- | :--- |
-| **Track 1** | [`track1_joint_readable_physics/`](track1_joint_readable_physics/) | **Joint Readable-Physics (`K.A.Y. + V.D. + D.D.`):** Weight-free readable 2D local geometry & spectral operators (`0 B` operator weights + `224 B` linear head), exposure-invariant **`Patch P6` RMS** (`0.2x-5.0x` sun-glint shield), **`Lag-1` noise/cosmic-ray shield**, and CAMELS-style resolution-shortcut audit (`10m -> 20m`). |
-| **Track 2** | [`track2_hybrid_fusion/`](track2_hybrid_fusion/) | **Hybrid Fusion (Joint + NASA Space Apps + WerrSoma):** Track 1 physical operators fused with **`[NASA Space Apps 2026: OrbitalSAR Reflex & AegisSat]`** (`24-byte <IffffBBH CRC-16` SEU-checked orbital alert packet, `567,979x` downlink reduction) and **`[WerrSoma / SomaOrbit]`** (`72-byte` TMR radiation lock + autonomous `50%` spectral band-dropout healing reflex; public Zenodo v2.0.0 interface only). |
-| **Track 3** | [`track3_werr_native/`](track3_werr_native/) | **Pure WERR Native (`100%` Independent WERR Stack, zero Track 1 imports):** Pure **`[WerrSoma / SomaOrbit]`** Constant-Storage ($O(1)$ / `24-Byte` core, `72-Byte` TMR) Procedural Neural Synthesis (`Q16.16` integer arithmetic, Complex Quadratic Boundary Dynamics $\partial\mathcal{M}$, $\mathbb{Z}/9\mathbb{Z}$ Modular Residue Ring, biophysical GABAergic E/I homeostasis) + **`[NASA Space Apps 2026: OrbitalSAR Reflex]`** `24-byte CRC-16` packet. |
+| **Track 1** | [`track1_joint_readable_physics/`](track1_joint_readable_physics/) | **Joint Readable-Physics (`[Readable-Physics / EPC-GF180-V1]`):** Weight-free readable 2D/1D physical operators (`0 B` operator weights + `224-348 B` linear head), exposure/scale-invariant **`Patch P6` RMS**, **`Lag-1` noise/glitch shield**, and resolution/rate-shortcut checks. |
+| **Track 2** | [`track2_hybrid_fusion/`](track2_hybrid_fusion/) | **Hybrid Fusion (Joint + NASA Space Apps + WerrSoma):** Track 1 physical operators fused with **`[NASA Space Apps 2026: OrbitalSAR Reflex & AegisSat]`** (`24-byte <IffffBBH CRC-16` SEU-checked binary alert packet) and **`[WerrSoma / SomaOrbit]`** (`72-byte` TMR radiation lock + autonomous `50%` channel-dropout healing reflex; public Zenodo v2.0.0 interface only). |
+| **Track 3** | [`track3_werr_native/`](track3_werr_native/) | **Pure WERR Native (`100%` Independent, zero Track 1/2 imports):** Pure **`[WerrSoma / SomaOrbit]`** Constant-Storage ($O(1)$ / `24-Byte` core, `72-Byte` TMR) Procedural Neural Synthesis (`Q16.16` integer arithmetic, Complex Quadratic Boundary Dynamics $\partial\mathcal{M}$, $\mathbb{Z}/9\mathbb{Z}$ Modular Residue Ring, GABAergic E/I homeostasis) + **`[NASA Space Apps 2026: OrbitalSAR Reflex]`** `24-byte CRC-16` packet. |
 
 ---
 
-## 2. Sprint 1 Sealed Scoreboard (`Sen2Fire` Blind Held-Out `scene4`, 504 Real 512x512 Tiles)
+## 2. Cross-Benchmark Headline Summary (3/3 Real Aerospace Datasets)
 
-Full analysis, physical formula inspection, and honest limitations: **[`results/SPRINT1_SEN2FIRE_3TRACK_REPORT.md`](results/SPRINT1_SEN2FIRE_3TRACK_REPORT.md)**  
-Machine-readable sealed ledger: [`results/sen2fire_3track_results.json`](results/sen2fire_3track_results.json) (`SHA-256: adee1ec048271a8fcad1195583a50f482533065e6183f46cfcd1c0744f39a782`)
+| Real Benchmark | Best Mean Stress AUROC (R1-R4) | Edge Deep Baseline Mean Stress AUROC | Fastest 1-Thread Edge Latency | Hardware SRAM SEU (`BER = 1e-3`) |
+| :--- | :---: | :---: | :---: | :---: |
+| **Sprint 1: `Sen2Fire` Satellite Wildfire** | **Track 2 Hybrid (`0.725`)** (`296 B`) | Edge CNN FP32 (`0.705`, `232.8 KB`) | **Track 3 (`79.7 ms`)** (`24 B` core) | Edge CNN `0.000` F1 vs **TMR `576/576`, CRC `192/192`** |
+| **Sprint 2A: `UAV-SEAD` (1,255 PX4 Flights)** | **Track 2 Hybrid (`0.640`)** (`364 B`) | Edge 1D-TCN FP32 (`0.615`, `62.2 KB`) | **Track 3 (`628 us / 1,593 Hz`)** (`24 B`) | Edge TCN `0.000` F1 vs **TMR `576/576`, CRC `192/192`** |
+| **Sprint 2B: `NanoBench` (107 Crazyflie 2.1)** | **Track 2 Hybrid (`0.958`)** (`420 B`) | Edge 1D-TCN FP32 (`0.809`, `64.8 KB`) | **Track 3 (`697 us / 1,435 Hz`)** (`24 B`) | Edge TCN `0.000` F1 vs **TMR `576/576`, CRC `192/192`** |
 
-### 2A. On-Board CubeSat Tile Early-Alerting (`Patch AUROC / Patch AP / Patch F1`) & Footprint
+---
 
-| Model / Track | R0 Clean (`AUROC / AP / F1`) | R1 Exposure `0.2x-5.0x` | R2 Noise + Cosmic Spikes | R3a `50%` Aux Band Loss | R3b `50%` Random Band Loss | R4 `10m -> 20m` Resolution | Mean Stress AUROC (R1-R4) | Weight SRAM | 1-Thread CPU (`p50`) |
+## 3. Sprint 1 Sealed Scoreboard (`Sen2Fire`, Blind Held-Out `scene4`, 504 Tiles)
+
+Full report: [`results/SPRINT1_SEN2FIRE_3TRACK_REPORT.md`](results/SPRINT1_SEN2FIRE_3TRACK_REPORT.md) · Plain-language TR: [`results/SPRINT1_PLAIN_LANGUAGE_SUMMARY_TR.md`](results/SPRINT1_PLAIN_LANGUAGE_SUMMARY_TR.md) · JSON: [`results/sen2fire_3track_results.json`](results/sen2fire_3track_results.json) (`SHA-256: adee1ec0...`)
+
+| Model / Track | R0 Clean (`AUROC / AP / F1`) | R1 Exposure `0.2x-5.0x` | R2 Noise + Proton Spikes | R3a `50%` Aux Loss | R3b `50%` Random Loss | R4 `10m -> 20m` | Mean Stress AUROC | Weight SRAM | 1-Thread `p50` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Baseline: Edge CNN FP32** | `0.732 / 0.541 / 0.521` | `0.678 / 0.397 / 0.350` | `0.703 / 0.486 / 0.382` | `0.739 / 0.453 / 0.489` | `0.680 / 0.380 / 0.421` | `0.726 / 0.524 / 0.478` | `0.705` | `238,436 B` (`232.8 KB`) | `115.8 ms` |
-| **Baseline: Edge CNN INT8** | `0.732 / 0.540 / 0.510` | `0.676 / 0.396 / 0.350` | `0.704 / 0.489 / 0.381` | `0.738 / 0.451 / 0.489` | `0.679 / 0.379 / 0.417` | `0.725 / 0.523 / 0.479` | `0.704` | `59,609 B` (`58.2 KB`) | `107.7 ms` |
-| **Track 1: Joint Readable-Physics** | **`0.751`** `/ 0.524 / 0.480` | **`0.751`** `/ 0.524 / 0.480` | `0.715 / 0.489 / 0.399` | `0.561 / 0.296 / 0.288` | `0.527 / 0.211 / 0.320` | **`0.760`** `/ 0.535 / 0.466` | `0.663` | `0 B` ops (`224 B` head) | `107.9 ms` |
-| **Track 2: Hybrid Fusion (`T1 + OrbitalSAR + WerrSoma`)** | `0.750 / 0.521 / 0.480` | `0.750 / 0.521 / 0.480` | **`0.721`** `/ 0.499 / 0.416` | `0.736 / 0.482 / 0.440` | `0.657 / 0.377 / 0.353` | `0.758 / 0.533 / 0.462` | **`0.725`** | `296 B` (`72 B` TMR) | `134.0 ms` |
-| **Track 3: Pure WERR Native (`24 B` core / `72 B` TMR)** | `0.723 /` **`0.586 / 0.590`** | `0.723 /` **`0.586 / 0.590`** | `0.690 /` **`0.576 / 0.590`** | `0.702 /` **`0.586 / 0.531`** | `0.660 /` **`0.440`** `/ 0.380` | `0.719 /` **`0.580 / 0.600`** | `0.699` | **`24 B`** (`72 B` TMR) | **`79.7 ms`** |
-
-### 2B. Hardware LEO Radiation Single-Event Upset (SEU) & 7.5x Exposure Invariance Audit
-
-- **Edge CNN FP32 SRAM (`238,436 B`):** At realistic LEO unshielded SRAM `BER = 1e-4` (`166` bit-flips), `Patch AUROC` collapses from `0.732 -> 0.477` (below random chance) and `Pixel F1` collapses `0.125 -> 0.005` (`-95.8%`). At `BER = 1e-3` (`1,908` flips), output is completely dead (`0.500` AUROC / `0.000` F1).
-- **Track 2 & Track 3 (`[OrbitalSAR Reflex]` + `[WerrSoma]`):** Exhaustive single-bit flip verification catches **`192/192` (`100.0%`)** flips in the `24-byte <IffffBBH CRC-16` alert frame and bit-exactly recovers **`576/576` (`100.0%`)** single-bit flips in the `72-byte` TMR core lock, while compressing raw `13.6 MB` tiles down to `24 bytes` (**`567,979x`** downlink bandwidth reduction).
-- **Exact `7.5x` Exposure Shift Numerical Drift:** Edge CNN drifts by `0.3898`, while Track 1 (`2.6e-7`), Track 2 (`2.7e-7`), and Track 3 (`1.8e-7`) remain invariant to single-precision machine epsilon.
-- **Honest Limitation (Coarse Pixel Segmentation):** Because `Sen2Fire` pixel masks derive from coarse 1 km MODIS polygons overlaid onto smoke-occluded 10 m scenes, the `59.6K`-param Edge CNN retains higher clean native `Pixel F1` (`0.125` vs `0.058` Track 1/2 and `0.044` Track 3), though it drops to `0.069` under exposure shift and `0.005` under LEO SRAM SEU. On orbit, Track 2 / Track 3 provide ultra-reliable, radiation-hard tile triage and `24-byte` alert framing without risking SRAM-induced mission failure.
+| **Baseline: Edge CNN FP32** | `0.732 / 0.541 / 0.521` | `0.678 / 0.397 / 0.350` | `0.703 / 0.486 / 0.382` | `0.739 / 0.453 / 0.489` | `0.680 / 0.380 / 0.421` | `0.726 / 0.524 / 0.478` | `0.705` | `238,436 B` | `115.8 ms` |
+| **Baseline: Edge CNN INT8** | `0.732 / 0.540 / 0.510` | `0.676 / 0.396 / 0.350` | `0.704 / 0.489 / 0.381` | `0.738 / 0.451 / 0.489` | `0.679 / 0.379 / 0.417` | `0.725 / 0.523 / 0.479` | `0.704` | `59,609 B` | `107.7 ms` |
+| **Track 1: Joint Readable-Physics** | **`0.751`** `/ 0.524 / 0.480` | **`0.751`** `/ 0.524 / 0.480` | `0.715 / 0.489 / 0.399` | `0.561 / 0.296 / 0.288` | `0.527 / 0.211 / 0.320` | **`0.760`** `/ 0.535 / 0.466` | `0.663` | `0 B` ops (`224 B`) | `107.9 ms` |
+| **Track 2: Hybrid Fusion** | `0.750 / 0.521 / 0.480` | `0.750 / 0.521 / 0.480` | **`0.721`** `/ 0.499 / 0.416` | `0.736 / 0.482 / 0.440` | `0.657 / 0.377 / 0.353` | `0.758 / 0.533 / 0.462` | **`0.725`** | `296 B` (`72 B` TMR) | `134.0 ms` |
+| **Track 3: Pure WERR Native** | `0.723 /` **`0.586 / 0.590`** | `0.723 /` **`0.586 / 0.590`** | `0.690 /` **`0.576 / 0.590`** | `0.702 /` **`0.586 / 0.531`** | `0.660 /` **`0.440`** `/ 0.380` | `0.719 /` **`0.580 / 0.600`** | `0.699` | **`24 B`** (`72 B` TMR) | **`79.7 ms`** |
 
 ![Sprint 1 Orbital Stress Comparison](results/figures/fig1_sen2fire_3track_orbital_stress.png)
 
@@ -52,20 +54,38 @@ Machine-readable sealed ledger: [`results/sen2fire_3track_results.json`](results
 
 ---
 
-## 3. Master Documents & Reproducibility
+## 4. Sprint 2 Sealed Scoreboard (`UAV-SEAD` & `NanoBench`, Real UAV Flights)
 
-- **[`docs/STEP2_STRATEGIC_ANALYSIS_AND_ROADMAP_TR.md`](docs/STEP2_STRATEGIC_ANALYSIS_AND_ROADMAP_TR.md)**: Strategic analysis of OroraTech, ISERA (`TURQ NPU`), Dr. M. Umut Demirezen, Dr. Umut A. Yildiz (`Plan-S`), `UAV-SEAD`, `NanoBench`, `LifeLens`, and `GEMOT`, with explicit attribution to prior NASA Space Apps 2026 and WerrSoma work.
-- **[`docs/IP_AND_TRACK_BOUNDARIES.md`](docs/IP_AND_TRACK_BOUNDARIES.md)**: Explicit three-track attribution, `WERR-STD-2026-REV4.1` terminology rules, and `TR 2026/016633` patent guardrails (public Zenodo v2.0.0 interface only).
-- **[`results/SPRINT1_SEN2FIRE_3TRACK_REPORT.md`](results/SPRINT1_SEN2FIRE_3TRACK_REPORT.md)**: Full English + Turkish Sprint 1 empirical report.
-- **[`results/SPRINT1_PLAIN_LANGUAGE_SUMMARY_TR.md`](results/SPRINT1_PLAIN_LANGUAGE_SUMMARY_TR.md)**: Plain-language Turkish summary of the Sprint 1 orbital wildfire benchmark findings.
-- **Unit & Invariance Verification:** Run `python tests/test_three_tracks_unit.py` (verifies Track 3 AST independence, `192/192` CRC-16, `576/576` TMR, `7.5x` exposure invariance, and Lean 4 `Q16.16` parity).
+Full report: [`results/SPRINT2_UAV_3TRACK_REPORT.md`](results/SPRINT2_UAV_3TRACK_REPORT.md) · Plain-language TR: [`results/SPRINT2_PLAIN_LANGUAGE_SUMMARY_TR.md`](results/SPRINT2_PLAIN_LANGUAGE_SUMMARY_TR.md) · JSON: [`results/sprint2_uav_3track_results.json`](results/sprint2_uav_3track_results.json) (`SHA-256: 1c617ed0...`)
+
+### 4A. `UAV-SEAD` (`1,255` Real PX4 Flights, Blind `28` Unseen Dates = `4,835` Windows)
+
+| Model / Track | R0 Clean (`AUROC / AP / F1`) | R1 Scale Drift `0.2x-5.0x` | R2 Rotor Noise + EMI | R3a `50%` Aux Loss | R3b `50%` Random Loss | R4 `2x` Rate Halving | Mean Stress AUROC | Weight SRAM | 1-Thread `p50` (`Hz`) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Edge 1D-TCN FP32** | **`0.707 / 0.321 / 0.369`** | `0.540 / 0.136 / 0.197` | `0.623 / 0.200 / 0.241` | `0.585 / 0.206 / 0.228` | `0.594 / 0.221 / 0.258` | **`0.731 / 0.342 / 0.338`** | `0.615` | `63,684 B` | `1,030 us` (`971 Hz`) |
+| **Edge 1D-TCN INT8** | `0.706 / 0.321 / 0.366` | `0.540 / 0.135 / 0.197` | `0.623 / 0.198 / 0.240` | `0.585 / 0.206 / 0.226` | `0.593 / 0.220 / 0.257` | `0.731 / 0.342 / 0.337` | `0.614` | `15,921 B` | `1,058 us` (`945 Hz`) |
+| **Track 1: Joint 1D Physics** | `0.694 / 0.277 / 0.328` | **`0.691 / 0.269 / 0.319`** | **`0.687`** `/ 0.243 / 0.284` | `0.521 / 0.123 / 0.200` | `0.536 / 0.124 / 0.198` | `0.693 / 0.271 / 0.306` | `0.626` | `0 B` ops (`292 B`) | `1,783 us` (`561 Hz`) |
+| **Track 2: Hybrid Fusion** | `0.675 / 0.238 / 0.303` | `0.671 / 0.231 / 0.290` | `0.671 / 0.196 / 0.292` | **`0.595`** `/ 0.151 / 0.223` | `0.583 / 0.137 / 0.222` | `0.682 / 0.254 / 0.294` | **`0.640`** | `364 B` (`72 B` TMR) | `1,932 us` (`518 Hz`) |
+| **Track 3: Pure WERR Native** | `0.646 / 0.205 / 0.279` | `0.646 / 0.205 / 0.279` | `0.669 /` **`0.258 / 0.332`** | `0.566 / 0.160 / 0.209` | `0.584 / 0.162 / 0.215` | `0.652 / 0.206 / 0.282` | `0.623` | **`24 B`** (`72 B` TMR) | **`628 us` (`1,593 Hz`)** |
+
+### 4B. `NanoBench` (`107` Real 27g Crazyflie Flights, Blind `21` Unseen Flights = `941` Windows)
+
+| Model / Track | R0 Clean (`AUROC / AP / F1`) | R1 Scale Drift `0.2x-5.0x` | R2 Rotor Noise + EMI | R3a `50%` Aux Loss | R3b `50%` Random Loss | R4 `2x` Rate Halving | Mean Stress AUROC | Weight SRAM | 1-Thread `p50` (`Hz`) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Edge 1D-TCN FP32** | `0.956 / 0.872 / 0.841` | `0.761 / 0.413 / 0.234` | `0.706 / 0.425 / 0.151` | `0.795 / 0.560 / 0.211` | `0.828 / 0.573 / 0.227` | `0.956 / 0.872 / 0.841` | `0.809` | `66,372 B` | `1,120 us` (`893 Hz`) |
+| **Edge 1D-TCN INT8** | `0.957 / 0.871 / 0.825` | `0.761 / 0.412 / 0.240` | `0.707 / 0.425 / 0.151` | `0.797 / 0.561 / 0.217` | `0.830 / 0.574 / 0.231` | `0.957 / 0.871 / 0.825` | `0.810` | `16,593 B` | `1,086 us` (`921 Hz`) |
+| **Track 1: Joint 1D Physics** | `0.968 /` **`0.958 / 0.969`** | `0.967 /` **`0.958 / 0.961`** | `0.902 / 0.516 / 0.150` | `0.712 / 0.288 / 0.168` | `0.670 / 0.225 / 0.148` | `0.967 /` **`0.958 / 0.969`** | `0.844` | `0 B` ops (`348 B`) | `1,753 us` (`570 Hz`) |
+| **Track 2: Hybrid Fusion** | **`0.972`** `/ 0.958 / 0.961` | **`0.971`** `/ 0.957 / 0.952` | `0.922 /` **`0.565`** `/ 0.168` | **`0.958 / 0.801 / 0.755`** | **`0.968 / 0.746 / 0.635`** | **`0.971`** `/ 0.958 / 0.968` | **`0.958`** | `420 B` (`72 B` TMR) | `2,018 us` (`496 Hz`) |
+| **Track 3: Pure WERR Native** | `0.935 / 0.404 / 0.472` | `0.935 / 0.404 / 0.472` | **`0.946`** `/ 0.474 /` **`0.365`** | `0.582 / 0.076 / 0.176` | `0.545 / 0.073 / 0.167` | `0.935 / 0.412 / 0.473` | `0.789` | **`24 B`** (`72 B` TMR) | **`697 us` (`1,435 Hz`)** |
+
+![Sprint 2 UAV Stress Matrix](results/figures/fig3_sprint2_uav_stress_matrix.png)
+
+![Sprint 2 UAV Footprint and Hardware SEU Audit](results/figures/fig4_sprint2_uav_footprint_and_seu.png)
 
 ---
 
-## 4. Türkçe Özet (Sprint 1 Bulguları)
+## 5. Master Documents & Unit Tests
 
-Bu çalışma reposu, uydu orman yangını tespiti (**Sprint 1: `Sen2Fire`**, 2.466 gerçek Sentinel-2 + Sentinel-5P yaması) ve İHA anomali refleksi (**Sprint 2: `UAV-SEAD` & `NanoBench`**) için üç kulvarı birebir aynı resmi sahne bölünmesi (`scene1+2` eğitim, `scene3` doğrulama, kör `scene4` test) ve aynı 6 yörünge stres testinde kıyaslar:
-
-1. **Kulvar 1 (`track1_joint_readable_physics/`):** Ağırlıksız okunabilir fizik operatörleri + `Patch P6` + `Lag-1`. Temiz `scene4` üzerinde `0.751` Patch AUROC ile `232.8 KB` Edge CNN'i (`0.732`) geçti; `0.2x-5.0x` parlaklık kaymasında sıfır kayıp verdi (`2.6e-7` sapma) ve `10m -> 20m` çözünürlük testinde `0.760` AUROC ile kısayol taşımadığını kanıtladı. Ancak `%50` spektral bant kaybında korumasız ham oranlar `0.561` AUROC'a düştü.
-2. **Kulvar 2 (`track2_hybrid_fusion/`):** Kulvar 1 + `[NASA Space Apps 2026: OrbitalSAR Reflex]` `24-bayt CRC-16` paketi + `[WerrSoma / SomaOrbit]` `72-bayt` TMR kilidi ve otonom `%50` bant kaybı iyileştirme refleksi. `%50` yardımcı bant kaybında Kulvar 1'i **`+17.5 puan`** kurtararak `0.736` AUROC'a taşıdı ve **5 stres rejiminin ortalamasında tüm modeller arasında 1. (`0.725` AUROC)** oldu (`296 bayt`, Edge CNN'den `805 kat` küçük).
-3. **Kulvar 3 (`track3_werr_native/`):** Kulvar 1'den %100 bağımsız (sıfır ortak import), yalnızca **`24 bayt` çekirdek (`72 bayt` TMR)** boyutunda Sabit-Depolamalı $O(1)$ `WerrSoma-Core` (`Q16.16` Karmaşık Kuadratik Sınır Dinamikleri $\partial\mathcal{M}$, $\mathbb{Z}/9\mathbb{Z}$ Modüler Kalan Halkası, GABAerjik E/I homeostazı) + `24-bayt CRC-16` paketi. **6 yörünge rejiminin 6'sında da en yüksek `Patch AP` (`0.440-0.586`)**, 5/6 rejimde en yüksek `Patch F1` (`0.590-0.600`, Edge CNN parlaklık/kozmik ışın altında `0.350-0.382`'ye düşerken), **en hızlı tek çekirdek gecikmesi (`79.7 ms`)** ve `9.935 kat` küçük çekirdek belleğiyle (radyasyon SEU testinde Edge CNN `BER=1e-4`'te `0.477` AUROC ile çökerken `576/576` TMR kurtarma + `192/192` CRC-16 yakalama) yörünge erken uyarısında öne çıktı.
+- **[`docs/STEP2_STRATEGIC_ANALYSIS_AND_ROADMAP_TR.md`](docs/STEP2_STRATEGIC_ANALYSIS_AND_ROADMAP_TR.md)**: Strategic analysis of OroraTech, ISERA (`TURQ NPU`), Dr. M. Umut Demirezen, Dr. Umut A. Yildiz (`Plan-S`), `UAV-SEAD`, `NanoBench`, `LifeLens`, and `GEMOT`.
+- **[`docs/IP_AND_TRACK_BOUNDARIES.md`](docs/IP_AND_TRACK_BOUNDARIES.md)**: Explicit three-track attribution, `WERR-STD-2026-REV4.1` terminology rules, and `TR 2026/016633` patent guardrails (public Zenodo v2.0.0 interface only).
+- **Unit & Invariance Tests:** Run `python tests/test_three_tracks_unit.py` (Sprint 1) and `python tests/test_sprint2_uav_unit.py` (Sprint 2).

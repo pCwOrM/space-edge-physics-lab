@@ -1,0 +1,610 @@
+{
+  "dataset": "UAV-SEAD (arXiv:2602.13900)",
+  "hf_repo": "aykutkabaoglu/UAV-SEAD_State_Estimation_Anomaly_Dataset",
+  "license": "CC BY 4.0",
+  "selected_categorized_flights": 1255,
+  "valid_flights": 1255,
+  "failed_or_short": 0,
+  "high_coverage_columns_ge85pct": [
+    {
+      "col": "timestamp",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "actuator_controls_0.timestamp_sample",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "actuator_controls_0.control[0]",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "actuator_controls_0.control[1]",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "actuator_controls_0.control[2]",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "actuator_controls_0.control[3]",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "actuator_controls_0.control[4]",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "actuator_controls_0.control[5]",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "actuator_controls_0.control[6]",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "actuator_controls_0.control[7]",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "battery_status.voltage_v",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "battery_status.voltage_filtered_v",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "battery_status.current_a",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "battery_status.current_filtered_a",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "battery_status.discharged_mah",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "battery_status.remaining",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "battery_status.scale",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "battery_status.cell_count",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "battery_status.connected",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "battery_status.priority",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "battery_status.warning",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "cpuload.load",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "cpuload.ram_usage",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "estimator_status.control_mode_flags",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "estimator_status.pos_horiz_accuracy",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "estimator_status.pos_vert_accuracy",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "estimator_status.mag_test_ratio",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "estimator_status.vel_test_ratio",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "estimator_status.pos_test_ratio",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "estimator_status.hgt_test_ratio",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "estimator_status.tas_test_ratio",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "estimator_status.hagl_test_ratio",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "estimator_status.beta_test_ratio",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "estimator_status.time_slip",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "estimator_status.gps_check_fail_flags",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "estimator_status.filter_fault_flags",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "estimator_status.innovation_check_flags",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "estimator_status.solution_status_flags",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "estimator_status.health_flags",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "estimator_status.timeout_flags",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "input_rc.timestamp_last_signal",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "input_rc.channel_count",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "input_rc.rssi",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "input_rc.rc_lost_frame_count",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "input_rc.rc_total_frame_count",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "input_rc.rc_ppm_frame_length",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "input_rc.values[0]",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "input_rc.values[1]",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "input_rc.values[2]",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "input_rc.values[3]",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "input_rc.values[4]",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "input_rc.values[5]",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "input_rc.values[6]",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "input_rc.values[7]",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "input_rc.values[8]",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "input_rc.values[9]",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "input_rc.values[10]",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "input_rc.values[11]",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "input_rc.values[12]",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "input_rc.values[13]",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "input_rc.values[14]",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "input_rc.values[15]",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "input_rc.values[16]",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "input_rc.values[17]",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "input_rc.rc_failsafe",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "input_rc.rc_lost",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "input_rc.input_source",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "manual_control_setpoint.x",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "manual_control_setpoint.y",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "manual_control_setpoint.z",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "manual_control_setpoint.r",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "manual_control_setpoint.flaps",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "manual_control_setpoint.aux1",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "manual_control_setpoint.aux2",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "manual_control_setpoint.aux3",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "manual_control_setpoint.aux4",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "manual_control_setpoint.aux5",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "manual_control_setpoint.data_source",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "sensor_combined.gyro_rad[0]",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "sensor_combined.gyro_rad[1]",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "sensor_combined.gyro_rad[2]",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "sensor_combined.gyro_integral_dt",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "sensor_combined.accelerometer_timestamp_relative",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "sensor_combined.accelerometer_m_s2[0]",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "sensor_combined.accelerometer_m_s2[1]",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "sensor_combined.accelerometer_m_s2[2]",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "sensor_combined.accelerometer_integral_dt",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "system_power.usb_connected",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "system_power.brick_valid",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "system_power.usb_valid",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "system_power.servo_valid",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "vehicle_attitude.q[0]",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "vehicle_attitude.q[1]",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "vehicle_attitude.q[2]",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "vehicle_attitude.q[3]",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "vehicle_attitude.delta_q_reset[0]",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "vehicle_attitude.delta_q_reset[1]",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "vehicle_attitude.delta_q_reset[2]",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "vehicle_attitude.delta_q_reset[3]",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "vehicle_attitude.quat_reset_counter",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "vehicle_attitude_setpoint.roll_body",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "vehicle_attitude_setpoint.pitch_body",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "vehicle_attitude_setpoint.yaw_body",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "vehicle_attitude_setpoint.yaw_sp_move_rate",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "vehicle_attitude_setpoint.q_d[0]",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "vehicle_attitude_setpoint.q_d[1]",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "vehicle_attitude_setpoint.q_d[2]",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "vehicle_attitude_setpoint.q_d[3]",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "vehicle_attitude_setpoint.roll_reset_integral",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "vehicle_attitude_setpoint.pitch_reset_integral",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "vehicle_attitude_setpoint.yaw_reset_integral",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "vehicle_attitude_setpoint.fw_control_yaw",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "vehicle_attitude_setpoint.apply_flaps",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "vehicle_land_detected.landed",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "vehicle_land_detected.freefall",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "vehicle_land_detected.ground_contact",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "vehicle_land_detected.maybe_landed",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "vehicle_local_position.ref_timestamp",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "vehicle_local_position.ref_lat",
+      "count": 1255,
+      "frac": 1.0
+    },
+    {
+      "col": "vehicle_local_position.ref_lon",
+      "count": 1255,
+      "frac": 1.0
+    }
+  ]
+}
