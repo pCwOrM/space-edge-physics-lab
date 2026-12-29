@@ -9,6 +9,7 @@
 [![Sprint 1](https://img.shields.io/badge/Sprint%201-Sen2Fire%20SEALED-059669?style=flat)](results/SPRINT1_SEN2FIRE_3TRACK_REPORT.md)
 [![Sprint 2](https://img.shields.io/badge/Sprint%202-UAV--SEAD%20%2B%20NanoBench%20SEALED-059669?style=flat)](results/SPRINT2_UAV_3TRACK_REPORT.md)
 [![Sprint 3](https://img.shields.io/badge/Sprint%203-C99%20%2B%20iCE40UP5K%20RTL%20SEALED-059669?style=flat)](results/SPRINT3_HARDWARE_SILICON_REPORT.md)
+[![Sprint 4](https://img.shields.io/badge/Sprint%204-All--3%20C99%20%2B%20Dual--Tier%20FPGA%20SEALED-059669?style=flat)](results/SPRINT4_ALL3_HARDWARE_SILICON_REPORT.md)
 
 ---
 
@@ -19,6 +20,7 @@ This repository benchmarks lightweight, radiation-tolerant, and interpretable ph
 - **Sprint 2A (`UAV-SEAD`, Full-Scale PX4 UAVs):** `1,255` real categorized PX4 flights across `140` dates (*arXiv:2602.13900*), blind test on `28` unseen flight dates (`215` flights, `4,835` windows).
 - **Sprint 2B (`NanoBench`, 27g Crazyflie 2.1 Nano-Quadrotors):** `107` real flights (`435,394` 100 Hz rows, *arXiv:2603.09908*), blind test on `21` unseen flights detecting real mm-accurate Vicon-verified onboard EKF divergence (`> 0.20 m`) from onboard sensors only.
 - **Sprint 3 (Bare-Metal C99, Lattice `iCE40UP5K` Silicon RTL & 5-Seed / SEU Rigor):** Zero-malloc C99 (`3,759 B` `.text`, `0 B` `.data/.bss`, **`102.34 kHz`**, `0.0` bit-exact diff vs Python across `5,776` UAV windows), real `Yosys 0.33` synthesis onto a $5 Lattice `iCE40UP5K` FPGA (**`999 SB_LUT4` [`18.92%`], `3/8` DSPs, `0` BRAM, `iverilog PASS`**), `5`-seed TCN + `1,000`-resample paired bootstrap `95%` CIs (`P = 1.000` on severe stress), and `5`-point Monte Carlo SRAM SEU curves (`BER = 1e-6..1e-3`).
+- **Sprint 4 (All-3-Tracks Zero-Malloc C99, Full-Weight 3x TMR SEU & Unified Dual-Tier $5 FPGA):** Brings **Track 1 & Track 2** into `< 10 KB` total zero-malloc C99 (`23.03 / 20.42 / 89.12 kHz` on `UAV-SEAD`, `<= 8.9e-8` parity across `5,776` windows), proves **`100.0%` exact survival / `0.0%` collapse** for Full-Weight 3x TMR Track 2 (`900-1,068 B`) at `BER = 1e-3` (vs `4-6%` bare Track 1 and `70-90%` 1D-TCN), and synthesizes **ALL 3 TRACKS + Unified Dual-Tier Avionics Top (`1,436 SB_LUT4` [`27.2%`], `4/8` DSPs, `0` BRAM)** onto ONE $5 `iCE40UP5K` FPGA (`iverilog PASS`).
 
 | Track | Folder | Technology Scope & Explicit Source Attribution |
 | :---: | :--- | :--- |
@@ -103,8 +105,27 @@ Full report: [`results/SPRINT3_HARDWARE_SILICON_REPORT.md`](results/SPRINT3_HARD
 
 ---
 
-## 6. Master Documents & Unit Tests
+## 6. Sprint 4 Sealed All-3-Tracks Bare-Metal C99, Full-Weight TMR & Unified Dual-Tier FPGA
 
+Full report: [`results/SPRINT4_ALL3_HARDWARE_SILICON_REPORT.md`](results/SPRINT4_ALL3_HARDWARE_SILICON_REPORT.md) · Plain-language TR: [`results/SPRINT4_PLAIN_LANGUAGE_SUMMARY_TR.md`](results/SPRINT4_PLAIN_LANGUAGE_SUMMARY_TR.md) · Executive Partner Brief (EN/TR): [`docs/SPACE_EDGE_EXECUTIVE_HARDWARE_BRIEF_EN_TR.md`](docs/SPACE_EDGE_EXECUTIVE_HARDWARE_BRIEF_EN_TR.md) · JSON: [`results/sprint4/sprint4_all3_hardware_results.json`](results/sprint4/sprint4_all3_hardware_results.json) (`SHA-256: 83c05f55...`)
+
+| Track / Hardware Target | Zero-Malloc C99 Speed (`UAV-SEAD` / `NanoBench`, Parity) | $5 Lattice `iCE40UP5K` FPGA (`Yosys 0.33`) | Hardware SRAM SEU @ `BER = 1e-3` (Collapse / Exact) |
+| :--- | :---: | :---: | :---: |
+| **Baseline: `EdgeFlightTCN` (`63.7-66.4 KB`)** | `0.97 / 0.89 kHz` (PyTorch) | Does not fit (`BRAM/DSP`) | **`70-90%` collapse** (`AUROC 0.488-0.496`) |
+| **Track 1: Joint 1D Physics (`296-352 B`)** | **`23.03 / 8.15 kHz`** (`<= 8.9e-8`) | **`471 LUT4` (`8.9%`), `1/8` DSP, `0` BRAM** | `4-6%` collapse (bare SRAM, no TMR) |
+| **Track 2: Hybrid + Full 3x TMR (`900-1,068 B`)** | **`20.42 / 6.77 kHz`** (`14.4 / 5.9` @ 50% drop, `<= 8.9e-8`) | **`665 LUT4` (`12.6%`), `1/8` DSP, `0` BRAM** | **`0.0%` collapse (`100.0%` exact, 50/50)** |
+| **Track 3: Pure WERR Native (`24 B` / `72 B` TMR)** | **`89.12 / 47.41 kHz`** (**`0.0`** diff) | **`999 LUT4` (`18.9%`), `3/8` DSP, `0` BRAM** | **`0.0%` collapse (`100.0%` exact, 50/50)** |
+| **Unified Dual-Tier Chip (`Tier A + Tier B`)** | `9,968 B` total ROM (`0 B` `.data/.bss`, `0` malloc) | **`1,436 LUT4` (`27.2%`), `4/8` DSP, `0` BRAM (`72.8%` free)** | **Full TMR + `192/192` CRC-16 (`iverilog PASS`)** |
+
+![Sprint 4 All-3-Tracks C99 Speed and Dual-Tier FPGA Matrix](results/figures/fig7_sprint4_all3_c99_and_dual_tier_fpga.png)
+
+![Sprint 4 Full-Weight TMR vs Bare SRAM SEU Curves Across All Tracks](results/figures/fig8_sprint4_full_tmr_seu_all_tracks.png)
+
+---
+
+## 7. Master Documents & Unit Tests
+
+- **[`docs/SPACE_EDGE_EXECUTIVE_HARDWARE_BRIEF_EN_TR.md`](docs/SPACE_EDGE_EXECUTIVE_HARDWARE_BRIEF_EN_TR.md)**: NDA-safe 2-page bilingual executive brief for `ISERA (TURQ NPU)`, `Plan-S`, and aerospace hardware partners.
 - **[`docs/STEP2_STRATEGIC_ANALYSIS_AND_ROADMAP_TR.md`](docs/STEP2_STRATEGIC_ANALYSIS_AND_ROADMAP_TR.md)**: Strategic analysis of OroraTech, ISERA (`TURQ NPU`), Dr. M. Umut Demirezen, Dr. Umut A. Yildiz (`Plan-S`), `UAV-SEAD`, `NanoBench`, `LifeLens`, and `GEMOT`.
 - **[`docs/IP_AND_TRACK_BOUNDARIES.md`](docs/IP_AND_TRACK_BOUNDARIES.md)**: Explicit three-track attribution, `WERR-STD-2026-REV4.1` terminology rules, and `TR 2026/016633` patent guardrails (public Zenodo v2.0.0 interface only).
-- **Unit & Invariance Tests:** Run `python tests/test_three_tracks_unit.py` (Sprint 1), `python tests/test_sprint2_uav_unit.py` (Sprint 2), and `python tests/test_sprint3_unit.py` (Sprint 3).
+- **Unit & Invariance Tests:** Run `python tests/test_three_tracks_unit.py` (Sprint 1), `python tests/test_sprint2_uav_unit.py` (Sprint 2), `python tests/test_sprint3_unit.py` (Sprint 3), and `python tests/test_sprint4_unit.py` (Sprint 4).
