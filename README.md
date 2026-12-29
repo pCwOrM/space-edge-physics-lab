@@ -57,6 +57,7 @@ Machine-readable sealed ledger: [`results/sen2fire_3track_results.json`](results
 - **[`docs/STEP2_STRATEGIC_ANALYSIS_AND_ROADMAP_TR.md`](docs/STEP2_STRATEGIC_ANALYSIS_AND_ROADMAP_TR.md)**: Strategic analysis of OroraTech, ISERA (`TURQ NPU`), Dr. M. Umut Demirezen, Dr. Umut A. Yildiz (`Plan-S`), `UAV-SEAD`, `NanoBench`, `LifeLens`, and `GEMOT`, with explicit attribution to prior NASA Space Apps 2026 and WerrSoma work.
 - **[`docs/IP_AND_TRACK_BOUNDARIES.md`](docs/IP_AND_TRACK_BOUNDARIES.md)**: Explicit three-track attribution, `WERR-STD-2026-REV4.1` terminology rules, and `TR 2026/016633` patent guardrails (public Zenodo v2.0.0 interface only).
 - **[`results/SPRINT1_SEN2FIRE_3TRACK_REPORT.md`](results/SPRINT1_SEN2FIRE_3TRACK_REPORT.md)**: Full English + Turkish Sprint 1 empirical report.
+- **[`results/SPRINT1_PLAIN_LANGUAGE_SUMMARY_TR.md`](results/SPRINT1_PLAIN_LANGUAGE_SUMMARY_TR.md)**: Plain-language Turkish summary of the Sprint 1 orbital wildfire benchmark findings.
 - **Unit & Invariance Verification:** Run `python tests/test_three_tracks_unit.py` (verifies Track 3 AST independence, `192/192` CRC-16, `576/576` TMR, `7.5x` exposure invariance, and Lean 4 `Q16.16` parity).
 
 ---
