@@ -116,9 +116,13 @@ def werrsoma_uav_v2_pergroup_ei(
     half = W // 2
     grp_rough = []
     grp_burst = []
+    grp_crest = []
     grp_drift = []
     grp_smooth = []
     grp_rms_means: Dict[str, float] = {}
+    grp_rms_max: Dict[str, float] = {}
+    grp_crest_map: Dict[str, float] = {}
+    grp_drift_map: Dict[str, float] = {}
 
     for gname, idxs in group_slices.items():
         g_alive = [i for i in idxs if i < C and alive[i]]
@@ -127,14 +131,17 @@ def werrsoma_uav_v2_pergroup_ei(
         xg = x[g_alive]
         rg = rms[g_alive]
         grp_rms_means[gname] = float(np.mean(rg))
+        grp_rms_max[gname] = float(np.max(rg))
 
         # Per-channel dimensionless normalized trajectory (cancels both per-unit scale and global gain g!)
         xn = xg / (rg[:, None] + eps)
         dx = np.diff(xn, axis=-1)
         # Refractory derivative persistence (multi-step anomalies survive; noise cancels)
         dx_p = float(np.mean(np.sqrt(np.maximum(dx[:, :-1] * dx[:, 1:], 0.0))))
-        # Tail burst fraction above 2.2x channel RMS
-        t_b = float(np.mean(np.max(np.abs(xn), axis=-1) > 2.2))
+        # Tail burst fraction above 2.2x channel RMS + smooth dimensionless crest factor
+        max_abs_ch = np.max(np.abs(xn), axis=-1)
+        t_b = float(np.mean(max_abs_ch > 2.2))
+        c_f = float(np.mean(np.maximum(0.0, max_abs_ch - 1.2)))
         # Per-channel temporal energy drift (dimensionless log ratio of 2nd half vs 1st half RMS!)
         e1 = np.sqrt(np.mean(xg[:, :half] ** 2, axis=-1)) + eps
         e2 = np.sqrt(np.mean(xg[:, half:] ** 2, axis=-1)) + eps
@@ -146,36 +153,38 @@ def werrsoma_uav_v2_pergroup_ei(
 
         grp_rough.append(dx_p)
         grp_burst.append(t_b)
+        grp_crest.append(c_f)
         grp_drift.append(h_d)
         grp_smooth.append(ac1)
+        grp_crest_map[gname] = c_f
+        grp_drift_map[gname] = h_d
 
     if not grp_rough:
         return 0.0, 0.0, 1.0, n_dead
 
-    # Excitatory Pathway A: Innovation / Estimator contrast (only compares matched physical groups if both alive!)
-    if "innov" in grp_rms_means and "accel" in grp_rms_means:
-        in_alive = [i for i in group_slices["innov"] if i < C and alive[i]]
-        # Use dimensionless intra-group peak-to-median contrast + innovation/accel ratio
-        in_r = rms[in_alive]
-        in_contrast = float(np.max(in_r) / (float(np.median(in_r)) + eps))
-        in_acc_ratio = float(grp_rms_means["innov"] / (grp_rms_means["accel"] + eps))
-        # Bounded log-compressed contrast so extreme unit differences stay well-behaved
-        e_innov = float(0.65 * np.log1p(min(in_acc_ratio, 50.0)) + 0.35 * np.log1p(in_contrast))
-    elif "innov" in grp_rms_means:
-        in_alive = [i for i in group_slices["innov"] if i < C and alive[i]]
-        in_r = rms[in_alive]
-        e_innov = float(np.log1p(float(np.max(in_r) / (float(np.median(in_r)) + eps))))
+    # Physically matched angular-to-inertial agitation ratio (gyro/accel, strictly gain-invariant!)
+    if "gyro" in grp_rms_means and "accel" in grp_rms_means:
+        ga_ag = float(np.log1p(grp_rms_means["gyro"] / (grp_rms_means["accel"] + eps)))
     else:
-        # Innovation group fully wiped out -> use mean per-group drift & burst energy (completely unit-agnostic!)
-        e_innov = float(np.mean(grp_drift) + np.mean(grp_burst))
+        ga_ag = 0.0
 
-    # Excitatory Pathway B: Per-group unit-agnostic kinematic roughness + burst + temporal drift
-    # NOTE: Zero dependence on cross-group absolute magnitudes (e.g. PWM 40000 vs IMU 1.0)!
+    # Excitatory Pathway A: Estimator/Innovation drive without mixed-unit intra-group distortion
+    if "innov" in grp_rms_max and "accel" in grp_rms_means:
+        in_acc_ratio = float(grp_rms_max["innov"] / (grp_rms_means["accel"] + eps))
+        e_innov = float(0.65 * np.log1p(in_acc_ratio) + 0.35 * (grp_crest_map["innov"] + grp_drift_map["innov"]))
+    elif "innov" in grp_crest_map:
+        e_innov = float(grp_crest_map["innov"] + grp_drift_map["innov"])
+    else:
+        # Innovation group wiped out -> smooth dimensionless fallback via gyro agitation + crest/drift
+        e_innov = float(0.65 * ga_ag + 0.35 * (float(np.mean(grp_crest)) + float(np.mean(grp_drift))))
+
+    # Excitatory Pathway B: Per-group unit-agnostic kinematic roughness + burst + temporal drift + gyro/accel agitation
     e_kin = float(
-        1.5 * float(np.mean(grp_rough))
-        + 0.9 * float(np.mean(grp_burst))
-        + 1.1 * float(np.mean(grp_drift))
-        + 0.5 * float(np.max(grp_rough))
+        1.4 * float(np.mean(grp_rough))
+        + 0.8 * float(np.mean(grp_burst))
+        + 1.0 * float(np.mean(grp_drift))
+        + 0.4 * float(np.max(grp_rough))
+        + 0.6 * ga_ag
     )
 
     # GABAergic Inhibitory Shunt: Per-group smooth temporal coherence
@@ -289,7 +298,12 @@ def calibrate_track3_uav_v2_seed(
             esc_s, in_u = q16_escape_quad_scalar(cx_q, cy_q, max_iter=9)
             b_e = (9.0 - float(esc_s)) / 9.0
             sc[i] = min(1.0, max(0.0, 0.70 * v_mem + 0.30 * b_e * (1.0 if in_u else 0.85)))
-        for th in np.linspace(0.20, 0.92, 37):
+        # Calibrate threshold strictly over empirical validation quantiles (prevents zero-alert collapse)
+        cand_ths = np.unique(np.concatenate([
+            np.linspace(0.20, 0.92, 37),
+            np.quantile(sc, np.linspace(0.50, 0.98, 49)),
+        ]))
+        for th in cand_ths:
             pred = sc >= th
             tp = int(np.sum(pred & y_val_b))
             fp = int(np.sum(pred & (~y_val_b)))

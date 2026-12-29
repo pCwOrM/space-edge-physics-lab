@@ -68,8 +68,9 @@ float werr_track3_uav_v2_infer_c99(
     const float *win,         /* row-major (C, W) */
     int C,
     int W,
-    const int *grp_ids,       /* length C, group index in [0..n_groups-1]; last group = innov, group 1 = accel */
+    const int *grp_ids,       /* length C, group index in [0..n_groups-1] */
     int n_groups,
+    int gyro_grp_id,
     int accel_grp_id,
     int innov_grp_id,
     const uint8_t tmr_seed_72b[WERR_TMR_BYTES],

@@ -75,9 +75,12 @@ module tb_werr_space_edge;
         sensory_dx_q16 = 0; sensory_dy_q16 = 0;
         #20 rst_n = 1;
 
-        /* 1. Lean 4 Q16.16 parity vectors:
-         *    Vec 1: cx=65536, cy=65536 -> esc=2, unit=1
-         *    Vec 2: cx=0,     cy=16384 -> esc=9, unit=0 */
+        /* 1. Lean 4 Q16.16 parity vectors (positive, negative, escaping, clamped, bounded):
+         *    Vec 1: cx=+65536,  cy=+65536  -> esc=2, unit=1
+         *    Vec 2: cx=0,       cy=+16384  -> esc=9, unit=0
+         *    Vec 3: cx=-65536,  cy=-65536  -> esc=3, unit=0
+         *    Vec 4: cx=+200000, cy=-200000 (clamped +/-131072) -> esc=1, unit=1
+         *    Vec 5: cx=+32768,  cy=-45875  -> esc=4, unit=1 */
         lean_ok = 1;
         tmr_a = 192'd0; tmr_b = 192'd0; tmr_c = 192'd0;
         sensory_dx_q16 = 32'sd65536; sensory_dy_q16 = 32'sd65536;
@@ -90,6 +93,24 @@ module tb_werr_space_edge;
         start = 1; @(negedge clk); start = 0;
         wait (done); #1;
         if (escape_step !== 4'd9 || in_unit_group !== 1'b0) lean_ok = 0;
+
+        @(negedge clk);
+        sensory_dx_q16 = -32'sd65536; sensory_dy_q16 = -32'sd65536;
+        start = 1; @(negedge clk); start = 0;
+        wait (done); #1;
+        if (escape_step !== 4'd3 || in_unit_group !== 1'b0) lean_ok = 0;
+
+        @(negedge clk);
+        sensory_dx_q16 = 32'sd200000; sensory_dy_q16 = -32'sd200000; /* clamped to +/-131072 */
+        start = 1; @(negedge clk); start = 0;
+        wait (done); #1;
+        if (escape_step !== 4'd1 || in_unit_group !== 1'b1) lean_ok = 0;
+
+        @(negedge clk);
+        sensory_dx_q16 = 32'sd32768; sensory_dy_q16 = -32'sd45875;
+        start = 1; @(negedge clk); start = 0;
+        wait (done); #1;
+        if (escape_step !== 4'd4 || in_unit_group !== 1'b1) lean_ok = 0;
 
         /* 2. Exhaustive 576/576 single-bit TMR voter check */
         tmr_ok = 0;

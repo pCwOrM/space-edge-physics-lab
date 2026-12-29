@@ -93,13 +93,13 @@ int main(int argc, char **argv) {
     q16_ns_per_call = (now_ns() - t0) / 1000000.0;
 
     if (argc >= 2) {
-        /* Binary file format: int32 N, C, W, n_groups, accel_gid, innov_gid;
+        /* Binary file format: int32 N, C, W, n_groups, gyro_gid, accel_gid, innov_gid;
          * int32 grp_ids[C]; uint8 tmr_72b[72]; float32 wins[N*C*W]; float32 py_scores[N] */
         FILE *fp = fopen(argv[1], "rb");
         if (fp) {
-            int32_t meta[6];
-            if (fread(meta, sizeof(int32_t), 6, fp) == 6) {
-                int N = meta[0], C = meta[1], W = meta[2], ng = meta[3], ag = meta[4], ig = meta[5];
+            int32_t meta[7];
+            if (fread(meta, sizeof(int32_t), 7, fp) == 7) {
+                int N = meta[0], C = meta[1], W = meta[2], ng = meta[3], gg = meta[4], ag = meta[5], ig = meta[6];
                 int32_t grp_ids[64];
                 uint8_t seed_tmr[72];
                 size_t r_ok = 0;
@@ -116,7 +116,7 @@ int main(int argc, char **argv) {
                 double ts0 = now_ns();
                 for (int i = 0; i < N; ++i) {
                     float c_sc = werr_track3_uav_v2_infer_c99(
-                        wins + (size_t)i * C * W, C, W, grp_ids, ng, ag, ig, seed_tmr, out_pkt
+                        wins + (size_t)i * C * W, C, W, grp_ids, ng, gg, ag, ig, seed_tmr, out_pkt
                     );
                     double d = fabs((double)c_sc - (double)py_sc[i]);
                     if (d > max_abs_diff) max_abs_diff = d;

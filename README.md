@@ -8,6 +8,7 @@
 [![Track 3](https://img.shields.io/badge/Track%203-WERR%20Native-059669?style=flat)](track3_werr_native/)
 [![Sprint 1](https://img.shields.io/badge/Sprint%201-Sen2Fire%20SEALED-059669?style=flat)](results/SPRINT1_SEN2FIRE_3TRACK_REPORT.md)
 [![Sprint 2](https://img.shields.io/badge/Sprint%202-UAV--SEAD%20%2B%20NanoBench%20SEALED-059669?style=flat)](results/SPRINT2_UAV_3TRACK_REPORT.md)
+[![Sprint 3](https://img.shields.io/badge/Sprint%203-C99%20%2B%20iCE40UP5K%20RTL%20SEALED-059669?style=flat)](results/SPRINT3_HARDWARE_SILICON_REPORT.md)
 
 ---
 
@@ -17,6 +18,7 @@ This repository benchmarks lightweight, radiation-tolerant, and interpretable ph
 - **Sprint 1 (`Sen2Fire`, Satellite Wildfire):** `2,466` real Sentinel-2 + Sentinel-5P tiles (Zenodo `10881058`), blind test on unseen `scene4` (`504` tiles).
 - **Sprint 2A (`UAV-SEAD`, Full-Scale PX4 UAVs):** `1,255` real categorized PX4 flights across `140` dates (*arXiv:2602.13900*), blind test on `28` unseen flight dates (`215` flights, `4,835` windows).
 - **Sprint 2B (`NanoBench`, 27g Crazyflie 2.1 Nano-Quadrotors):** `107` real flights (`435,394` 100 Hz rows, *arXiv:2603.09908*), blind test on `21` unseen flights detecting real mm-accurate Vicon-verified onboard EKF divergence (`> 0.20 m`) from onboard sensors only.
+- **Sprint 3 (Bare-Metal C99, Lattice `iCE40UP5K` Silicon RTL & 5-Seed / SEU Rigor):** Zero-malloc C99 (`3,759 B` `.text`, `0 B` `.data/.bss`, **`102.34 kHz`**, `0.0` bit-exact diff vs Python across `5,776` UAV windows), real `Yosys 0.33` synthesis onto a $5 Lattice `iCE40UP5K` FPGA (**`999 SB_LUT4` [`18.92%`], `3/8` DSPs, `0` BRAM, `iverilog PASS`**), `5`-seed TCN + `1,000`-resample paired bootstrap `95%` CIs (`P = 1.000` on severe stress), and `5`-point Monte Carlo SRAM SEU curves (`BER = 1e-6..1e-3`).
 
 | Track | Folder | Technology Scope & Explicit Source Attribution |
 | :---: | :--- | :--- |
@@ -84,8 +86,25 @@ Full report: [`results/SPRINT2_UAV_3TRACK_REPORT.md`](results/SPRINT2_UAV_3TRACK
 
 ---
 
-## 5. Master Documents & Unit Tests
+## 5. Sprint 3 Sealed Silicon, Bare-Metal C99 & Statistical Rigor Scoreboard
+
+Full report: [`results/SPRINT3_HARDWARE_SILICON_REPORT.md`](results/SPRINT3_HARDWARE_SILICON_REPORT.md) · Plain-language TR: [`results/SPRINT3_PLAIN_LANGUAGE_SUMMARY_TR.md`](results/SPRINT3_PLAIN_LANGUAGE_SUMMARY_TR.md) · JSON: [`results/sprint3/sprint3_master_results.json`](results/sprint3/sprint3_master_results.json) (`SHA-256: cf3e6271...`)
+
+| Verification Pillar | Key Sealed Measurement (`pcworm-root`) | Source Code |
+| :--- | :--- | :--- |
+| **Bare-Metal C99 (`gcc 13.3.0`)** | **`3,759 B` `.text`, `0 B` `.data/.bss`** (zero `malloc`); **`max_abs_diff = 0.0`** vs Python (`5,776` windows); **`102.34 kHz` (`9.77 us`)** on `UAV-SEAD` (`105x` faster than TCN), **`43.78 kHz` (`22.84 us`)** on `NanoBench`; raw Q16.16 core **`22.4-23.3 ns/eval`** | [`hardware/c_embedded/`](hardware/c_embedded/) |
+| **Verilog-2001 RTL + `iCE40UP5K` FPGA (`iverilog` + `Yosys 0.33`)** | `iverilog` **`PASS`** (`5/5` Lean 4 Q16.16 vectors, `576/576` TMR, `192/192` CRC-16); Full top `werr_space_edge_top`: **`999 / 5,280 SB_LUT4` (`18.92%`)**, **`174` DFF (`3.30%`)**, **`3 / 8 SB_MAC16` DSP (`37.5%`)**, **`0 / 30` BRAM (`0.0%`)**, **`0.54 us` @ `50 MHz`** | [`hardware/rtl/`](hardware/rtl/) |
+| **5-Seed TCN + 1,000-Bootstrap 95% CIs** | Track 2 Hybrid beats `EdgeFlightTCN` with **`P = 1.000`** on all 4 severe `NanoBench` stress regimes (`R1 +0.211`, `R2 +0.216`, `R3a +0.162`, `R3b +0.140`) and on `UAV-SEAD` `R1` (`+0.131`, `P=1.000`) & `R2` (`+0.048`, `P=1.000`) | [`benchmarks/sprint3_hardware_and_robustness/`](benchmarks/sprint3_hardware_and_robustness/) |
+| **5-Point x 10-Trial MC SRAM SEU Curves (`BER = 1e-6..1e-3`)** | `EdgeFlightTCN` collapses `70-90%` of draws at `BER = 1e-3` (`AUROC 0.488-0.496`, `F1 0.019-0.041`), starting at `10%` collapse by `BER = 1e-5` (~5 flips) on `UAV-SEAD`; **`72 B` TMR retains `99.94%` bit-exact survival at `BER = 1e-3`** (100k forced MC flips: 1b `100.0%`, 2b `99.66%`, 3b `98.89%`) | [`results/sprint3/sprint3_master_results.json`](results/sprint3/sprint3_master_results.json) |
+
+![Sprint 3 C99 Speed and iCE40UP5K Silicon Synthesis](results/figures/fig5_sprint3_silicon_and_c99_hardware.png)
+
+![Sprint 3 Paired Bootstrap CIs and Monte Carlo SEU Curves](results/figures/fig6_sprint3_multiseed_ci_and_seu_curves.png)
+
+---
+
+## 6. Master Documents & Unit Tests
 
 - **[`docs/STEP2_STRATEGIC_ANALYSIS_AND_ROADMAP_TR.md`](docs/STEP2_STRATEGIC_ANALYSIS_AND_ROADMAP_TR.md)**: Strategic analysis of OroraTech, ISERA (`TURQ NPU`), Dr. M. Umut Demirezen, Dr. Umut A. Yildiz (`Plan-S`), `UAV-SEAD`, `NanoBench`, `LifeLens`, and `GEMOT`.
 - **[`docs/IP_AND_TRACK_BOUNDARIES.md`](docs/IP_AND_TRACK_BOUNDARIES.md)**: Explicit three-track attribution, `WERR-STD-2026-REV4.1` terminology rules, and `TR 2026/016633` patent guardrails (public Zenodo v2.0.0 interface only).
-- **Unit & Invariance Tests:** Run `python tests/test_three_tracks_unit.py` (Sprint 1) and `python tests/test_sprint2_uav_unit.py` (Sprint 2).
+- **Unit & Invariance Tests:** Run `python tests/test_three_tracks_unit.py` (Sprint 1), `python tests/test_sprint2_uav_unit.py` (Sprint 2), and `python tests/test_sprint3_unit.py` (Sprint 3).

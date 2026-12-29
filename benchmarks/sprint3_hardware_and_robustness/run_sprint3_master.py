@@ -92,10 +92,11 @@ def export_c99_parity_blob(
         for idx in group_slices[gn]:
             if idx < C:
                 grp_ids[idx] = gi
+    gyro_gid = gnames.index("gyro") if "gyro" in gnames else -1
     accel_gid = gnames.index("accel") if "accel" in gnames else -1
     innov_gid = gnames.index("innov") if "innov" in gnames else -1
     with path.open("wb") as f:
-        f.write(struct.pack("<6i", N, C, W, len(gnames), accel_gid, innov_gid))
+        f.write(struct.pack("<7i", N, C, W, len(gnames), gyro_gid, accel_gid, innov_gid))
         f.write(grp_ids.astype("<i4").tobytes())
         f.write(tmr_72b)
         f.write(np.ascontiguousarray(wins, dtype="<f4").tobytes())
@@ -281,15 +282,15 @@ def stage_3_3_verilog_rtl_and_ice40() -> Dict[str, object]:
         synth_stats = {}
         for mod_name in ("tmr_72b_voter", "crc16_ieee_byte", "werr_q16_boundary_core", "werr_space_edge_top"):
             script = f"read_verilog {rtl_dir / 'werr_space_edge_top.v'}; synth_ice40 -dsp -top {mod_name}; stat"
-            rc_y, out_y, err_y = run_cmd(["yosys", "-q", "-p", script], timeout=240)
-            # Parse Yosys stat block cleanly
+            rc_y, out_y, err_y = run_cmd(["yosys", "-p", script], timeout=240)
+            # Parse final Yosys stat block cleanly (after "3. Printing statistics.")
             cells = {}
-            in_stat = False
+            in_final_stat = False
             for ln in out_y.splitlines():
-                if f"=== {mod_name} ===" in ln:
-                    in_stat = True
+                if "Printing statistics." in ln:
+                    in_final_stat = True
                     continue
-                if in_stat:
+                if in_final_stat:
                     m = re.match(r"^\s+(SB_[A-Z0-9_]+)\s+(\d+)\s*$", ln)
                     if m:
                         cells[m.group(1)] = int(m.group(2))
@@ -304,9 +305,11 @@ def stage_3_3_verilog_rtl_and_ice40() -> Dict[str, object]:
                 "SB_DFF_total": dff,
                 "SB_RAM40_4K_bram": bram,
                 "SB_MAC16_dsp": dsp,
+                "ice40up5k_dsp_pct": round(100.0 * dsp / 8.0, 2),
+                "fits_ice40up5k": bool(lut4 <= 5280 and dsp <= 8 and bram <= 30),
                 "cells": cells,
             }
-            print(f"[YOSYS iCE40UP5K {mod_name:24s}] LUT4={lut4} ({100.0*lut4/5280.0:.2f}%), DFF={dff}, BRAM={bram}, DSP={dsp}", flush=True)
+            print(f"[YOSYS iCE40UP5K {mod_name:24s}] LUT4={lut4} ({100.0*lut4/5280.0:.2f}%), DFF={dff}, BRAM={bram}, DSP={dsp}/8 ({100.0*dsp/8.0:.1f}%) FITS={synth_stats[mod_name]['fits_ice40up5k']}", flush=True)
         result["yosys_ice40up5k_synthesis"] = synth_stats
 
     write_status("3.3_verilog_rtl_ice40", "DONE", {
@@ -413,11 +416,51 @@ def stage_3_4_multiseed_and_seu_curves(uav_sead: dict, nanobench: dict, t3v2_art
     return suite_out
 
 
+def stage_3_4_refresh_t3v2_cis(
+    uav_sead: dict, nanobench: dict, t3v2_artifacts: dict, existing_stage_3_4: Dict[str, object]
+) -> Dict[str, object]:
+    """Fast refresh: preserves sealed 5-seed TCN & 5-point SEU curves, updates Track 3 v2 paired 95% CIs."""
+    write_status("3.4_refresh_t3v2_cis", "RUNNING")
+    refreshed = json.loads(json.dumps(existing_stage_3_4))
+    seed0 = 20261229
+
+    for key, ds, groups, s_off in [
+        ("uav_sead", uav_sead, UAV_SEAD_GROUPS, 0),
+        ("nanobench", nanobench, NANOBENCH_GROUPS, 10000),
+    ]:
+        X_tr, y_tr = ds["splits"]["train"]
+        X_va, y_va = ds["splits"]["val"]
+        X_te, y_te = ds["splits"]["test"]
+        t3_v2: Track3WerrNativeUAVv2Model = t3v2_artifacts[key]["model_v2"]
+        reg_arrays = {r: apply_uav_regime(X_te, r, groups, seed_offset=s_off) for r in REGIME_SEEDS}
+
+        # Deterministic seed-0 TCN (exact same seed as full 5-seed run!) for exact paired bootstrap CIs
+        b0 = train_edge_tcn_baseline(X_tr, y_tr, X_va, y_va, epochs=22, batch_size=128, lr=2.5e-3, seed=seed0 + s_off)
+        for r in REGIME_SEEDS:
+            sc_tcn = b0.predict_batch(reg_arrays[r], b0.model_fp32)
+            with ThreadPoolExecutor(max_workers=16) as ex:
+                s_t3 = np.array([d["prob"] for d in ex.map(t3_v2.predict_and_packetize, reg_arrays[r])], dtype=np.float64)
+            refreshed[key]["paired_bootstrap_95ci"][r]["track3v2_minus_tcn"] = paired_bootstrap_ci(
+                y_te, s_t3, sc_tcn, n_boot=1000, seed=SEED + s_off + 1
+            )
+            ci = refreshed[key]["paired_bootstrap_95ci"][r]["track3v2_minus_tcn"]
+            print(f"  [Paired CI T3v2-TCN {key:9s} | {r:23s}] delta={ci['delta_auroc_mean']:+.4f} [{ci['ci95_lo']:+.4f}, {ci['ci95_hi']:+.4f}] P={ci['prob_a_gt_b']:.3f}", flush=True)
+
+    write_status("3.4_refresh_t3v2_cis", "DONE", {"suites": list(refreshed.keys())})
+    return refreshed
+
+
 def main() -> None:
     torch.set_num_threads(16)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     t_all = time.perf_counter()
-    write_status("3.0_init", "RUNNING")
+    refresh_fast = ("--refresh-fast" in sys.argv)
+    out_json = OUT_DIR / "sprint3_master_results.json"
+    existing_3_4 = None
+    if refresh_fast and out_json.exists():
+        existing_3_4 = json.loads(out_json.read_text(encoding="utf-8")).get("stage_3_4_multiseed_and_seu_curves")
+
+    write_status("3.0_init", "RUNNING", {"refresh_fast": refresh_fast})
 
     uav_sead = load_uav_sead_dataset(win_len=32, stride=16)
     nanobench = load_nanobench_dataset(win_len=64, stride=32, ekf_thresh_m=0.20)
@@ -425,7 +468,10 @@ def main() -> None:
     res_3_1, t3v2_artifacts = stage_3_1_track3_v2(uav_sead, nanobench)
     res_3_2 = stage_3_2_c99_baremetal(t3v2_artifacts)
     res_3_3 = stage_3_3_verilog_rtl_and_ice40()
-    res_3_4 = stage_3_4_multiseed_and_seu_curves(uav_sead, nanobench, t3v2_artifacts)
+    if existing_3_4 is not None:
+        res_3_4 = stage_3_4_refresh_t3v2_cis(uav_sead, nanobench, t3v2_artifacts, existing_3_4)
+    else:
+        res_3_4 = stage_3_4_multiseed_and_seu_curves(uav_sead, nanobench, t3v2_artifacts)
 
     # Clean large intermediate binary parity blobs after sealing
     for k in t3v2_artifacts:

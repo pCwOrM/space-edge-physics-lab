@@ -37,24 +37,40 @@ module werr_q16_boundary_core (
     output reg         [3:0]  escape_step,
     output reg                in_unit_group
 );
+    /*
+     * Single-Multiplier Time-Multiplexed Q16.16 Architecture (fits Lattice iCE40UP5K 8-DSP budget!)
+     * Mathematical bound (Lean 4 WerrSomaV2 invariant):
+     *   |cx|, |cy| <= 2.0 (131072). Before escape, zx^2 + zy^2 <= 4.0 (262144), so |zx|,|zy| <= 2.0
+     *   and |nzx|, |nzy| <= 4.0 + 2.0 = 6.0 (393216 < 2^19 = 524288).
+     *   Therefore zx, zy fit strictly in 20-bit signed [-524288, +524287] with zero overflow,
+     *   sharing ONE signed 20x20 multiplier across 3 micro-cycles (PHASE_ZX2 -> PHASE_ZY2 -> PHASE_ZXY)
+     *   for <= 27 clocks/eval (0.54 us @ 50 MHz) and <= 4 SB_MAC16 DSPs (0 BRAM)!
+     */
     localparam signed [31:0] BOUND_POS    = 32'sd131072;   /* +2.0 in Q16.16 */
     localparam signed [31:0] BOUND_NEG    = -32'sd131072;  /* -2.0 in Q16.16 */
-    localparam signed [63:0] ESCAPE_LIMIT = 64'sd262144;   /*  4.0 in Q16.16 */
+    localparam signed [23:0] ESCAPE_LIMIT = 24'sd262144;   /*  4.0 in Q16.16 */
 
-    reg               busy;
+    localparam [1:0] PH_IDLE = 2'd0;
+    localparam [1:0] PH_ZX2  = 2'd1;
+    localparam [1:0] PH_ZY2  = 2'd2;
+    localparam [1:0] PH_ZXY  = 2'd3;
+
+    reg        [1:0]  phase;
     reg        [3:0]  step;
-    reg signed [31:0] cx_reg, cy_reg;
-    reg signed [31:0] zx, zy;
+    reg signed [19:0] cx_reg, cy_reg;
+    reg signed [19:0] zx, zy;
+    reg signed [23:0] zx2_reg, zy2_reg;
 
-    /* Combinational Q16.16 recurrence arithmetic (matches int64 SAR shift right 16/15) */
-    wire signed [63:0] zx64 = {{32{zx[31]}}, zx};
-    wire signed [63:0] zy64 = {{32{zy[31]}}, zy};
-    wire signed [63:0] zx2  = (zx64 * zx64) >>> 16;
-    wire signed [63:0] zy2  = (zy64 * zy64) >>> 16;
-    wire signed [63:0] zxy  = (zx64 * zy64) >>> 15;
-    wire signed [63:0] rad2 = zx2 + zy2;
-    wire signed [63:0] nzx  = zx2 - zy2 + {{32{cx_reg[31]}}, cx_reg};
-    wire signed [63:0] nzy  = zxy + {{32{cy_reg[31]}}, cy_reg};
+    /* Single shared signed 20x20 hardware multiplier */
+    wire signed [19:0] mul_a = (phase == PH_ZY2) ? zy : zx;
+    wire signed [19:0] mul_b = (phase == PH_ZX2) ? zx : zy;
+    wire signed [39:0] mul_p = mul_a * mul_b;
+
+    wire signed [23:0] sq_q16  = mul_p[39:16];  /* arithmetic >> 16 for zx^2, zy^2 */
+    wire signed [23:0] zxy_q15 = mul_p[38:15];  /* arithmetic >> 15 for 2*zx*zy */
+    wire signed [24:0] rad2    = {zx2_reg[23], zx2_reg} + {zy2_reg[23], zy2_reg};
+    wire signed [24:0] nzx_w   = {zx2_reg[23], zx2_reg} - {zy2_reg[23], zy2_reg} + {{5{cx_reg[19]}}, cx_reg};
+    wire signed [24:0] nzy_w   = {zxy_q15[23], zxy_q15} + {{5{cy_reg[19]}}, cy_reg};
 
     wire signed [31:0] cx_clamped = (cx_in > BOUND_POS) ? BOUND_POS : ((cx_in < BOUND_NEG) ? BOUND_NEG : cx_in);
     wire signed [31:0] cy_clamped = (cy_in > BOUND_POS) ? BOUND_POS : ((cy_in < BOUND_NEG) ? BOUND_NEG : cy_in);
@@ -71,42 +87,60 @@ module werr_q16_boundary_core (
 
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
-            busy          <= 1'b0;
+            phase         <= PH_IDLE;
             done          <= 1'b0;
             step          <= 4'd0;
             escape_step   <= 4'd0;
             in_unit_group <= 1'b0;
-            cx_reg        <= 32'sd0;
-            cy_reg        <= 32'sd0;
-            zx            <= 32'sd0;
-            zy            <= 32'sd0;
+            cx_reg        <= 20'sd0;
+            cy_reg        <= 20'sd0;
+            zx            <= 20'sd0;
+            zy            <= 20'sd0;
+            zx2_reg       <= 24'sd0;
+            zy2_reg       <= 24'sd0;
         end else begin
             done <= 1'b0;
-            if (start && !busy) begin
-                busy   <= 1'b1;
-                step   <= 4'd0;
-                cx_reg <= cx_clamped;
-                cy_reg <= cy_clamped;
-                zx     <= 32'sd0;
-                zy     <= 32'sd0;
-            end else if (busy) begin
-                if (rad2 > ESCAPE_LIMIT) begin
-                    escape_step   <= step;
-                    in_unit_group <= is_z9_unit(step);
-                    busy          <= 1'b0;
-                    done          <= 1'b1;
-                end else if (step == 4'd8) begin
-                    /* Completed 9 iterations without escaping -> escape_step = 9 (in I_3) */
-                    escape_step   <= 4'd9;
-                    in_unit_group <= 1'b0;
-                    busy          <= 1'b0;
-                    done          <= 1'b1;
-                end else begin
-                    zx   <= nzx[31:0];
-                    zy   <= nzy[31:0];
-                    step <= step + 4'd1;
+            case (phase)
+                PH_IDLE: begin
+                    if (start) begin
+                        phase   <= PH_ZX2;
+                        step    <= 4'd0;
+                        cx_reg  <= cx_clamped[19:0];
+                        cy_reg  <= cy_clamped[19:0];
+                        zx      <= 20'sd0;
+                        zy      <= 20'sd0;
+                        zx2_reg <= 24'sd0;
+                        zy2_reg <= 24'sd0;
+                    end
                 end
-            end
+                PH_ZX2: begin
+                    zx2_reg <= sq_q16;
+                    phase   <= PH_ZY2;
+                end
+                PH_ZY2: begin
+                    zy2_reg <= sq_q16;
+                    phase   <= PH_ZXY;
+                end
+                PH_ZXY: begin
+                    if (rad2 > {1'b0, ESCAPE_LIMIT}) begin
+                        escape_step   <= step;
+                        in_unit_group <= is_z9_unit(step);
+                        phase         <= PH_IDLE;
+                        done          <= 1'b1;
+                    end else if (step == 4'd8) begin
+                        /* Completed 9 iterations without escaping -> escape_step = 9 (in I_3) */
+                        escape_step   <= 4'd9;
+                        in_unit_group <= 1'b0;
+                        phase         <= PH_IDLE;
+                        done          <= 1'b1;
+                    end else begin
+                        zx    <= nzx_w[19:0];
+                        zy    <= nzy_w[19:0];
+                        step  <= step + 4'd1;
+                        phase <= PH_ZX2;
+                    end
+                end
+            endcase
         end
     end
 endmodule

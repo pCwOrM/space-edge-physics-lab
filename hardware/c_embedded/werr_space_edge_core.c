@@ -122,6 +122,7 @@ float werr_track3_uav_v2_infer_c99(
     int W,
     const int *grp_ids,
     int n_groups,
+    int gyro_grp_id,
     int accel_grp_id,
     int innov_grp_id,
     const uint8_t tmr_seed_72b[WERR_TMR_BYTES],
@@ -163,20 +164,24 @@ float werr_track3_uav_v2_infer_c99(
 
     const double eps = 1e-6;
     int half = W / 2;
-    double g_rough_sum = 0.0, g_burst_sum = 0.0, g_drift_sum = 0.0, g_smooth_sum = 0.0;
+    double g_rough_sum = 0.0, g_burst_sum = 0.0, g_crest_sum = 0.0, g_drift_sum = 0.0, g_smooth_sum = 0.0;
     double g_rough_max = 0.0, g_smooth_min = 1e9;
     double grp_rms_mean[MAX_G];
+    double grp_rms_max[MAX_G];
+    double grp_crest_val[MAX_G];
+    double grp_drift_val[MAX_G];
     int grp_has[MAX_G];
     int active_groups = 0;
 
     for (int g = 0; g < n_groups; ++g) {
         int cnt = 0;
-        double r_sum = 0.0, dxp_sum = 0.0, tb_sum = 0.0, hd_sum = 0.0, ac_sum = 0.0;
+        double r_sum = 0.0, r_max = 0.0, dxp_sum = 0.0, tb_sum = 0.0, cf_sum = 0.0, hd_sum = 0.0, ac_sum = 0.0;
         for (int c = 0; c < C; ++c) {
             if (grp_ids[c] != g || !alive[c]) continue;
             cnt++;
             double rc = rms[c] + eps;
             r_sum += rms[c];
+            if (rms[c] > r_max) r_max = rms[c];
 
             double xn[MAX_W];
             double mean_xn = 0.0, max_abs = 0.0;
@@ -192,6 +197,7 @@ float werr_track3_uav_v2_infer_c99(
             }
             mean_xn /= (double)W;
             if (max_abs > 2.2) tb_sum += 1.0;
+            if (max_abs > 1.2) cf_sum += (max_abs - 1.2);
 
             double e1 = sqrt(e1_sq / (double)half) + eps;
             double e2 = sqrt(e2_sq / (double)(W - half)) + eps;
@@ -223,12 +229,17 @@ float werr_track3_uav_v2_infer_c99(
         if (cnt > 0) {
             grp_has[g] = 1;
             grp_rms_mean[g] = r_sum / (double)cnt;
+            grp_rms_max[g] = r_max;
             double gr = dxp_sum / (double)cnt;
             double gb = tb_sum / (double)cnt;
+            double gc = cf_sum / (double)cnt;
             double gd = hd_sum / (double)cnt;
             double gs = ac_sum / (double)cnt;
+            grp_crest_val[g] = gc;
+            grp_drift_val[g] = gd;
             g_rough_sum += gr;
             g_burst_sum += gb;
+            g_crest_sum += gc;
             g_drift_sum += gd;
             g_smooth_sum += gs;
             if (gr > g_rough_max) g_rough_max = gr;
@@ -237,6 +248,9 @@ float werr_track3_uav_v2_infer_c99(
         } else {
             grp_has[g] = 0;
             grp_rms_mean[g] = 0.0;
+            grp_rms_max[g] = 0.0;
+            grp_crest_val[g] = 0.0;
+            grp_drift_val[g] = 0.0;
         }
     }
 
@@ -244,39 +258,27 @@ float werr_track3_uav_v2_infer_c99(
     if (active_groups > 0) {
         double m_rough = g_rough_sum / (double)active_groups;
         double m_burst = g_burst_sum / (double)active_groups;
+        double m_crest = g_crest_sum / (double)active_groups;
         double m_drift = g_drift_sum / (double)active_groups;
         double m_smooth = g_smooth_sum / (double)active_groups;
 
+        double ga_ag = 0.0;
+        if (gyro_grp_id >= 0 && gyro_grp_id < n_groups && accel_grp_id >= 0 && accel_grp_id < n_groups &&
+            grp_has[gyro_grp_id] && grp_has[accel_grp_id]) {
+            ga_ag = log1p(grp_rms_mean[gyro_grp_id] / (grp_rms_mean[accel_grp_id] + eps));
+        }
+
         if (innov_grp_id >= 0 && innov_grp_id < n_groups && grp_has[innov_grp_id]) {
-            double in_vals[MAX_C];
-            int in_cnt = 0;
-            double in_max = 0.0;
-            for (int c = 0; c < C; ++c) {
-                if (grp_ids[c] == innov_grp_id && alive[c]) {
-                    in_vals[in_cnt++] = rms[c];
-                    if (rms[c] > in_max) in_max = rms[c];
-                }
-            }
-            /* Insertion sort tiny in_vals (<= 8 items) for exact median */
-            for (int i = 1; i < in_cnt; ++i) {
-                double key = in_vals[i];
-                int j = i - 1;
-                while (j >= 0 && in_vals[j] > key) { in_vals[j + 1] = in_vals[j]; j--; }
-                in_vals[j + 1] = key;
-            }
-            double in_med = (in_cnt % 2 == 1) ? in_vals[in_cnt / 2] : 0.5 * (in_vals[in_cnt / 2 - 1] + in_vals[in_cnt / 2]);
-            double in_contrast = in_max / (in_med + eps);
             if (accel_grp_id >= 0 && accel_grp_id < n_groups && grp_has[accel_grp_id]) {
-                double ratio = grp_rms_mean[innov_grp_id] / (grp_rms_mean[accel_grp_id] + eps);
-                if (ratio > 50.0) ratio = 50.0;
-                e_innov = 0.65 * log1p(ratio) + 0.35 * log1p(in_contrast);
+                double ratio = grp_rms_max[innov_grp_id] / (grp_rms_mean[accel_grp_id] + eps);
+                e_innov = 0.65 * log1p(ratio) + 0.35 * (grp_crest_val[innov_grp_id] + grp_drift_val[innov_grp_id]);
             } else {
-                e_innov = log1p(in_contrast);
+                e_innov = grp_crest_val[innov_grp_id] + grp_drift_val[innov_grp_id];
             }
         } else {
-            e_innov = m_drift + m_burst;
+            e_innov = 0.65 * ga_ag + 0.35 * (m_crest + m_drift);
         }
-        e_kin = 1.5 * m_rough + 0.9 * m_burst + 1.1 * m_drift + 0.5 * g_rough_max;
+        e_kin = 1.4 * m_rough + 0.8 * m_burst + 1.0 * m_drift + 0.4 * g_rough_max + 0.6 * ga_ag;
         g_inh = 0.45 + 0.85 * m_smooth + 0.35 * g_smooth_min;
     }
 
