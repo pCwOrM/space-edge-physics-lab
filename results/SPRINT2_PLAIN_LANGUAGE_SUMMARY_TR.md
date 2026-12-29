@@ -42,3 +42,7 @@ Ve tıpkı uzay deneyinde olduğu gibi, tüm modelleri (`64 KB` klasik derin 1B-
 ## 3. Tek Cümlede Büyük Resim
 
 İster alçak yörüngedeki bir küp uydu (`Sen2Fire`), ister tam boy bir PX4 İHA (`UAV-SEAD`), ister 27 gramlık bir nano-drone (`NanoBench`) olsun: **Kulvar 2 (Hibrit)** zorlu gerçek saha arızalarının 3'te 3 genel şampiyonu olurken, **Kulvar 3 (`24 bayt` Saf WERR)** en yüksek hızda (`1.593 Hz`) ve elektromanyetik parazit altında sarsılmaz bir donanım güvenlik kalkanı sunuyor.
+
+![Sprint 2 İHA Stres Kıyaslaması](figures/fig3_sprint2_uav_stress_matrix.png)
+
+![Sprint 2 İHA Bellek, Hız ve Donanım SEU Denetimi](figures/fig4_sprint2_uav_footprint_and_seu.png)

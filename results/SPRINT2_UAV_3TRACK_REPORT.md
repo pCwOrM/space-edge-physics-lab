@@ -53,6 +53,10 @@
 | **Track 2: Hybrid Fusion** | **`0.972`** `/ 0.958 / 0.961` | **`0.971`** `/ 0.957 / 0.952` | `0.922 /` **`0.565`** `/ 0.168` | **`0.958 / 0.801 / 0.755`** | **`0.968 / 0.746 / 0.635`** | **`0.971`** `/ 0.958 / 0.968` | **`0.958`** | `420 B` (`72 B` TMR) | `2,018 us` (`496 Hz`) |
 | **Track 3: Pure WERR (`24 B`)** | `0.935 / 0.404 / 0.472` | `0.935 / 0.404 / 0.472` | **`0.946`** `/ 0.474 /` **`0.365`** | `0.582 / 0.076 / 0.176` | `0.545 / 0.073 / 0.167` | `0.935 / 0.412 / 0.473` | `0.789` | **`24 B`** (`72 B` TMR) | **`697 us` (`1,435 Hz`)** |
 
+![Sprint 2 UAV Stress Matrix](figures/fig3_sprint2_uav_stress_matrix.png)
+
+![Sprint 2 UAV Footprint and Hardware SEU Audit](figures/fig4_sprint2_uav_footprint_and_seu.png)
+
 ---
 
 ## 4. Hardware Radiation / EMI SEU Audit & Key Findings

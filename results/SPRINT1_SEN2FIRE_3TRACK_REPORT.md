@@ -57,6 +57,10 @@ Every contender is evaluated on the exact official `Sen2Fire` geographic split p
 | **Solar-Storm SRAM `BER = 1e-3` (`1,908` flips)** | `AUROC = 0.500`, `Pix F1 = 0.0000` (**Dead**) | `24 B` CRC-16: `192/192` (`100%`) single-bit SEU catch | `24 B` CRC-16: `192/192` (`100%`) single-bit SEU catch |
 | **Downlink Payload per `512x512` Tile** | Raw tile (`13.63 MB`) or mask | **`24 bytes`** (`567,979x` reduction, `504/504` verified) | **`24 bytes`** (`567,979x` reduction, `504/504` verified) |
 
+![Sprint 1 Orbital Stress Comparison](figures/fig1_sen2fire_3track_orbital_stress.png)
+
+![Sprint 1 Footprint vs Resilience and LEO SEU Audit](figures/fig2_sen2fire_footprint_and_seu.png)
+
 ---
 
 ## 3. Five Key Scientific Takeaways & Honest Limitations

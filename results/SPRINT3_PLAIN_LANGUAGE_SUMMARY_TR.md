@@ -53,3 +53,7 @@ Sprint 3'te ayrıca tek başına `24 bayt` Kulvar 3'ün grup-bazlı ölçeklemey
 Böylece üç sprintin sonunda **birbirini tamamlayan iki katmanlı bir uçuş/uydu donanım mimarisi** netleşti:
 * **Katman 1 (Mikrosaniye Altı Radyasyon-Dayanıklı Silisyum Refleksi, Kulvar 3):** 5 dolarlık `iCE40UP5K` FPGA'nın %19'unda (`0` BRAM) veya `3,7 KB` C99'da `102 kHz` hızla çalışan `72 B` TMR + `24 B CRC-16` güvenlik kalkanı.
 * **Katman 2 (Sensör-Onaran Okunabilir Fizik, Kulvar 2 Hibrit):** Toplam `296-420 bayt` bellekle 3/3 gerçek havacılık-uzay verisinde (`Sen2Fire`, `UAV-SEAD`, `NanoBench`) en yüksek stres başarısını veren yüksek doğruluklu fizik motoru.
+
+![Sprint 3 C99 Hızı ve iCE40UP5K FPGA Silisyum Sentezi](figures/fig5_sprint3_silicon_and_c99_hardware.png)
+
+![Sprint 3 Eşleştirilmiş Bootstrap Güven Aralıkları ve Radyasyon SEU Eğrileri](figures/fig6_sprint3_multiseed_ci_and_seu_curves.png)

@@ -30,6 +30,10 @@ Across **four verified engineering sprints** spanning **three real aerospace dat
 | **$5 Lattice `iCE40UP5K` FPGA (`Yosys 0.33`)** | Does not fit (`BRAM/DSP`) | `471 LUT4` (`8.9%`), `1/8` DSP, `0` BRAM | `665 LUT4` (`12.6%`), `1/8` DSP, `0` BRAM | `999 LUT4` (`18.9%`), `3/8` DSP, `0` BRAM | **`1,436 LUT4` (`27.2%`), `4/8` DSP, `0` BRAM** |
 | **Hardware SRAM SEU @ `BER = 1e-3` (Collapse Rate)** | **`70-90%` collapse** (`F1 0.02-0.04`) | `4-6%` collapse (bare SRAM) | **`0.0%` collapse (`100%` exact TMR, `900-1,068 B`)** | **`99.94%` exact (`72 B` TMR)** | **Zero collapse (`100%` TMR + `192/192` CRC)** |
 
+![All-3-Tracks Zero-Malloc C99 Speed and Unified Dual-Tier iCE40UP5K FPGA Matrix](../results/figures/fig7_sprint4_all3_c99_and_dual_tier_fpga.png)
+
+![Full-Weight 3x TMR vs Bare SRAM and Edge 1D-TCN Radiation SEU Curves](../results/figures/fig8_sprint4_full_tmr_seu_all_tracks.png)
+
 ### Proposed Integration Paths (NDA-Ready)
 1. **CubeSat / Satellite Wildfire Payload (`Plan-S` / `OroraTech`-Class LEO Missions):** Deploy the **Unified Dual-Tier RTL (`1,436 SB_LUT4`, `0` BRAM)** on a milliwatt-class companion FPGA (`iCE40UP5K` or `180 nm GF180MCU` ASIC) in front of the primary thermal/SWIR sensor to reject sun-glint and radiation glitches (`Lag-1` + `Patch P6`) and emit `24-byte <IffffBBH CRC-16` downlink alert frames (`> 3,000x` bandwidth compression vs raw imagery).
 2. **Edge NPU & UAV Flight Controller Integration (`ISERA TURQ NPU` / `STM32F4` / PX4):** Compile the zero-malloc `< 10 KB` C99 engine (`werr_track12_c99.c` + `werr_space_edge_core.c`) directly onto the host MCU or companion NPU for `6.8-89 kHz` real-time flight anomaly guarding with full-weight 3x TMR SRAM immunity and `50%` sensor-channel dropout healing.

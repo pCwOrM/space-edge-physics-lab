@@ -49,3 +49,7 @@ Tek bir "her şeyde tek kazanan" yerine, uzay mühendisliği açısından çok n
 ## 3. Tek Cümlede Uzay Operasyon Özeti
 
 Küp uydunun üzerinde **Kulvar 3 (`24 bayt`)** veya **Kulvar 2 (`296 bayt`)** radyasyondan, güneş parlamasından ve kamera arızasından etkilenmeden anlık *"şurada yangın var"* alarmını `24 baytlık` korumalı paketle yere indirir; duman altındaki geniş alanın detaylı piksel haritası gerekiyorsa o kare yere indiğinde yer istasyonunda çizilir.
+
+![Sprint 1 Uydu Yörünge Stres Kıyaslaması](figures/fig1_sen2fire_3track_orbital_stress.png)
+
+![Sprint 1 Bellek Ayak İzi ve LEO Radyasyon SEU Denetimi](figures/fig2_sen2fire_footprint_and_seu.png)

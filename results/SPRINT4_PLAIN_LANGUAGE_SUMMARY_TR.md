@@ -46,3 +46,7 @@ Ağır alçak yörünge radyasyonu seviyesinde (`BER = 1e-3`, her denemede rastg
 ## 3. Tek Cümlede Büyük Resim
 
 Artık elimizde yalnız Python'da çalışan bir fikir değil; **üç gerçek havacılık-uzay verisinde kanıtlanmış**, **`< 10 KB` saf C99 kodunda `6-89 kHz` çalışan**, **tek bir 5 dolarlık FPGA'nın yalnızca %27'sine `0` BRAM ile sığan** ve **ağır yörünge radyasyonunda %0 çöküş veren** uçtan uca bir uzay-kenar donanım mimarisi var.
+
+![Sprint 4 Üç Kulvar C99 Hızı ve Çift Katmanlı FPGA Matrisi](figures/fig7_sprint4_all3_c99_and_dual_tier_fpga.png)
+
+![Sprint 4 Tam-Ağırlık 3x TMR vs Korumasız SRAM SEU Eğrileri](figures/fig8_sprint4_full_tmr_seu_all_tracks.png)
