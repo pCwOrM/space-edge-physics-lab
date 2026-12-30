@@ -11,7 +11,7 @@
 [![Sprint 3](https://img.shields.io/badge/Sprint%203-C99%20%2B%20iCE40UP5K%20RTL%20SEALED-059669?style=flat)](results/SPRINT3_HARDWARE_SILICON_REPORT.md)
 [![Sprint 4](https://img.shields.io/badge/Sprint%204-All--3%20C99%20%2B%20Dual--Tier%20FPGA%20SEALED-059669?style=flat)](results/SPRINT4_ALL3_HARDWARE_SILICON_REPORT.md)
 [![Sprint 5](https://img.shields.io/badge/Sprint%205-WildfireSpreadTS%202D%2BTime%20SEALED-059669?style=flat)](results/SPRINT5_WILDFIRESPREADTS_REPORT.md)
-[![Live Cockpit](https://img.shields.io/badge/Interactive-Space--Edge%20Mission%20Cockpit-38bdf8?style=flat)](demo/index.html)
+[![Live Cockpit](https://img.shields.io/badge/Live%20Demo-Space--Edge%20Mission%20Cockpit-38bdf8?style=flat)](https://pcworm.github.io/space-edge-physics-lab/)
 
 ---
 
@@ -147,7 +147,7 @@ Full report: [`results/SPRINT5_WILDFIRESPREADTS_REPORT.md`](results/SPRINT5_WILD
 
 ## 8. Interactive Space-Edge Mission Cockpit, Master Documents & Unit Tests
 
-- **[`demo/index.html`](demo/index.html) (`Space-Edge Mission Cockpit`):** Offline-ready, mobile-responsive (`390px / 768px / 1440px` QA verified, `EN / TR` bilingual, `60s Guided Demo`) split-screen interactive cockpit built on **100% real sealed Sprint 5 blind 2021 `WildfireSpreadTS` heatmaps**, real IEEE-754 SRAM SEU bit-flipped `EdgeFireSpreadUNet` outputs, X-Ray physical lenses (`shape2_bowl`, `shape2_shear`, `lag1_grad_consensus`, `along2_fnn_neg`), interactive `24-byte CRC-16` single-bit SEU verifier, real 27g Crazyflie `NanoBench` flight playback, and an interactive `$5` Lattice `iCE40UP5K` die floorplan (`1,436 LUT4`, `0` BRAM) + `89.1 kHz` C99 meter.
+- **Live Web Cockpit (GitHub Pages):** https://pcworm.github.io/space-edge-physics-lab/ · Offline local entrypoint: [`demo/index.html`](demo/index.html) · Live Desktop/Tablet/Mobile QA Report: [`results/COCKPIT_UX_VERIFICATION_REPORT.md`](results/COCKPIT_UX_VERIFICATION_REPORT.md). Built on **100% real sealed Sprint 5 blind 2021 `WildfireSpreadTS` heatmaps**, real IEEE-754 SRAM SEU bit-flipped `EdgeFireSpreadUNet` outputs, X-Ray physical lenses (`shape2_bowl`, `shape2_shear`, `lag1_grad_consensus`, `along2_fnn_neg`), interactive `24-byte CRC-16` single-bit SEU verifier, real 27g Crazyflie `NanoBench` flight playback, and an interactive `$5` Lattice `iCE40UP5K` die floorplan (`1,436 LUT4`, `0` BRAM) + `89.1 kHz` C99 meter (`EN / TR` bilingual + `60s Guided Demo`).
 - **[`docs/COCKPIT_USER_GUIDE_TR_EN.md`](docs/COCKPIT_USER_GUIDE_TR_EN.md):** Bilingual user manual, keyboard shortcuts, mobile ergonomics guide, and 60-second live partner pitch choreography (`ISERA`, `Plan-S`, `OroraTech`).
 - **[`docs/SPACE_EDGE_EXECUTIVE_HARDWARE_BRIEF_EN_TR.md`](docs/SPACE_EDGE_EXECUTIVE_HARDWARE_BRIEF_EN_TR.md)**: NDA-safe 2-page bilingual executive brief for `ISERA (TURQ NPU)`, `Plan-S`, and aerospace hardware partners.
 - **[`docs/STEP2_STRATEGIC_ANALYSIS_AND_ROADMAP_TR.md`](docs/STEP2_STRATEGIC_ANALYSIS_AND_ROADMAP_TR.md)**: Strategic analysis of OroraTech, ISERA (`TURQ NPU`), Dr. M. Umut Demirezen, Dr. Umut A. Yildiz (`Plan-S`), `UAV-SEAD`, `NanoBench`, `LifeLens`, and `GEMOT`.

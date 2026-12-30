@@ -1,6 +1,8 @@
 # Space-Edge Mission Cockpit: Kullanım Kılavuzu ve 60 Saniyelik Canlı Sunum Rehberi (TR / EN)
 
-**Etkileşimli Kokpit Dosyası:** [`demo/index.html`](../demo/index.html)  
+**Canlı Web Kokpit (GitHub Pages):** https://pcworm.github.io/space-edge-physics-lab/  
+**Çevrimdışı Kokpit Dosyası:** [`demo/index.html`](../demo/index.html)  
+**UX & Mobil Doğrulama Raporu:** [`results/COCKPIT_UX_VERIFICATION_REPORT.md`](../results/COCKPIT_UX_VERIFICATION_REPORT.md)  
 **Gerçek Veri Üretici (Sunucu):** [`demo/export_real_cockpit_data.py`](../demo/export_real_cockpit_data.py)  
 **Mühürlü Veri Kaynakları:** `WildfireSpreadTS` (2018-2021, `Zenodo 8006177`, Sprint 5 `SHA-256: c2118be4...`), `NanoBench` (27g Crazyflie 2.1, `arXiv:2603.09908`), `UAV-SEAD` (`arXiv:2602.13900`), `Sen2Fire` (`Zenodo 10881058`), `Lattice iCE40UP5K` Yosys 0.33 & C99 (Sprint 4 `SHA-256: 83c05f55...`)
 
@@ -11,8 +13,9 @@
 Kokpit hiçbir harici sunucu veya kurulum gerektirmeden doğrudan tarayıcıda (masaüstü, tablet veya cep telefonu) çalışır. Tüm yangın haritaları, radyasyonla bozulmuş ağırlık çıktıları, 24 baytlık CRC-16 paketleri ve 27 gramlık İHA uçuş eğrileri **sentetik animasyon değil**, `pcworm-root` üzerinde mühürlenmiş gerçek deney çıktılarıdır.
 
 ### Nasıl Açılır?
-1. **Tek Tıkla Çevrimdışı Açılış:** [`demo/index.html`](../demo/index.html) dosyasını Chrome, Edge, Safari veya Firefox ile doğrudan açın.
-2. **Yerel HTTP Sunucusu (Sunum / Mobil Test İçin):**
+1. **Canlı Web Linki (GitHub Pages):** https://pcworm.github.io/space-edge-physics-lab/ adresini masaüstü, tablet veya cep telefonunda doğrudan açın.
+2. **Tek Tıkla Çevrimdışı Açılış:** [`demo/index.html`](../demo/index.html) dosyasını Chrome, Edge, Safari veya Firefox ile doğrudan açın.
+3. **Yerel HTTP Sunucusu (Sunum / Geliştirme İçin):**
    ```powershell
    python -m http.server 8765 --directory demo
    ```
