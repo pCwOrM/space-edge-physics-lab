@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Space-Edge Mission Cockpit | Orbital Wildfire, UAV Reflex &amp; $5 Silicon Verification</title>
+  <meta name="description" content="Interactive split-screen space-edge avionics cockpit comparing a 247 KB Edge U-Net against 24-456 byte radiation-hard readable-physics and WerrSoma engines on real 2021 wildfires and 27g drone flights." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#cockpit-main">Skip to cockpit workspace</a>
+
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="2" width="20" height="20" rx="4" stroke="#38bdf8" stroke-width="1.6"/>
+            <path d="M6 16L10.5 9.5L14 13L18 7.5" stroke="#10b981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="18" cy="7.5" r="2" fill="#f59e0b"/>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <h1 class="brand-title">Space-Edge Mission Cockpit</h1>
+          <span class="brand-sub" data-i18n="brand_sub">Real 2021 WildfireSpreadTS, 27g UAV &amp; $5 iCE40UP5K Verification</span>
+        </div>
+      </div>
+
+      <nav class="domain-nav" role="tablist" aria-label="Mission domains">
+        <button class="seg-btn is-active" role="tab" aria-selected="true" data-domain="wildfire" id="tab-wildfire">
+          <span data-i18n="tab_wildfire">LEO Wildfire (2D+Time)</span>
+        </button>
+        <button class="seg-btn" role="tab" aria-selected="false" data-domain="uav" id="tab-uav">
+          <span data-i18n="tab_uav">UAV Avionics (27g Drone)</span>
+        </button>
+        <button class="seg-btn" role="tab" aria-selected="false" data-domain="silicon" id="tab-silicon">
+          <span data-i18n="tab_silicon">$5 Silicon &amp; C99 Die</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+          <button class="lang-btn" data-lang="tr" aria-pressed="false">TR</button>
+        </div>
+        <button class="tour-btn" id="btn-tour-start" type="button" data-i18n="btn_tour">60s Guided Demo</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="tour-banner" id="tour-banner" hidden role="region" aria-label="Guided mission tour">
+    <div class="tour-banner-inner">
+      <div class="tour-copy">
+        <strong id="tour-step-title">Step 1 / 6</strong>
+        <p id="tour-step-desc"></p>
+      </div>
+      <div class="tour-controls">
+        <button type="button" class="util-btn" id="btn-tour-prev" data-i18n="tour_prev">Back</button>
+        <button type="button" class="primary-cta" id="btn-tour-next" data-i18n="tour_next">Next step</button>
+        <button type="button" class="util-btn" id="btn-tour-close" aria-label="Close guided tour" data-i18n="tour_close">Exit</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="cockpit-main" class="workspace">
+    <!-- ==================== DOMAIN 1: LEO WILDFIRE (2D+TIME) ==================== -->
+    <section class="domain-view is-active" id="view-wildfire" role="tabpanel" aria-labelledby="tab-wildfire">
+      <!-- Unified Control Deck -->
+      <section class="control-deck" aria-label="Orbital scenario and radiation controls">
+        <div class="deck-row deck-row-primary">
+          <div class="control-block">
+            <label class="ctrl-label" for="wf-event-select" data-i18n="wf_event_lbl">Blind 2021 US wildfire event</label>
+            <select id="wf-event-select" class="ctrl-select"></select>
+          </div>
+
+          <div class="control-block">
+            <span class="ctrl-label" data-i18n="wf_track_lbl">Right-panel space-edge engine</span>
+            <div class="seg-group" id="wf-track-group" role="radiogroup" aria-label="Select space-edge track">
+              <button type="button" class="seg-opt is-active" data-track="track2" aria-checked="true">Track 2 Hybrid (456 B TMR)</button>
+              <button type="button" class="seg-opt" data-track="track1" aria-checked="false">Track 1 Physics (148 B)</button>
+              <button type="button" class="seg-opt" data-track="track3" aria-checked="false">Track 3 WERR (24 B)</button>
+            </div>
+          </div>
+
+          <div class="control-block control-cta-wrap">
+            <button type="button" class="primary-cta cta-storm" id="btn-wf-storm" data-i18n="btn_solar_storm">Inject solar storm (BER 1e-3)</button>
+          </div>
+        </div>
+
+        <div class="deck-row deck-row-chaos">
+          <div class="control-block flex-grow">
+            <span class="ctrl-label" data-i18n="wf_regime_lbl">Orbital and atmospheric stress regime</span>
+            <div class="preset-strip" id="wf-regime-group" role="radiogroup" aria-label="Orbital stress regime">
+              <button type="button" class="preset-opt is-active" data-regime="R0_clean" data-i18n="reg_r0">Nominal orbit</button>
+              <button type="button" class="preset-opt" data-regime="R1_sensor_scale_drift" data-i18n="reg_r1">Sensor drift (0.2x-5x)</button>
+              <button type="button" class="preset-opt" data-regime="R2_noise_and_viirs_glitches" data-i18n="reg_r2">Noise + VIIRS glitches</button>
+              <button type="button" class="preset-opt" data-regime="R3a_weather_outage_50" data-i18n="reg_r3a">50% GFS weather outage</button>
+              <button type="button" class="preset-opt" data-regime="R3b_random_band_loss_50" data-i18n="reg_r3b">50% random band loss</button>
+              <button type="button" class="preset-opt" data-regime="R4_spatial_coarsening_2x" data-i18n="reg_r4">750m coarsening (2x)</button>
+            </div>
+          </div>
+
+          <div class="control-block seu-slider-block">
+            <div class="slider-head">
+              <label class="ctrl-label" for="wf-seu-slider" data-i18n="wf_seu_lbl">Hardware SRAM SEU radiation</label>
+              <span class="mono-val" id="wf-seu-readout">Nominal (BER 0)</span>
+            </div>
+            <input type="range" id="wf-seu-slider" class="ctrl-range" min="0" max="4" step="1" value="0" aria-valuetext="Nominal BER 0" />
+            <div class="slider-ticks" aria-hidden="true">
+              <span>0</span><span>1e-5</span><span>1e-4</span><span>3e-4</span><span>1e-3</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="deck-row deck-row-overlay">
+          <div class="overlay-toggles">
+            <label class="check-toggle">
+              <input type="checkbox" id="chk-gt-contour" checked />
+              <span data-i18n="chk_gt">Next-day burn ground truth (t+1)</span>
+            </label>
+            <label class="check-toggle">
+              <input type="checkbox" id="chk-today-fire" checked />
+              <span data-i18n="chk_today">Today perimeter (t)</span>
+            </label>
+            <label class="check-toggle">
+              <input type="checkbox" id="chk-wind-arrows" checked />
+              <span data-i18n="chk_wind">Wind vectors (sin+cos)</span>
+            </label>
+          </div>
+
+          <div class="lens-group">
+            <label class="ctrl-label inline-lbl" for="wf-xray-select" data-i18n="wf_xray_lbl">Right-panel X-Ray lens</label>
+            <select id="wf-xray-select" class="ctrl-select compact-select">
+              <option value="prob" data-i18n="lens_prob">Next-day spread probability</option>
+              <option value="shape2_bowl" data-i18n="lens_bowl">X-Ray: shape2_bowl (+6.61 concave pockets)</option>
+              <option value="shape2_shear" data-i18n="lens_shear">X-Ray: shape2_shear (-7.53 flank brake)</option>
+              <option value="lag1_grad_consensus" data-i18n="lens_lag1">X-Ray: lag1_grad_consensus (+4.70 multi-day front)</option>
+              <option value="along2_fnn_neg" data-i18n="lens_along">X-Ray: along2_fnn_neg (+2.03 normal curvature)</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Telemetry Status Strip -->
+      <div class="status-strip" id="wf-status-strip" role="status" aria-live="polite">
+        <span id="wf-status-text">Loading real 2021 WildfireSpreadTS telemetry...</span>
+      </div>
+
+      <!-- Split-Screen Live Combat Arena -->
+      <section class="arena-grid" aria-label="Split-screen wildfire spread comparison">
+        <!-- LEFT PANEL: Baseline Edge Spatiotemporal U-Net -->
+        <article class="arena-panel panel-baseline" id="panel-left">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title" data-i18n="left_title">Edge Spatiotemporal U-Net (FP32)</h2>
+              <p class="panel-meta">247,172 B SRAM · 61,793 params · 51.9 ms · Jetson-class (10-20 W)</p>
+            </div>
+            <div class="panel-health" id="left-health">Nominal</div>
+          </div>
+
+          <div class="canvas-stage">
+            <canvas id="canvas-unet" width="384" height="384" aria-label="Edge U-Net next-day wildfire prediction map"></canvas>
+            <div class="collapse-overlay" id="unet-collapse-banner" hidden>
+              <strong data-i18n="unet_collapsed">SRAM CORRUPTED: MODEL COLLAPSE</strong>
+              <span id="unet-collapse-detail">1,981 bit flips in 247 KB FP32 weights</span>
+            </div>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi-cell">
+              <span class="kpi-lbl" data-i18n="kpi_full_ap">Full-scene AP</span>
+              <strong class="kpi-val" id="unet-ap">0.429</strong>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-lbl" data-i18n="kpi_frontier_ap">New frontier AP</span>
+              <strong class="kpi-val" id="unet-fap">0.202</strong>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-lbl" data-i18n="kpi_f1">Blind 2021 F1</span>
+              <strong class="kpi-val" id="unet-f1">0.364</strong>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-lbl" data-i18n="kpi_flips">SRAM flips</span>
+              <strong class="kpi-val" id="unet-flips">0</strong>
+            </div>
+          </div>
+        </article>
+
+        <!-- RIGHT PANEL: Space-Edge Readable-Physics / Hybrid TMR / WERR Native -->
+        <article class="arena-panel panel-ours" id="panel-right">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title" id="right-title">Track 2: Hybrid Fusion + Full 3x TMR</h2>
+              <p class="panel-meta" id="right-meta">456 B full TMR (542x smaller) · 28.4 ms · $5 FPGA / MCU ready</p>
+            </div>
+            <div class="panel-health is-ok" id="right-health">Protected</div>
+          </div>
+
+          <div class="canvas-stage">
+            <canvas id="canvas-ours" width="384" height="384" aria-label="Space-Edge engine next-day wildfire prediction map"></canvas>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi-cell">
+              <span class="kpi-lbl" data-i18n="kpi_full_ap">Full-scene AP</span>
+              <strong class="kpi-val is-good" id="ours-ap">0.440</strong>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-lbl" data-i18n="kpi_frontier_ap">New frontier AP</span>
+              <strong class="kpi-val is-good" id="ours-fap">0.233</strong>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-lbl" data-i18n="kpi_healed">Bands healed</span>
+              <strong class="kpi-val" id="ours-healed">1.0</strong>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-lbl" data-i18n="kpi_tmr">TMR survival</span>
+              <strong class="kpi-val is-good" id="ours-tmr">100%</strong>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Synchronized Crosshair Readout + Map Legend -->
+      <section class="inspector-bar" aria-label="Synchronized pixel inspector">
+        <div class="legend-items">
+          <span class="leg-item"><i class="swatch sw-fire-t"></i><span data-i18n="leg_today">Today fire (t)</span></span>
+          <span class="leg-item"><i class="swatch sw-gt"></i><span data-i18n="leg_gt">Actual next-day burn (t+1)</span></span>
+          <span class="leg-item"><i class="swatch sw-heat"></i><span data-i18n="leg_prob">Predicted spread risk</span></span>
+          <span class="leg-item"><i class="swatch sw-wind"></i><span data-i18n="leg_wind">Wind advection</span></span>
+        </div>
+        <div class="pixel-probe" id="pixel-probe">
+          <span data-i18n="probe_hint">Hover or tap either map to inspect pixel-level predictions</span>
+        </div>
+      </section>
+
+      <!-- Interactive 24-Byte CRC-16 Orbital Downlink Packet + Sealed Sprint 5 Summary -->
+      <section class="lower-grid">
+        <article class="instrument-box" aria-label="24-byte CRC-16 orbital alert packet lab">
+          <div class="box-head">
+            <div>
+              <h2 class="box-title" data-i18n="pkt_title">24-byte CRC-16 orbital alert frame</h2>
+              <p class="box-sub" data-i18n="pkt_sub">Click any byte below to flip a bit and test live CRC-16 catch (192/192) and 3x TMR recovery</p>
+            </div>
+            <div class="pkt-actions">
+              <button type="button" class="util-btn" id="btn-flip-byte" data-i18n="btn_flip_bit">Flip random bit</button>
+              <button type="button" class="util-btn is-accent" id="btn-tmr-heal-pkt" data-i18n="btn_tmr_heal">3x TMR vote repair</button>
+            </div>
+          </div>
+
+          <div class="hex-grid" id="packet-hex-grid" role="group" aria-label="Interactive 24-byte packet bytes"></div>
+
+          <div class="pkt-decoded" id="packet-decoded-info"></div>
+        </article>
+
+        <article class="instrument-box" aria-label="Sealed blind 2021 season comparison">
+          <div class="box-head">
+            <div>
+              <h2 class="box-title" data-i18n="s5_chart_title">Sealed blind 2021 season (82 triplets, 1.34M exact px)</h2>
+              <p class="box-sub" data-i18n="s5_chart_sub">Full-scene AP and anti-tautology newly-burned frontier AP across all 6 regimes</p>
+            </div>
+          </div>
+          <div class="bar-chart-wrap" id="s5-season-bars"></div>
+        </article>
+      </section>
+    </section>
+
+    <!-- ==================== DOMAIN 2: UAV AVIONICS (27g NANOBENCH) ==================== -->
+    <section class="domain-view" id="view-uav" role="tabpanel" aria-labelledby="tab-uav" hidden>
+      <section class="control-deck" aria-label="NanoBench 27g drone flight controls">
+        <div class="deck-row deck-row-primary">
+          <div class="control-block flex-grow">
+            <span class="ctrl-label" data-i18n="uav_reg_lbl">Real 27g Crazyflie 2.1 flight stress condition (NanoBench, 100 Hz)</span>
+            <div class="preset-strip" id="uav-regime-group" role="radiogroup" aria-label="UAV stress condition">
+              <button type="button" class="preset-opt is-active" data-uav-regime="R0_clean" data-i18n="uav_r0">Nominal flight</button>
+              <button type="button" class="preset-opt" data-uav-regime="R1_sensor_scale_drift" data-i18n="uav_r1">IMU scale drift (5x)</button>
+              <button type="button" class="preset-opt" data-uav-regime="R2_vibration_emi_spikes" data-i18n="uav_r2">Rotor EMI spikes</button>
+              <button type="button" class="preset-opt" data-uav-regime="R3b_channel_loss_50_any" data-i18n="uav_r3b">50% sensor bus dropout</button>
+              <button type="button" class="preset-opt" data-uav-regime="SEU_1e-3" data-i18n="uav_seu">Radiation SEU (BER 1e-3)</button>
+            </div>
+          </div>
+          <div class="control-block control-cta-wrap">
+            <button type="button" class="primary-cta" id="btn-uav-play" data-i18n="uav_play">Play live flight</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="status-strip" id="uav-status-strip" role="status" aria-live="polite">
+        <span id="uav-status-text">Real unseen Crazyflie 2.1 flight: detecting Vicon-verified onboard EKF divergence (&gt; 0.20 m) using onboard sensors only.</span>
+      </div>
+
+      <section class="uav-stage">
+        <article class="instrument-box">
+          <div class="box-head">
+            <div>
+              <h2 class="box-title" data-i18n="uav_chart_title">Real flight telemetry: Edge 1D-TCN (66.4 KB) vs Track 2 Hybrid Full-TMR (1,068 B) &amp; Track 3 (24 B)</h2>
+              <p class="box-sub" data-i18n="uav_chart_sub">Shaded red spans show true Vicon-verified EKF position divergence (&gt; 0.20 m). Scrub or play to inspect reflex response.</p>
+            </div>
+            <div class="uav-scrub-readout mono-val" id="uav-time-readout">t = 0.0 s</div>
+          </div>
+
+          <div class="uav-canvas-wrap">
+            <canvas id="canvas-uav" width="960" height="340" aria-label="UAV NanoBench flight anomaly detection timeline"></canvas>
+          </div>
+
+          <div class="legend-items uav-legend">
+            <span class="leg-item"><i class="swatch" style="background:#10b981;height:4px;width:16px"></i><span>Track 2 Full-TMR (1,068 B)</span></span>
+            <span class="leg-item"><i class="swatch" style="background:#38bdf8;height:4px;width:16px"></i><span>Track 3 WERR (24 B)</span></span>
+            <span class="leg-item"><i class="swatch" style="background:#ef4444;height:4px;width:16px"></i><span>Edge 1D-TCN (66.4 KB)</span></span>
+            <span class="leg-item"><i class="swatch" style="background:rgba(239,68,68,0.35);border:1px solid #ef4444"></i><span data-i18n="uav_leg_gt">True Vicon EKF divergence (&gt; 0.20 m)</span></span>
+          </div>
+
+          <div class="uav-scrubber-row">
+            <label class="ctrl-label inline-lbl" for="uav-scrubber" data-i18n="uav_scrub_lbl">Flight timeline window</label>
+            <input type="range" id="uav-scrubber" class="ctrl-range flex-grow" min="0" max="63" step="1" value="32" />
+          </div>
+
+          <div class="kpi-strip kpi-strip-uav">
+            <div class="kpi-cell">
+              <span class="kpi-lbl">Edge 1D-TCN (66.4 KB)</span>
+              <strong class="kpi-val" id="uav-kpi-tcn">0.00</strong>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-lbl">Track 2 Full-TMR (1,068 B)</span>
+              <strong class="kpi-val is-good" id="uav-kpi-t2">0.00</strong>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-lbl">Track 3 WERR (24 B)</span>
+              <strong class="kpi-val is-good" id="uav-kpi-t3">0.00</strong>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-lbl" data-i18n="uav_kpi_gt">Vicon ground truth</span>
+              <strong class="kpi-val" id="uav-kpi-gt">Nominal</strong>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-lbl" data-i18n="uav_kpi_heal">Channels healed</span>
+              <strong class="kpi-val" id="uav-kpi-heal">0.0 / 27</strong>
+            </div>
+          </div>
+        </article>
+      </section>
+    </section>
+
+    <!-- ==================== DOMAIN 3: $5 SILICON & C99 DIE ==================== -->
+    <section class="domain-view" id="view-silicon" role="tabpanel" aria-labelledby="tab-silicon" hidden>
+      <section class="control-deck" aria-label="Silicon FPGA target selector">
+        <div class="deck-row deck-row-primary">
+          <div class="control-block flex-grow">
+            <span class="ctrl-label" data-i18n="sil_target_lbl">Select synthesized Verilog-2001 target on one $5 Lattice iCE40UP5K FPGA (Yosys 0.33 verified)</span>
+            <div class="preset-strip" id="silicon-target-group" role="radiogroup" aria-label="FPGA synthesis target">
+              <button type="button" class="preset-opt is-active" data-fpga="dual_tier" data-i18n="fpga_dual">Unified Dual-Tier Chip (27.2%)</button>
+              <button type="button" class="preset-opt" data-fpga="track1" data-i18n="fpga_t1">Track 1 Physics (8.9%)</button>
+              <button type="button" class="preset-opt" data-fpga="track2" data-i18n="fpga_t2">Track 2 Hybrid TMR (12.6%)</button>
+              <button type="button" class="preset-opt" data-fpga="track3" data-i18n="fpga_t3">Track 3 WERR 24B (18.9%)</button>
+              <button type="button" class="preset-opt" data-fpga="edge_nn" data-i18n="fpga_nn">Edge U-Net / 1D-TCN (Overflow)</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="silicon-grid">
+        <article class="instrument-box">
+          <div class="box-head">
+            <div>
+              <h2 class="box-title" id="fpga-die-title">Unified Dual-Tier Avionics Top on $5 Lattice iCE40UP5K</h2>
+              <p class="box-sub" id="fpga-die-sub">Real Yosys 0.33 cell counts: 1,436 / 5,280 SB_LUT4 (27.2%), 4 / 8 SB_MAC16 DSPs, 0 / 30 Block RAMs. 72.8% of silicon remains free.</p>
+            </div>
+          </div>
+          <div class="die-canvas-wrap">
+            <canvas id="canvas-die" width="520" height="320" aria-label="Lattice iCE40UP5K FPGA silicon utilization floorplan"></canvas>
+          </div>
+          <div class="kpi-strip">
+            <div class="kpi-cell">
+              <span class="kpi-lbl">SB_LUT4 (5,280)</span>
+              <strong class="kpi-val" id="fpga-lut">1,436 (27.2%)</strong>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-lbl">SB_MAC16 DSP (8)</span>
+              <strong class="kpi-val" id="fpga-dsp">4 / 8 (50%)</strong>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-lbl">Block RAM (30)</span>
+              <strong class="kpi-val is-good" id="fpga-bram">0 / 30 (0%)</strong>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-lbl" data-i18n="fpga_fit_lbl">iCE40UP5K fit</span>
+              <strong class="kpi-val is-good" id="fpga-fits">FITS (72.8% free)</strong>
+            </div>
+          </div>
+        </article>
+
+        <article class="instrument-box">
+          <div class="box-head">
+            <div>
+              <h2 class="box-title" data-i18n="c99_title">Zero-malloc bare-metal C99 throughput (gcc 13.3 -Os)</h2>
+              <p class="box-sub" data-i18n="c99_sub">9,968 bytes total flash ROM, 0 bytes static RAM (.data/.bss), verified across 5,776 real UAV windows (parity &lt;= 8.9e-8 / 0.0).</p>
+            </div>
+          </div>
+          <div class="bar-chart-wrap" id="c99-speed-bars"></div>
+        </article>
+      </section>
+
+      <section class="instrument-box scorecard-section">
+        <div class="box-head">
+          <div>
+            <h2 class="box-title" data-i18n="scorecard_title">Sealed 4/4 real aerospace benchmark ledger</h2>
+            <p class="box-sub" data-i18n="scorecard_sub">Zero-leakage blind evaluations across satellite wildfire, multi-day spread, full-scale PX4 UAVs, and 27g Crazyflie flights</p>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th data-i18n="th_bench">Real aerospace dataset</th>
+                <th data-i18n="th_base">Edge deep baseline (stress)</th>
+                <th data-i18n="th_t1">Track 1 Readable Physics</th>
+                <th data-i18n="th_t2">Track 2 Hybrid + Full TMR</th>
+                <th data-i18n="th_t3">Track 3 WERR Native (24 B)</th>
+                <th data-i18n="th_seu">SRAM SEU (BER 1e-3)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Sen2Fire</strong> (2,466 Sentinel-2/5P tiles)</td>
+                <td class="num">0.705 AUROC (238 KB)</td>
+                <td class="num">0.663 AUROC (224 B)</td>
+                <td class="num is-good"><strong>0.725 AUROC</strong> (296 B)</td>
+                <td class="num">0.699 AUROC / #1 AP</td>
+                <td class="num">CNN 0.00 F1 vs <strong>TMR 576/576</strong></td>
+              </tr>
+              <tr>
+                <td><strong>UAV-SEAD</strong> (1,255 real PX4 flights)</td>
+                <td class="num">0.615 AUROC (63.7 KB)</td>
+                <td class="num">0.626 AUROC (292 B)</td>
+                <td class="num is-good"><strong>0.640 AUROC</strong> (900 B TMR)</td>
+                <td class="num">0.623 / <strong>89.1 kHz C99</strong></td>
+                <td class="num">TCN 70-90% col. vs <strong>0% col.</strong></td>
+              </tr>
+              <tr>
+                <td><strong>NanoBench</strong> (107 Crazyflie 2.1 flights)</td>
+                <td class="num">0.809 AUROC (66.4 KB)</td>
+                <td class="num">0.844 AUROC (348 B)</td>
+                <td class="num is-good"><strong>0.958 AUROC</strong> (4/4 P=1.0)</td>
+                <td class="num">0.789 / #1 EMI 0.946</td>
+                <td class="num">TCN 70-90% col. vs <strong>0% col.</strong></td>
+              </tr>
+              <tr>
+                <td><strong>WildfireSpreadTS</strong> (Blind 2021 2D+Time)</td>
+                <td class="num">0.251 / 0.157 AP (247 KB)</td>
+                <td class="num">0.411 / 0.212 AP (148 B)</td>
+                <td class="num is-good"><strong>0.426 / 0.227 AP</strong> (456 B)</td>
+                <td class="num"><strong>0.970 AUROC</strong> / 11.95 ms</td>
+                <td class="num">U-Net <strong>100% col.</strong> vs <strong>0% (50/50)</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="cockpit-footer">
+    <div class="footer-inner">
+      <p data-i18n="footer_attr">
+        Attribution: [Readable-Physics / EPC-GF180-V1] (K. A. Yuksel, V. Dagli, D. Dagli) · [WerrSoma / SomaOrbit] public Zenodo v2.0.0 interface (DOI: 10.5281/zenodo.25570131; confidential TR 2026/016633 excluded) · [NASA Space Apps 2026: OrbitalSAR Reflex &amp; AegisSat] 24-byte CRC-16 framing.
+      </p>
+      <p class="mono-val footer-sha" id="footer-sha">Sealed SHA-256: Sprint 5 c2118be4 · Sprint 4 83c05f55</p>
+    </div>
+  </footer>
+
+  <script src="cockpit_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
