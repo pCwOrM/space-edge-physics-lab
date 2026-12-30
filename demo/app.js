@@ -96,8 +96,7 @@
       th_t2: "Track 2 Hybrid + Full TMR",
       th_t3: "Track 3 WERR Native (24 B)",
       th_seu: "SRAM SEU (BER 1e-3)",
-      footer_attr:
-        "Attribution: [Readable-Physics / EPC-GF180-V1] (K. A. Yuksel, V. Dagli, D. Dagli) | [WerrSoma / SomaOrbit] public Zenodo v2.0.0 interface (DOI: 10.5281/zenodo.25570131; confidential TR 2026/016633 excluded) | [NASA Space Apps 2026: OrbitalSAR Reflex & AegisSat] 24-byte CRC-16 framing."
+      footer_attr: "Space-Edge Physics Lab (K. A. Yuksel, V. Dagli, D. Dagli)"
     },
     tr: {
       brand_sub: "Gerçek 2021 WildfireSpreadTS, 27g İHA ve 5 Dolarlık iCE40UP5K Doğrulaması",
@@ -179,8 +178,7 @@
       th_t2: "Kulvar 2 Hibrit + Tam TMR",
       th_t3: "Kulvar 3 Saf WERR (24 B)",
       th_seu: "SRAM SEU (BER 1e-3)",
-      footer_attr:
-        "Kaynak Atfı: [Readable-Physics / EPC-GF180-V1] (K. A. Yuksel, V. Dagli, D. Dagli) | [WerrSoma / SomaOrbit] açık Zenodo v2.0.0 arayüzü (DOI: 10.5281/zenodo.25570131; gizli TR 2026/016633 hariç) | [NASA Space Apps 2026: OrbitalSAR Reflex & AegisSat] 24-bayt CRC-16 çerçevesi."
+      footer_attr: "Space-Edge Physics Lab (K. A. Yuksel, V. Dagli, D. Dagli)"
     }
   };
 
