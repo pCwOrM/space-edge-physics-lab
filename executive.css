@@ -867,6 +867,71 @@ body {
   max-width: 68ch;
 }
 
+.archive-note {
+  margin: 0.55rem 0 0;
+  max-width: 78ch;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  border-left: 2px solid var(--border-strong);
+  padding-left: 0.65rem;
+}
+
+.pyro-workspace {
+  margin-bottom: 1.5rem;
+}
+
+.pyro-top-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.pyro-scene-group {
+  flex: 1 1 320px;
+}
+
+.pyro-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  flex: 1 1 360px;
+}
+
+.pyro-mini-kpi {
+  border-left: 2px solid var(--border-strong);
+  padding-left: 0.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.pyro-kpi-val {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+  line-height: 1.2;
+}
+.pyro-kpi-val.is-good {
+  color: var(--good);
+}
+
+.pyro-kpi-lbl {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.canvas-stage-16x9 {
+  aspect-ratio: 16 / 9;
+}
+
+.pyro-table-wrap {
+  margin-top: 0.5rem;
+}
+
 .table-scroll {
   overflow-x: auto;
   background: var(--bg-surface);
@@ -1117,31 +1182,40 @@ body {
   .ctrl-group-compact {
     width: 100%;
   }
-  #regime-control {
+  #regime-control,
+  #pyro-regime-control {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     width: 100%;
   }
-  #regime-control .seg-item {
+  #regime-control .seg-item,
+  #pyro-regime-control .seg-item {
     border-right: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
     padding: 0.45rem 0.45rem;
   }
-  #regime-control .seg-item:nth-child(2n) {
+  #regime-control .seg-item:nth-child(2n),
+  #pyro-regime-control .seg-item:nth-child(2n) {
     border-right: 0;
   }
-  #regime-control .seg-item.is-alert-tab {
+  #regime-control .seg-item.is-alert-tab,
+  #pyro-regime-control .seg-item.is-alert-tab {
     grid-column: 1 / -1;
     border-right: 0;
     border-bottom: 0;
   }
-  #engine-control {
+  #engine-control,
+  #pyro-engine-control {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     width: 100%;
   }
-  #engine-control .seg-item {
+  #engine-control .seg-item,
+  #pyro-engine-control .seg-item {
     padding: 0.45rem 0.35rem;
+  }
+  .pyro-kpi-strip {
+    grid-template-columns: 1fr;
   }
 }
 
