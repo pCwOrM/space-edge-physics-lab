@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="executive.css?v=2" />
+  <link rel="stylesheet" href="executive.css?v=3" />
 </head>
 <body>
   <a class="skip-link" href="#exec-main">Sunum alanına geç</a>
@@ -106,8 +106,8 @@
               <g id="turkey-grid-lines" class="map-grid"></g>
               <g id="turkey-sea-labels" class="map-sea-labels">
                 <text id="sea-black" x="290" y="28">Karadeniz</text>
-                <text id="sea-aegean" x="24" y="198">Ege</text>
-                <text id="sea-med" x="210" y="256">Akdeniz</text>
+                <text id="sea-aegean" x="12" y="232">Ege</text>
+                <text id="sea-med" x="210" y="262">Akdeniz</text>
               </g>
               <g id="turkey-fire-pins"></g>
             </svg>
@@ -230,7 +230,10 @@
 
           <div class="packet-strip">
             <span class="packet-lbl" data-i18n="pkt_lbl">Uçak / Uydu 24 Baytlık Doğrulanmış Alarm Paketi (CRC-16):</span>
-            <code class="packet-hex" id="packet-hex">--</code>
+            <button type="button" class="packet-hex-btn" id="btn-packet-decode" aria-expanded="false">
+              <code class="packet-hex" id="packet-hex">--</code>
+            </button>
+            <p class="packet-decoded" id="packet-decoded" hidden></p>
           </div>
         </div>
       </div>
@@ -243,6 +246,7 @@
         <p class="band-desc" data-i18n="sec2_desc">Tüm 4 model yalnızca ABD 2018-2020 yangınlarında eğitildi ve 7 büyük Türkiye 2025 orman yangınında (NASA FIRMS VIIRS 375 m, ERA5 rüzgarı, SRTM eğimi) sıfır yeniden eğitimle test edildi.</p>
       </div>
 
+      <p class="mobile-scroll-hint" data-i18n="mobile_scroll_hint">Tabloyu görmek için yatay kaydırın</p>
       <div class="table-scroll">
         <table class="data-table" id="turkey-results-table">
           <thead>
@@ -291,6 +295,7 @@
         <p class="band-desc" data-i18n="sec4_desc">Önde gelen açık uydu yangın veri setleriyle (NeurIPS WildfireSpreadTS ve Nature Scientific Data TS-SatFire) donanım, bellek ve saha dayanımı açısından dürüst konumlandırma.</p>
       </div>
 
+      <p class="mobile-scroll-hint" data-i18n="mobile_scroll_hint">Tabloyu görmek için yatay kaydırın</p>
       <div class="table-scroll">
         <table class="data-table">
           <thead>
@@ -312,20 +317,20 @@
             </tr>
             <tr>
               <td><strong>WildfireSpreadTS</strong> (NeurIPS 2023)</td>
-              <td>Edge U-Net FP32 (Kör 2021 ABD testi)</td>
-              <td class="num">247.172 B (247 KB)</td>
+              <td data-i18n="lit_wsts_unet_ref">Edge U-Net FP32 (Kör 2021 ABD testi)</td>
+              <td class="num" data-i18n="lit_wsts_unet_mem">247.172 B (247 KB)</td>
               <td data-i18n="lit_wsts_unet">Temiz 0,429 AP · Stres 0,251 AP · Yeni cephe 0,157 AP</td>
               <td data-i18n="lit_wsts_unet_edge">BER 1e-3 radyasyonda %100 çöküş (F1 = 0,000)</td>
             </tr>
             <tr class="row-highlight">
-              <td><strong>WildfireSpreadTS</strong> (Bizim Kulvar 2)</td>
-              <td>Hibrit Fizik + GABA + 3x TMR (Kör 2021)</td>
+              <td data-i18n="lit_wsts_t2_bench"><strong>WildfireSpreadTS</strong> (Bizim Kulvar 2)</td>
+              <td data-i18n="lit_wsts_t2_ref">Hibrit Fizik + GABA + 3x TMR (Kör 2021)</td>
               <td class="num is-good"><strong>456 B</strong></td>
               <td data-i18n="lit_wsts_t2">Temiz <strong>0,440 AP</strong> · Stres <strong>0,426 AP</strong> · Yeni cephe <strong>0,227 AP</strong></td>
               <td data-i18n="lit_wsts_t2_edge">5$ iCE40UP5K (%27,2 LUT, 0 BRAM) · 50/50 hayatta</td>
             </tr>
             <tr class="row-highlight">
-              <td><strong>Türkiye 2025 Yazı</strong> (NASA FIRMS)</td>
+              <td data-i18n="lit_tr_bench"><strong>Türkiye 2025 Yazı</strong> (NASA FIRMS)</td>
               <td data-i18n="lit_tr_arch">Sıfır-Eğitim Kıta Transferi (7 büyük yangın)</td>
               <td class="num is-good"><strong>456 B / 24 B</strong></td>
               <td id="lit-turkey-perf">--</td>
@@ -348,7 +353,7 @@
     </div>
   </footer>
 
-  <script src="turkey_executive_data.js?v=2"></script>
-  <script src="executive.js?v=2"></script>
+  <script src="turkey_executive_data.js?v=3"></script>
+  <script src="executive.js?v=3"></script>
 </body>
 </html>

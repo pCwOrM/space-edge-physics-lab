@@ -22,10 +22,12 @@
     playTimer: null,
     tourActive: false,
     tourStep: 0,
+    packetDecodedOpen: false,
   };
 
   const I18N = {
     tr: {
+      page_title: "Uzay-Kenar Yangın Sunumu | Türkiye 2025 Yazı Yönetici Özeti",
       brand_wordmark: "Uzay-Kenar Yangın Sunumu",
       nav_replay: "Türkiye 2025 Tekrar Oynatım",
       nav_stress: "Saha Stresi ve Radyasyon",
@@ -73,7 +75,8 @@
       leg_truth: "Gerçek Ertesi Gün Cephesi",
       leg_pred: "Model Risk Tahmini",
       leg_wind: "ERA5 Rüzgar Yönü",
-      pkt_lbl: "Uçak / Uydu 24 Baytlık Doğrulanmış Alarm Paketi (CRC-16):",
+      pkt_lbl: "Uçak / Uydu 24 Baytlık Doğrulanmış Alarm Paketi (CRC-16, incelemek için tıklayın):",
+      mobile_scroll_hint: "Tabloyu görmek için yatay kaydırın",
       sec2_title: "Türkiye 2025 Yazı Sıfır-Eğitim Performans ve Saha Dayanımı",
       sec2_desc:
         "Tüm 4 model yalnızca ABD 2018-2020 yangınlarında eğitildi ve 7 büyük Türkiye 2025 orman yangınında (NASA FIRMS VIIRS 375 m, ERA5 rüzgarı, SRTM eğimi) sıfır yeniden eğitimle test edildi.",
@@ -106,10 +109,15 @@
       lit_th_edge: "Uç Donanım ve Radyasyon",
       lit_tssat_perf: "F1 ~0,35-0,41 (temiz GPU; bulut/radyasyon testi yok)",
       lit_tssat_edge: "Çok GB VRAM ve veri merkezi GPU'su gerektirir",
+      lit_wsts_unet_ref: "Edge U-Net FP32 (Kör 2021 ABD testi)",
+      lit_wsts_unet_mem: "247.172 B (247 KB)",
       lit_wsts_unet: "Temiz 0,429 AP · Stres 0,251 AP · Yeni cephe 0,157 AP",
       lit_wsts_unet_edge: "BER 1e-3 radyasyonda %100 çöküş (F1 = 0,000)",
+      lit_wsts_t2_bench: "WildfireSpreadTS (Bizim Kulvar 2)",
+      lit_wsts_t2_ref: "Hibrit Fizik + GABA + 3x TMR (Kör 2021)",
       lit_wsts_t2: "Temiz 0,440 AP · Stres 0,426 AP · Yeni cephe 0,227 AP",
       lit_wsts_t2_edge: "5$ iCE40UP5K (%27,2 LUT, 0 BRAM) · 50/50 hayatta",
+      lit_tr_bench: "Türkiye 2025 Yazı (NASA FIRMS)",
       lit_tr_arch: "Sıfır-Eğitim Kıta Transferi (7 büyük yangın)",
       lit_tr_edge: "Gerçek VIIRS + ERA5 + SRTM üzerinde 50/50 TMR koruma",
       footer_copy:
@@ -118,6 +126,7 @@
       takeaway_label: "Yönetici Özeti:",
     },
     en: {
+      page_title: "Space-Edge Wildfire Briefing | Turkey Summer 2025 Executive Summary",
       brand_wordmark: "Space-Edge Wildfire Briefing",
       nav_replay: "Turkey 2025 Replay",
       nav_stress: "Field Stress & Radiation",
@@ -165,7 +174,8 @@
       leg_truth: "Actual Next-Day Front",
       leg_pred: "Model Risk Forecast",
       leg_wind: "ERA5 Wind Vector",
-      pkt_lbl: "Aircraft / Satellite Verified 24-Byte Alert Packet (CRC-16):",
+      pkt_lbl: "Aircraft / Satellite Verified 24-Byte Alert Packet (CRC-16, click to inspect):",
+      mobile_scroll_hint: "Swipe horizontally to inspect all columns",
       sec2_title: "Turkey Summer 2025 Zero-Shot Accuracy and Field Resilience",
       sec2_desc:
         "All 4 models were trained strictly on US 2018-2020 wildfires and evaluated zero-shot on 7 major Summer 2025 Turkish forest wildfires (NASA FIRMS VIIRS 375 m, ERA5 wind, SRTM slope).",
@@ -198,10 +208,15 @@
       lit_th_edge: "Edge Hardware & Radiation",
       lit_tssat_perf: "F1 ~0.35-0.41 (clean GPU; no cloud/SEU test)",
       lit_tssat_edge: "Requires multi-GB VRAM data-center GPU",
+      lit_wsts_unet_ref: "Edge U-Net FP32 (Blind 2021 US test)",
+      lit_wsts_unet_mem: "247,172 B (247 KB)",
       lit_wsts_unet: "Clean 0.429 AP · Stress 0.251 AP · Frontier 0.157 AP",
       lit_wsts_unet_edge: "100% collapse at BER 1e-3 radiation (F1 = 0.000)",
+      lit_wsts_t2_bench: "WildfireSpreadTS (Our Track 2)",
+      lit_wsts_t2_ref: "Hybrid Physics + GABA + 3x TMR (Blind 2021)",
       lit_wsts_t2: "Clean 0.440 AP · Stress 0.426 AP · Frontier 0.227 AP",
       lit_wsts_t2_edge: "$5 iCE40UP5K (27.2% LUT, 0 BRAM) · 50/50 survival",
+      lit_tr_bench: "Turkey Summer 2025 (NASA FIRMS)",
       lit_tr_arch: "Zero-Shot Cross-Continent Transfer (7 megafires)",
       lit_tr_edge: "50/50 TMR survival on real VIIRS + ERA5 + SRTM",
       footer_copy:
@@ -482,24 +497,44 @@
 
     const pinsG = document.getElementById("turkey-fire-pins");
     pinsG.innerHTML = "";
+    // Slight display separation for adjacent Sakarya/Bilecik pins so touch/click never collides
+    const pinNudge = [
+      [0, 0],   // 0 Izmir Cesme
+      [0, 0],   // 1 Canakkale Gelibolu
+      [9, -6],  // 2 Sakarya Tarakli
+      [-7, 7],  // 3 Bilecik Osmaneli
+      [0, 0],   // 4 Karabuk Safranbolu
+      [0, 4],   // 5 Bursa Orhaneli
+      [4, 2],   // 6 Izmir Odemis
+    ];
     const labelOffsets = [
       [-10, 22],  // Izmir Cesme
       [-14, -14], // Canakkale Gelibolu
-      [14, -12],  // Sakarya Tarakli
-      [14, 15],   // Bilecik Osmaneli
+      [14, -10],  // Sakarya Tarakli
+      [14, 14],   // Bilecik Osmaneli
       [14, -10],  // Karabuk Safranbolu
       [-18, 22],  // Bursa Orhaneli
       [12, 16],   // Izmir Odemis
     ];
 
     DATA.events.forEach((ev, idx) => {
-      const [x, y] = projectTurkey(ev.lat, ev.lon);
+      const [rawX, rawY] = projectTurkey(ev.lat, ev.lon);
+      const [nx, ny] = pinNudge[idx] || [0, 0];
+      const x = rawX + nx;
+      const y = rawY + ny;
       const isAct = idx === state.eventIdx;
       const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
       g.setAttribute("class", "fire-pin" + (isAct ? " is-active" : ""));
+      g.setAttribute("data-event-idx", String(idx));
       g.setAttribute("tabindex", "0");
       g.setAttribute("role", "button");
       g.setAttribute("aria-label", state.lang === "tr" ? ev.name_tr : ev.name_en);
+
+      const hit = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      hit.setAttribute("class", "pin-hit");
+      hit.setAttribute("cx", x.toFixed(1));
+      hit.setAttribute("cy", y.toFixed(1));
+      hit.setAttribute("r", "11");
 
       const halo = document.createElementNS("http://www.w3.org/2000/svg", "circle");
       halo.setAttribute("class", "pin-halo");
@@ -520,6 +555,7 @@
       const shortNm = (state.lang === "tr" ? ev.name_tr : ev.name_en).split(" ")[0];
       txt.textContent = idx === 6 ? (state.lang === "tr" ? "Ödemiş" : "Odemis") : shortNm;
 
+      g.appendChild(hit);
       g.appendChild(halo);
       g.appendChild(core);
       g.appendChild(txt);
@@ -536,12 +572,13 @@
 
   function populateEventSelect() {
     const sel = document.getElementById("tr-event-select");
+    const loc = state.lang === "tr" ? "tr-TR" : "en-US";
     sel.innerHTML = "";
     DATA.events.forEach((ev, idx) => {
       const opt = document.createElement("option");
       opt.value = String(idx);
       const name = state.lang === "tr" ? ev.name_tr : ev.name_en;
-      opt.textContent = `${name} (${ev.days[0]} .. ${ev.days[ev.days.length - 1]}, ${Math.round(ev.total_frp_mw).toLocaleString()} MW)`;
+      opt.textContent = `${name} (${ev.days[0]} .. ${ev.days[ev.days.length - 1]}, ${Math.round(ev.total_frp_mw).toLocaleString(loc)} MW)`;
       if (idx === state.eventIdx) opt.selected = true;
       sel.appendChild(opt);
     });
@@ -576,7 +613,7 @@
     const rows = [
       {
         name: isTr ? "Geleneksel Derin Ağ (U-Net FP32)" : "Conventional Deep Net (U-Net FP32)",
-        size: "247.172 B (247 KB)",
+        size: isTr ? "247.172 B (247 KB)" : "247,172 B (247 KB)",
         key: "baseline_edge_unet_fp32",
         seuTxt: isTr
           ? `${Math.round(seu.unet_247kb_collapse_rate * 100)}% çöküş (AP ${fmtNum(seu.unet_247kb_mean_ap, 3)})`
@@ -698,14 +735,17 @@
     document.getElementById("tr-event-summary").textContent =
       state.lang === "tr" ? ev.summary_tr : ev.summary_en;
     const wx = fr.weather_t;
+    const loc = state.lang === "tr" ? "tr-TR" : "en-US";
     document.getElementById("val-wind").textContent =
       `${fmtNum(wx.wind_kmh, 1)} km/h ${compassDir(wx.wind_dir_deg, state.lang)} (${Math.round(wx.wind_dir_deg)}°)`;
     document.getElementById("val-temp").textContent =
-      `${fmtNum(wx.tmax_c, 1)} °C / %${Math.round(wx.rh_min_pct)}`;
+      state.lang === "tr"
+        ? `${fmtNum(wx.tmax_c, 1)} °C / %${Math.round(wx.rh_min_pct)}`
+        : `${fmtNum(wx.tmax_c, 1)} °C / ${Math.round(wx.rh_min_pct)}%`;
     document.getElementById("val-elev").textContent =
       `${Math.round(ev.elev_min_m)} - ${Math.round(ev.elev_max_m)} m`;
     document.getElementById("val-frp").textContent =
-      `${Math.round(wx.total_frp_mw).toLocaleString()} MW (${wx.n_viirs_detections})`;
+      `${Math.round(wx.total_frp_mw).toLocaleString(loc)} MW (${wx.n_viirs_detections})`;
 
     // Engine title & meta
     const ei = ENGINE_INFO[state.engine];
@@ -757,9 +797,20 @@
       false
     );
 
-    // 24-byte CRC-16 packet
+    // 24-byte CRC-16 packet & interactive decoder readout
+    const crcHex = fr.packet_24b_hex.slice(-4).toUpperCase();
     document.getElementById("packet-hex").textContent =
       fr.packet_24b_hex.match(/.{1,4}/g).join(" ") + " (24 B · CRC-16 OK)";
+    const decEl = document.getElementById("packet-decoded");
+    const decBtn = document.getElementById("btn-packet-decode");
+    if (decEl && decBtn) {
+      decEl.textContent =
+        state.lang === "tr"
+          ? `Çözümlenen Çerçeve: ${ev.name_tr} (${fr.d_t} -> ${fr.d_tp1}) · Konum: ${fmtNum(ev.lat, 3)}°K, ${fmtNum(ev.lon, 3)}°D · Öngörülen Risk Alanı: ${fmtNum(fr.predicted_risk_km2, 1)} km² · Yeni Yanan Cephe: ${fr.newly_burned_tp1} piksel (375 m) · CRC-16-CCITT: 0x${crcHex} DOĞRULANDI`
+          : `Decoded Frame: ${ev.name_en} (${fr.d_t} -> ${fr.d_tp1}) · Position: ${fmtNum(ev.lat, 3)}°N, ${fmtNum(ev.lon, 3)}°E · Forecast Risk Area: ${fmtNum(fr.predicted_risk_km2, 1)} km² · New Fire Front: ${fr.newly_burned_tp1} pixels (375 m) · CRC-16-CCITT: 0x${crcHex} VERIFIED`;
+      decEl.hidden = !state.packetDecodedOpen;
+      decBtn.setAttribute("aria-expanded", state.packetDecodedOpen ? "true" : "false");
+    }
 
     renderTakeaway(ev, fr, regData);
     renderDayTabs();
@@ -769,6 +820,7 @@
   function applyLanguage() {
     document.documentElement.lang = state.lang;
     const dict = I18N[state.lang];
+    if (dict.page_title) document.title = dict.page_title;
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const k = el.getAttribute("data-i18n");
       if (dict[k]) el.textContent = dict[k];
@@ -902,6 +954,16 @@
     });
 
     document.getElementById("btn-play-days").addEventListener("click", togglePlayback);
+
+    const decBtn = document.getElementById("btn-packet-decode");
+    if (decBtn) {
+      decBtn.addEventListener("click", () => {
+        state.packetDecodedOpen = !state.packetDecodedOpen;
+        const decEl = document.getElementById("packet-decoded");
+        if (decEl) decEl.hidden = !state.packetDecodedOpen;
+        decBtn.setAttribute("aria-expanded", state.packetDecodedOpen ? "true" : "false");
+      });
+    }
 
     document.getElementById("btn-start-tour").addEventListener("click", () => {
       stopPlayback();
