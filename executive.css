@@ -1034,6 +1034,9 @@ body {
   .data-table tr.row-highlight td:first-child {
     background: var(--good-soft);
   }
+  .brand-lockup {
+    min-height: 40px;
+  }
   .btn-primary,
   .btn-secondary,
   .btn-ghost,
@@ -1057,25 +1060,40 @@ body {
 
 @media (max-width: 680px) {
   .exec-header-inner {
-    padding: 0.55rem 0.85rem;
-    gap: 0.45rem 0.6rem;
+    padding: 0.45rem 0.75rem;
+    gap: 0.3rem 0.5rem;
     flex-wrap: wrap;
   }
   .brand-wordmark {
     font-size: 0.94rem;
   }
-  .bridge-link {
-    display: inline-flex;
-    padding: 0 0.4rem;
-    font-size: 0.82rem;
-  }
   .header-controls {
     width: 100%;
     justify-content: space-between;
-    gap: 0.4rem;
+    gap: 0.35rem;
+    flex-wrap: nowrap;
+  }
+  .bridge-link {
+    display: inline-flex;
+    padding: 0 0.2rem;
+    font-size: 0.78rem;
+    white-space: nowrap;
+    flex-shrink: 1;
+    min-width: 0;
+  }
+  .lang-switch {
+    flex-shrink: 0;
+  }
+  .lang-opt {
+    padding: 0 0.5rem;
+    min-width: 34px;
+    font-size: 0.78rem;
   }
   .btn-primary {
-    padding: 0.42rem 0.72rem;
+    padding: 0 0.65rem;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
   .pane-header {
     min-height: 0;
