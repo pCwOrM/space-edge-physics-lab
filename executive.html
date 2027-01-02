@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Türkiye Orman Yangını Uzay-Kenar Yönetici Sunumu | Space-Edge Physics Lab</title>
+  <meta name="description" content="Gerçek 2025 yazı Türkiye orman yangınları (NASA FIRMS VIIRS + ERA5 + SRTM) üzerinde 456 baytlık radyasyon dayanımlı hibrit fizik motoru ile 247 KB derin sinir ağının canlı karşılaştırması." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="executive.css?v=2" />
+</head>
+<body>
+  <a class="skip-link" href="#exec-main">Sunum alanına geç</a>
+
+  <header class="exec-header" id="exec-header" role="banner">
+    <div class="exec-header-inner">
+      <a class="brand-lockup" href="#replay-stage">
+        <svg class="brand-icon" width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="23" height="23" rx="5" stroke="#0369A1" stroke-width="1.8" />
+          <path d="M6.5 18L11 10.5L14.8 14.2L19.5 7.5" stroke="#047857" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="19.5" cy="7.5" r="2.4" fill="#C2410C" />
+        </svg>
+        <span class="brand-wordmark" data-i18n="brand_wordmark">Uzay-Kenar Yangın Sunumu</span>
+      </a>
+
+      <nav class="exec-nav" aria-label="Bölümler">
+        <a href="#replay-stage" data-i18n="nav_replay">Türkiye 2025 Tekrar Oynatım</a>
+        <a href="#stress-table" data-i18n="nav_stress">Saha Stresi ve Radyasyon</a>
+        <a href="#uav-silicon" data-i18n="nav_hardware">İHA, Uçak ve 5$ Çip</a>
+        <a href="#literature" data-i18n="nav_lit">Literatür Kıyaslaması</a>
+      </nav>
+
+      <div class="header-controls">
+        <a class="bridge-link" href="index.html" data-i18n="link_engineering">Mühendislik Kokpiti</a>
+        <div class="lang-toggle" role="group" aria-label="Dil seçimi">
+          <button type="button" class="lang-opt is-active" data-lang="tr" aria-pressed="true">TR</button>
+          <button type="button" class="lang-opt" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="btn-primary" id="btn-start-tour" data-i18n="btn_start_tour">Sunumu Başlat</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="tour-strip" id="tour-strip" hidden role="region" aria-label="Yönetici sunum rehberi">
+    <div class="tour-strip-inner">
+      <div class="tour-text">
+        <h2 class="tour-title" id="tour-title">Adım 1 / 4</h2>
+        <p class="tour-body" id="tour-body"></p>
+      </div>
+      <div class="tour-actions">
+        <button type="button" class="btn-secondary" id="btn-tour-prev" data-i18n="tour_prev">Geri</button>
+        <button type="button" class="btn-primary" id="btn-tour-next" data-i18n="tour_next">Sonraki Adım</button>
+        <button type="button" class="btn-ghost" id="btn-tour-close" data-i18n="tour_close">Kapat</button>
+      </div>
+    </div>
+  </section>
+
+  <main id="exec-main" class="exec-main">
+    <!-- ==================== OPENING BRIEFING WORKSPACE ==================== -->
+    <section class="briefing-masthead" id="replay-stage">
+      <div class="masthead-top">
+        <div class="masthead-headline-col">
+          <h1 class="masthead-title" data-i18n="hero_title">Geçen yaz Türkiye orman yangınlarında 456 baytlık uzay-kenar fizik motoru</h1>
+          <p class="masthead-lead" data-i18n="hero_lead">ABD uydu verisinde eğitilmiş ve Türkiye verisini hiç görmemiş modeller, NASA FIRMS VIIRS 2025, ERA5 rüzgarı ve gerçek SRTM arazi verisi üzerinde sıfır eğitimle yarışıyor.</p>
+        </div>
+        <div class="masthead-facts" aria-label="Özet göstergeler">
+          <div class="fact-item">
+            <span class="fact-value" id="kpi-size-ratio">542x</span>
+            <span class="fact-label" data-i18n="kpi_size_lbl">Daha küçük bellek (456 B vs 247 KB)</span>
+          </div>
+          <div class="fact-item">
+            <span class="fact-value is-good" id="kpi-seu-survival">50 / 50</span>
+            <span class="fact-label" data-i18n="kpi_seu_lbl">Radyasyon fırtınasında hayatta kalma</span>
+          </div>
+          <div class="fact-item">
+            <span class="fact-value" id="kpi-chip-cost" data-i18n="kpi_chip_val">$5 Çip</span>
+            <span class="fact-label" data-i18n="kpi_chip_lbl">Bulutsuz iCE40UP5K, 0 BRAM, 89 kHz</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Turkey 2025 Replay + Split-Screen Zero-Shot Comparison -->
+      <div class="workspace-grid">
+        <!-- Left Column: Interactive Turkey Map + Event Selector + Real Daily Weather -->
+        <div class="panel-map">
+          <div class="panel-head">
+            <h2 class="section-h2" data-i18n="map_heading">2025 Yazı Türkiye Orman Yangınları</h2>
+            <p class="panel-sub" data-i18n="map_sub">Haritadan bir yangın seçin veya listeden değiştirin (NASA FIRMS VIIRS 375 m)</p>
+          </div>
+
+          <div class="turkey-map-wrap">
+            <svg id="turkey-map-svg" class="turkey-map-svg" viewBox="0 0 600 280" role="img" aria-label="Türkiye 2025 yaz orman yangınları haritası">
+              <defs>
+                <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#E6F0F7" />
+                  <stop offset="100%" stop-color="#F1F6FA" />
+                </linearGradient>
+              </defs>
+              <rect x="0" y="0" width="600" height="280" rx="8" fill="url(#seaGrad)" />
+              <!-- Simplified accurate geographic outline of Turkey (lon 25.5..45.0, lat 35.6..42.5) -->
+              <path class="turkey-land" d="
+                M 34 84 L 54 66 L 78 58 L 106 60 L 118 76 L 104 94 L 84 102 L 62 114 L 52 122 L 36 112 Z
+                M 118 76 L 146 72 L 182 64 L 222 52 L 266 44 L 310 54 L 354 66 L 402 68 L 452 60 L 498 54 L 540 50 L 568 62 L 574 96 L 566 138 L 578 176 L 562 204 L 520 206 L 478 198 L 430 202 L 386 208 L 350 222 L 336 244 L 320 236 L 318 206 L 288 202 L 246 218 L 214 218 L 184 202 L 146 212 L 108 220 L 74 210 L 52 186 L 34 166 L 38 134 L 52 120 L 72 108 L 100 94 Z
+              " />
+              <g id="turkey-grid-lines" class="map-grid"></g>
+              <g id="turkey-sea-labels" class="map-sea-labels">
+                <text id="sea-black" x="290" y="28">Karadeniz</text>
+                <text id="sea-aegean" x="24" y="198">Ege</text>
+                <text id="sea-med" x="210" y="256">Akdeniz</text>
+              </g>
+              <g id="turkey-fire-pins"></g>
+            </svg>
+          </div>
+
+          <div class="control-row">
+            <label class="ctrl-label" for="tr-event-select" data-i18n="lbl_select_event">Seçili yangın olayı</label>
+            <select id="tr-event-select" class="ctrl-select"></select>
+          </div>
+
+          <p class="event-summary" id="tr-event-summary"></p>
+
+          <!-- Day-by-Day Playback Bar -->
+          <div class="day-replay-box">
+            <div class="day-replay-head">
+              <span class="ctrl-label" data-i18n="lbl_day_replay">Günlük ilerleme oynatımı</span>
+              <button type="button" class="btn-secondary btn-compact" id="btn-play-days" data-i18n="btn_play">Oynat</button>
+            </div>
+            <div class="day-tabs" id="day-tabs" role="tablist" aria-label="Yangın günleri"></div>
+          </div>
+
+          <!-- Real ERA5 Meteorology + SRTM Topography Readout -->
+          <div class="meteo-strip" aria-label="Gerçek ERA5 meteoroloji ve arazi verisi">
+            <div class="meteo-cell">
+              <span class="meteo-lbl" data-i18n="lbl_wind">ERA5 Rüzgar</span>
+              <span class="meteo-val" id="val-wind">--</span>
+            </div>
+            <div class="meteo-cell">
+              <span class="meteo-lbl" data-i18n="lbl_temp">Sıcaklık / Nem</span>
+              <span class="meteo-val" id="val-temp">--</span>
+            </div>
+            <div class="meteo-cell">
+              <span class="meteo-lbl" data-i18n="lbl_elev">SRTM Rakım</span>
+              <span class="meteo-val" id="val-elev">--</span>
+            </div>
+            <div class="meteo-cell">
+              <span class="meteo-lbl" data-i18n="lbl_frp">Isıl Güç (FRP)</span>
+              <span class="meteo-val" id="val-frp">--</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Side-by-Side Zero-Shot Comparison Canvases -->
+        <div class="panel-compare">
+          <div class="compare-controls">
+            <div class="ctrl-group">
+              <span class="ctrl-label" data-i18n="lbl_regime">Saha ve radyasyon koşulu</span>
+              <div class="seg-control" id="regime-control" role="radiogroup" aria-label="Saha koşulu seçimi">
+                <button type="button" class="seg-item is-active" data-regime="R0_clean" aria-checked="true" data-i18n="reg_clean">Normal Görüş</button>
+                <button type="button" class="seg-item" data-regime="R1_sensor_scale_drift" aria-checked="false" data-i18n="reg_drift">Güneş Parlaması</button>
+                <button type="button" class="seg-item" data-regime="R2_noise_and_viirs_glitches" aria-checked="false" data-i18n="reg_smoke">Duman ve Gürültü</button>
+                <button type="button" class="seg-item" data-regime="R3a_weather_outage_50" aria-checked="false" data-i18n="reg_outage">Veri Kesintisi (%50)</button>
+                <button type="button" class="seg-item is-alert-tab" data-regime="SEU_ber_1e3" aria-checked="false" data-i18n="reg_seu">Radyasyon Fırtınası</button>
+              </div>
+            </div>
+
+            <div class="ctrl-group ctrl-group-compact">
+              <span class="ctrl-label" data-i18n="lbl_engine">Sağ panel motoru</span>
+              <div class="seg-control" id="engine-control" role="radiogroup" aria-label="Uzay-kenar motoru">
+                <button type="button" class="seg-item is-active" data-engine="track2" aria-checked="true" data-i18n="eng_t2">Hibrit 456 B</button>
+                <button type="button" class="seg-item" data-engine="track1" aria-checked="false" data-i18n="eng_t1">Fizik 148 B</button>
+                <button type="button" class="seg-item" data-engine="track3" aria-checked="false" data-i18n="eng_t3">WERR 24 B</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="dual-canvas-row">
+            <!-- Left: 247 KB Deep Neural Network -->
+            <div class="canvas-pane" id="pane-left">
+              <div class="pane-header">
+                <div>
+                  <h3 class="pane-title" data-i18n="left_title">Geleneksel Derin Ağ (U-Net)</h3>
+                  <p class="pane-meta" data-i18n="left_meta">247.172 bayt ağırlık · Sıfır radyasyon koruması</p>
+                </div>
+                <div class="pane-metric" id="metric-left">
+                  <span class="metric-num" id="left-ap-val">--</span>
+                  <span class="metric-cap" data-i18n="metric_ap_lbl">Ertesi Gün AP</span>
+                </div>
+              </div>
+              <div class="canvas-stage">
+                <canvas id="canvas-unet" width="320" height="320" aria-label="247 KB Derin Ağ yangın yayılım tahmini"></canvas>
+                <div class="collapse-overlay" id="unet-collapse-banner" hidden>
+                  <strong data-i18n="collapse_title">BELLEK HATASI: DERİN AĞ ÇÖKTÜ</strong>
+                  <span id="collapse-detail">BER 1e-3 radyasyon fırtınasında ağırlıklar bozuldu.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Space-Edge Engine -->
+            <div class="canvas-pane is-featured" id="pane-right">
+              <div class="pane-header">
+                <div>
+                  <h3 class="pane-title" id="right-title">Hibrit Fizik Motoru (Kulvar 2)</h3>
+                  <p class="pane-meta" id="right-meta">456 bayt (3x TMR) · 50/50 radyasyon dayanımı</p>
+                </div>
+                <div class="pane-metric is-good" id="metric-right">
+                  <span class="metric-num" id="right-ap-val">--</span>
+                  <span class="metric-cap" data-i18n="metric_ap_lbl">Ertesi Gün AP</span>
+                </div>
+              </div>
+              <div class="canvas-stage">
+                <canvas id="canvas-edge" width="320" height="320" aria-label="Uzay-Kenar fizik motoru yangın yayılım tahmini"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Clean Legend + Plain-Language Executive Takeaway -->
+          <div class="map-legend" aria-label="Harita renk açıklaması">
+            <span class="leg-item"><i class="swatch sw-terrain"></i><span data-i18n="leg_terrain">Gerçek SRTM Arazi</span></span>
+            <span class="leg-item"><i class="swatch sw-today"></i><span data-i18n="leg_today">Bugünkü Yangın (VIIRS)</span></span>
+            <span class="leg-item"><i class="swatch sw-truth"></i><span data-i18n="leg_truth">Gerçek Ertesi Gün Cephesi</span></span>
+            <span class="leg-item"><i class="swatch sw-pred"></i><span data-i18n="leg_pred">Model Risk Tahmini</span></span>
+            <span class="leg-item"><i class="swatch sw-wind"></i><span data-i18n="leg_wind">ERA5 Rüzgar Yönü</span></span>
+          </div>
+
+          <div class="executive-takeaway" id="executive-takeaway">
+            <strong id="takeaway-heading">Yönetici Özeti:</strong>
+            <p id="takeaway-text"></p>
+          </div>
+
+          <div class="packet-strip">
+            <span class="packet-lbl" data-i18n="pkt_lbl">Uçak / Uydu 24 Baytlık Doğrulanmış Alarm Paketi (CRC-16):</span>
+            <code class="packet-hex" id="packet-hex">--</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: TURKEY 2025 STRESS TABLE ==================== -->
+    <section class="content-band" id="stress-table">
+      <div class="band-head">
+        <h2 class="section-h2" data-i18n="sec2_title">Türkiye 2025 Yazı Sıfır-Eğitim Performans ve Saha Dayanımı</h2>
+        <p class="band-desc" data-i18n="sec2_desc">Tüm 4 model yalnızca ABD 2018-2020 yangınlarında eğitildi ve 7 büyük Türkiye 2025 orman yangınında (NASA FIRMS VIIRS 375 m, ERA5 rüzgarı, SRTM eğimi) sıfır yeniden eğitimle test edildi.</p>
+      </div>
+
+      <div class="table-scroll">
+        <table class="data-table" id="turkey-results-table">
+          <thead>
+            <tr>
+              <th data-i18n="th_model">Model</th>
+              <th class="num" data-i18n="th_size">Ağırlık Belleği</th>
+              <th class="num" data-i18n="th_clean">Normal Görüş (AUROC / AP)</th>
+              <th class="num" data-i18n="th_drift">Güneş Parlaması (AUROC / AP)</th>
+              <th class="num" data-i18n="th_smoke">Duman / Gürültü (AUROC / AP)</th>
+              <th class="num" data-i18n="th_outage">%50 Veri Kesintisi (AUROC / AP)</th>
+              <th class="num" data-i18n="th_seu">Radyasyon (BER 1e-3)</th>
+            </tr>
+          </thead>
+          <tbody id="turkey-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: AUTONOMOUS AIRCRAFT / UAV & $5 CHIP ==================== -->
+    <section class="content-band band-tinted" id="uav-silicon">
+      <div class="band-head">
+        <h2 class="section-h2" data-i18n="sec3_title">Otonom Yangın Uçağı, İHA ve 5 Dolarlık Çip Hazırlığı</h2>
+        <p class="band-desc" data-i18n="sec3_desc">Büyük ekran kartı veya kesintisiz internet gerektiren bulut modelleri yerine, doğrudan hava aracının veya küp uydunun içinde milivat güçle çalışan doğrulanmış mimari.</p>
+      </div>
+
+      <div class="pillars-grid">
+        <article class="pillar-block">
+          <h3 class="pillar-title" data-i18n="pil1_title">İnternetsiz ve GPU'suz Anlık Karar</h3>
+          <p class="pillar-body" data-i18n="pil1_body">456 baytlık hibrit fizik motoru ve 24 baytlık WERR çekirdeği, tek bir 5 dolarlık Lattice iCE40UP5K FPGA çipinin yalnızca %27,2'sini kullanır (0 BRAM, sıfır dinamik bellek). C99 gömülü hızı 89,1 kHz düzeyindedir.</p>
+        </article>
+        <article class="pillar-block">
+          <h3 class="pillar-title" data-i18n="pil2_title">Gerçek İHA Uçuşlarında Kanıtlı Arıza Koruması</h3>
+          <p class="pillar-body" data-i18n="pil2_body">Aynı 3 kulvarlı motor 1.255 gerçek PX4 İHA uçuşunda (UAV-SEAD) ve 107 adet 27 gramlık Crazyflie uçuşunda (NanoBench) sınandı. Sensör kayması ve kesinti altında 0,958 AUROC ile 66 KB derin ağı geride bıraktı.</p>
+        </article>
+        <article class="pillar-block">
+          <h3 class="pillar-title" data-i18n="pil3_title">Radyasyon ve Duman Altında Güvenli Haberleşme</h3>
+          <p class="pillar-body" data-i18n="pil3_body">Üçlü modüler yedekleme (TMR) radyasyon kaynaklı bit hatalarını donanım düzeyinde onarır (50/50 tam koruma). Yalnız 24 baytlık CRC-16 alarm paketi, zayıf radyo veya uydu bağlantısında bile güvenle iletilir.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4: INTERNATIONAL LITERATURE BENCHMARKS ==================== -->
+    <section class="content-band" id="literature">
+      <div class="band-head">
+        <h2 class="section-h2" data-i18n="sec4_title">Uluslararası Literatür ve Benchmark Kıyaslaması</h2>
+        <p class="band-desc" data-i18n="sec4_desc">Önde gelen açık uydu yangın veri setleriyle (NeurIPS WildfireSpreadTS ve Nature Scientific Data TS-SatFire) donanım, bellek ve saha dayanımı açısından dürüst konumlandırma.</p>
+      </div>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th data-i18n="lit_th_bench">Benchmark / Sistem</th>
+              <th data-i18n="lit_th_ref">Mimari ve Kaynak</th>
+              <th class="num" data-i18n="lit_th_mem">Model Boyutu</th>
+              <th data-i18n="lit_th_perf">Temiz / Stres Sonucu</th>
+              <th data-i18n="lit_th_edge">Uç Donanım ve Radyasyon</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>TS-SatFire</strong> (Nature Scientific Data)</td>
+              <td>SwinUNETR-3D (Zhao, Gerard &amp; Ban, KTH)</td>
+              <td class="num">~15-60 MB (GPU)</td>
+              <td data-i18n="lit_tssat_perf">F1 ~0,35-0,41 (temiz GPU; bulut/radyasyon testi yok)</td>
+              <td data-i18n="lit_tssat_edge">Çok GB VRAM ve veri merkezi GPU'su gerektirir</td>
+            </tr>
+            <tr>
+              <td><strong>WildfireSpreadTS</strong> (NeurIPS 2023)</td>
+              <td>Edge U-Net FP32 (Kör 2021 ABD testi)</td>
+              <td class="num">247.172 B (247 KB)</td>
+              <td data-i18n="lit_wsts_unet">Temiz 0,429 AP · Stres 0,251 AP · Yeni cephe 0,157 AP</td>
+              <td data-i18n="lit_wsts_unet_edge">BER 1e-3 radyasyonda %100 çöküş (F1 = 0,000)</td>
+            </tr>
+            <tr class="row-highlight">
+              <td><strong>WildfireSpreadTS</strong> (Bizim Kulvar 2)</td>
+              <td>Hibrit Fizik + GABA + 3x TMR (Kör 2021)</td>
+              <td class="num is-good"><strong>456 B</strong></td>
+              <td data-i18n="lit_wsts_t2">Temiz <strong>0,440 AP</strong> · Stres <strong>0,426 AP</strong> · Yeni cephe <strong>0,227 AP</strong></td>
+              <td data-i18n="lit_wsts_t2_edge">5$ iCE40UP5K (%27,2 LUT, 0 BRAM) · 50/50 hayatta</td>
+            </tr>
+            <tr class="row-highlight">
+              <td><strong>Türkiye 2025 Yazı</strong> (NASA FIRMS)</td>
+              <td data-i18n="lit_tr_arch">Sıfır-Eğitim Kıta Transferi (7 büyük yangın)</td>
+              <td class="num is-good"><strong>456 B / 24 B</strong></td>
+              <td id="lit-turkey-perf">--</td>
+              <td data-i18n="lit_tr_edge">Gerçek VIIRS + ERA5 + SRTM üzerinde 50/50 TMR koruma</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="exec-footer">
+    <div class="exec-footer-inner">
+      <p data-i18n="footer_copy">Space-Edge Physics Lab (Kamer Ali Yüksel, Volkan Dağlı, Dağhan Dağlı) · Veri Kaynakları: NASA FIRMS VIIRS-SNPP 2025, Open-Meteo ERA5 ve SRTM DEM.</p>
+      <div class="footer-links">
+        <span class="sha-text" id="footer-sha">SHA-256: --</span>
+        <a href="index.html" data-i18n="footer_eng_link">Tam Mühendislik Kokpiti</a>
+        <a href="https://github.com/pCwOrM/space-edge-physics-lab" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="turkey_executive_data.js?v=2"></script>
+  <script src="executive.js?v=2"></script>
+</body>
+</html>
