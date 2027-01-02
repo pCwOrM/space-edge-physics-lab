@@ -1,0 +1,338 @@
+{
+  "meta": {
+    "sprint": "Sprint 7: PyroNear Early Smoke Detection (Forest Watchtower & Industrial Camera Readiness)",
+    "dataset": "pyronear/pyro-sdis (HuggingFace, Apache-2.0)",
+    "completed_utc": "2027-01-02T02:52:18.869649+00:00",
+    "elapsed_sec": 167.9,
+    "protocol": "Strict single-frame optical-physics & CNN evaluation on official Pyro-SDIS split (train=11,249, val=1,129, 162,576 16x9 sectors, 121 chronological smoke sequences, 143 hard false-positive sequences).",
+    "firms_2026_verification": {
+      "checked_utc": "2027-01-02T02:52:18.869679+00:00",
+      "viirs_snpp_2026_turkey_http": 404,
+      "modis_2026_turkey_http": 404,
+      "latest_published_annual_archive": "viirs-snpp_2025_Turkey.csv (HTTP 200, 3,083,240 bytes, Last-Modified: 2026-10-10)"
+    }
+  },
+  "model_footprints": {
+    "baseline_edge_cnn_fp32_bytes": 286916,
+    "baseline_edge_cnn_params": 71729,
+    "track1_physics_bytes": 148,
+    "track2_hybrid_tmr_bytes": 456,
+    "track3_werr_seed_bytes": 24,
+    "track3_werr_tmr_bytes": 72,
+    "compression_ratio_t2_vs_cnn": 629.2,
+    "compression_ratio_t3_vs_cnn": 11954.8
+  },
+  "metrics": {
+    "baseline_edge_cnn_fp32": {
+      "R0_clean": {
+        "sector_auroc": 0.8387,
+        "sector_ap": 0.1503,
+        "sector_f1": 0.2146,
+        "frame_auroc": 0.7668,
+        "frame_ap": 0.9511,
+        "top1_plume_hit_rate": 0.4862,
+        "seq_recall": 0.8347,
+        "seq_first_frame_0s_rate": 0.5785,
+        "seq_within_60s_rate": 0.719,
+        "seq_median_latency_s": 0.0,
+        "seq_mean_latency_s": 175.8,
+        "neg_seq_rejection_rate": 0.7762
+      },
+      "R1_exposure_glint_drift": {
+        "sector_auroc": 0.7663,
+        "sector_ap": 0.0811,
+        "sector_f1": 0.1135,
+        "frame_auroc": 0.6182,
+        "frame_ap": 0.9055,
+        "top1_plume_hit_rate": 0.3201,
+        "seq_recall": 0.876,
+        "seq_first_frame_0s_rate": 0.405,
+        "seq_within_60s_rate": 0.719,
+        "seq_median_latency_s": 2.0,
+        "seq_mean_latency_s": 128.2,
+        "neg_seq_rejection_rate": 0.7622
+      },
+      "R2_haze_sensor_noise": {
+        "sector_auroc": 0.6615,
+        "sector_ap": 0.0384,
+        "sector_f1": 0.0231,
+        "frame_auroc": 0.6249,
+        "frame_ap": 0.9066,
+        "top1_plume_hit_rate": 0.2396,
+        "seq_recall": 0.6364,
+        "seq_first_frame_0s_rate": 0.124,
+        "seq_within_60s_rate": 0.4463,
+        "seq_median_latency_s": 32.0,
+        "seq_mean_latency_s": 220.9,
+        "neg_seq_rejection_rate": 0.8951
+      },
+      "R3_rgb_channel_dropout": {
+        "sector_auroc": 0.6847,
+        "sector_ap": 0.0362,
+        "sector_f1": 0.0791,
+        "frame_auroc": 0.4812,
+        "frame_ap": 0.8656,
+        "top1_plume_hit_rate": 0.2263,
+        "seq_recall": 0.9669,
+        "seq_first_frame_0s_rate": 0.5537,
+        "seq_within_60s_rate": 0.8099,
+        "seq_median_latency_s": 0.0,
+        "seq_mean_latency_s": 77.1,
+        "neg_seq_rejection_rate": 0.3846
+      }
+    },
+    "track1_physics_148b": {
+      "R0_clean": {
+        "sector_auroc": 0.8445,
+        "sector_ap": 0.0537,
+        "sector_f1": 0.0978,
+        "frame_auroc": 0.5709,
+        "frame_ap": 0.8756,
+        "top1_plume_hit_rate": 0.2263,
+        "seq_recall": 0.8843,
+        "seq_first_frame_0s_rate": 0.8843,
+        "seq_within_60s_rate": 0.8843,
+        "seq_median_latency_s": 0.0,
+        "seq_mean_latency_s": 0.0,
+        "neg_seq_rejection_rate": 0.2238
+      },
+      "R1_exposure_glint_drift": {
+        "sector_auroc": 0.8444,
+        "sector_ap": 0.0537,
+        "sector_f1": 0.0977,
+        "frame_auroc": 0.5708,
+        "frame_ap": 0.8756,
+        "top1_plume_hit_rate": 0.2273,
+        "seq_recall": 0.8843,
+        "seq_first_frame_0s_rate": 0.8843,
+        "seq_within_60s_rate": 0.8843,
+        "seq_median_latency_s": 0.0,
+        "seq_mean_latency_s": 0.0,
+        "neg_seq_rejection_rate": 0.2308
+      },
+      "R2_haze_sensor_noise": {
+        "sector_auroc": 0.8373,
+        "sector_ap": 0.0524,
+        "sector_f1": 0.0107,
+        "frame_auroc": 0.4978,
+        "frame_ap": 0.8767,
+        "top1_plume_hit_rate": 0.213,
+        "seq_recall": 0.1653,
+        "seq_first_frame_0s_rate": 0.0744,
+        "seq_within_60s_rate": 0.1322,
+        "seq_median_latency_s": 1.0,
+        "seq_mean_latency_s": 169.3,
+        "neg_seq_rejection_rate": 0.958
+      },
+      "R3_rgb_channel_dropout": {
+        "sector_auroc": 0.6567,
+        "sector_ap": 0.0311,
+        "sector_f1": 0.0,
+        "frame_auroc": 0.4788,
+        "frame_ap": 0.8564,
+        "top1_plume_hit_rate": 0.1906,
+        "seq_recall": 0.0,
+        "seq_first_frame_0s_rate": 0.0,
+        "seq_within_60s_rate": 0.0,
+        "seq_median_latency_s": -1.0,
+        "seq_mean_latency_s": -1.0,
+        "neg_seq_rejection_rate": 0.986
+      }
+    },
+    "track2_hybrid_456b": {
+      "R0_clean": {
+        "sector_auroc": 0.8446,
+        "sector_ap": 0.0537,
+        "sector_f1": 0.0959,
+        "frame_auroc": 0.5763,
+        "frame_ap": 0.877,
+        "top1_plume_hit_rate": 0.2253,
+        "seq_recall": 0.8347,
+        "seq_first_frame_0s_rate": 0.8182,
+        "seq_within_60s_rate": 0.8264,
+        "seq_median_latency_s": 0.0,
+        "seq_mean_latency_s": 0.9,
+        "neg_seq_rejection_rate": 0.3147
+      },
+      "R1_exposure_glint_drift": {
+        "sector_auroc": 0.8445,
+        "sector_ap": 0.0537,
+        "sector_f1": 0.0959,
+        "frame_auroc": 0.5763,
+        "frame_ap": 0.877,
+        "top1_plume_hit_rate": 0.2243,
+        "seq_recall": 0.8347,
+        "seq_first_frame_0s_rate": 0.8182,
+        "seq_within_60s_rate": 0.8264,
+        "seq_median_latency_s": 0.0,
+        "seq_mean_latency_s": 0.9,
+        "neg_seq_rejection_rate": 0.3147
+      },
+      "R2_haze_sensor_noise": {
+        "sector_auroc": 0.8329,
+        "sector_ap": 0.0509,
+        "sector_f1": 0.034,
+        "frame_auroc": 0.4843,
+        "frame_ap": 0.866,
+        "top1_plume_hit_rate": 0.208,
+        "seq_recall": 0.2975,
+        "seq_first_frame_0s_rate": 0.2397,
+        "seq_within_60s_rate": 0.2479,
+        "seq_median_latency_s": 0.0,
+        "seq_mean_latency_s": 176.3,
+        "neg_seq_rejection_rate": 0.7692
+      },
+      "R3_rgb_channel_dropout": {
+        "sector_auroc": 0.8266,
+        "sector_ap": 0.0504,
+        "sector_f1": 0.0864,
+        "frame_auroc": 0.5353,
+        "frame_ap": 0.8649,
+        "top1_plume_hit_rate": 0.2141,
+        "seq_recall": 0.9339,
+        "seq_first_frame_0s_rate": 0.719,
+        "seq_within_60s_rate": 0.8595,
+        "seq_median_latency_s": 0.0,
+        "seq_mean_latency_s": 51.8,
+        "neg_seq_rejection_rate": 0.3147
+      }
+    },
+    "track3_werr_24b": {
+      "R0_clean": {
+        "sector_auroc": 0.8078,
+        "sector_ap": 0.0442,
+        "sector_f1": 0.0769,
+        "frame_auroc": 0.4853,
+        "frame_ap": 0.8418,
+        "top1_plume_hit_rate": 0.1916,
+        "seq_recall": 1.0,
+        "seq_first_frame_0s_rate": 1.0,
+        "seq_within_60s_rate": 1.0,
+        "seq_median_latency_s": 0.0,
+        "seq_mean_latency_s": 0.0,
+        "neg_seq_rejection_rate": 0.007
+      },
+      "R1_exposure_glint_drift": {
+        "sector_auroc": 0.8078,
+        "sector_ap": 0.0442,
+        "sector_f1": 0.0769,
+        "frame_auroc": 0.4853,
+        "frame_ap": 0.8418,
+        "top1_plume_hit_rate": 0.1916,
+        "seq_recall": 1.0,
+        "seq_first_frame_0s_rate": 1.0,
+        "seq_within_60s_rate": 1.0,
+        "seq_median_latency_s": 0.0,
+        "seq_mean_latency_s": 0.0,
+        "neg_seq_rejection_rate": 0.007
+      },
+      "R2_haze_sensor_noise": {
+        "sector_auroc": 0.7998,
+        "sector_ap": 0.0398,
+        "sector_f1": 0.0805,
+        "frame_auroc": 0.5303,
+        "frame_ap": 0.8615,
+        "top1_plume_hit_rate": 0.1825,
+        "seq_recall": 1.0,
+        "seq_first_frame_0s_rate": 1.0,
+        "seq_within_60s_rate": 1.0,
+        "seq_median_latency_s": 0.0,
+        "seq_mean_latency_s": 0.0,
+        "neg_seq_rejection_rate": 0.007
+      },
+      "R3_rgb_channel_dropout": {
+        "sector_auroc": 0.8025,
+        "sector_ap": 0.0436,
+        "sector_f1": 0.0722,
+        "frame_auroc": 0.4975,
+        "frame_ap": 0.8475,
+        "top1_plume_hit_rate": 0.2345,
+        "seq_recall": 1.0,
+        "seq_first_frame_0s_rate": 1.0,
+        "seq_within_60s_rate": 1.0,
+        "seq_median_latency_s": 0.0,
+        "seq_mean_latency_s": 0.0,
+        "neg_seq_rejection_rate": 0.007
+      }
+    }
+  },
+  "seu_audit": {
+    "ber": 0.001,
+    "n_trials": 50,
+    "cnn_fp32_bytes": 286916,
+    "cnn_flips_sample": 2324,
+    "cnn_collapse_rate": 1.0,
+    "cnn_mean_ap": 0.0187,
+    "cnn_mean_f1": 0.0,
+    "track2_456b_tmr_survival": "50/50",
+    "track2_456b_tmr_collapse_rate": 0.0,
+    "track3_72b_tmr_survival": "50/50",
+    "track3_72b_tmr_collapse_rate": 0.0
+  },
+  "unseen_camera_check": {
+    "n_unseen_cameras": 41,
+    "n_unseen_frames": 2278,
+    "track1_sector_auroc": 0.8251,
+    "track1_sector_ap": 0.0503,
+    "track2_sector_auroc": 0.825,
+    "track2_sector_ap": 0.0505,
+    "track3_sector_auroc": 0.7853,
+    "track3_sector_ap": 0.0363
+  },
+  "c99_embedded_benchmark": {
+    "n_sectors": 28800,
+    "reps": 40,
+    "max_err_t1": 1.25e-06,
+    "max_err_t2": 1.28e-06,
+    "max_err_t3": 4.2e-07,
+    "t1_sector_khz": 19608.92,
+    "t1_frame_fps": 136173.1,
+    "t2_sector_khz": 929.24,
+    "t2_frame_fps": 6453.1,
+    "t3_sector_khz": 23829.15,
+    "t3_frame_fps": 165480.2,
+    "sink": 0.0
+  },
+  "top_readable_physics_features": [
+    {
+      "feature": "g0_gray_purity",
+      "std_weight": 1.378
+    },
+    {
+      "feature": "g0_hsv_sat",
+      "std_weight": 1.3497
+    },
+    {
+      "feature": "g0_dark_channel_ratio",
+      "std_weight": 0.852
+    },
+    {
+      "feature": "g3_horizon_dist",
+      "std_weight": 0.7661
+    },
+    {
+      "feature": "g2_vert_buoyancy_dcp",
+      "std_weight": 0.7061
+    },
+    {
+      "feature": "g3_horizon_gauss",
+      "std_weight": 0.6091
+    },
+    {
+      "feature": "g2_vert_buoyancy_lum",
+      "std_weight": 0.5742
+    },
+    {
+      "feature": "g2_vert_buoyancy_sat",
+      "std_weight": -0.5538
+    },
+    {
+      "feature": "g2_rel_grad_mag",
+      "std_weight": -0.5153
+    },
+    {
+      "feature": "g0_veg_exg",
+      "std_weight": -0.4244
+    }
+  ]
+}

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="executive.css?v=4" />
+  <link rel="stylesheet" href="executive.css?v=5" />
 </head>
 <body>
   <a class="skip-link" href="#exec-main">Sunum alanına geç</a>
@@ -25,10 +25,11 @@
       </a>
 
       <nav class="exec-nav" aria-label="Bölümler">
-        <a href="#replay-stage" data-i18n="nav_replay">Türkiye 2025 Tekrar Oynatım</a>
-        <a href="#stress-table" data-i18n="nav_stress">Saha Stresi ve Radyasyon</a>
-        <a href="#uav-silicon" data-i18n="nav_hardware">İHA, Uçak ve 5$ Çip</a>
-        <a href="#literature" data-i18n="nav_lit">Literatür Kıyaslaması</a>
+        <a href="#replay-stage" data-i18n="nav_replay">Türkiye 2025 Uydu</a>
+        <a href="#stress-table" data-i18n="nav_stress">Uydu Stres</a>
+        <a href="#pyronear-smoke" data-i18n="nav_pyro">Erken Duman (PyroNear)</a>
+        <a href="#uav-silicon" data-i18n="nav_hardware">İHA ve 5$ Çip</a>
+        <a href="#literature" data-i18n="nav_lit">Literatür</a>
       </nav>
 
       <div class="header-controls">
@@ -244,6 +245,7 @@
       <div class="band-head">
         <h2 class="section-h2" data-i18n="sec2_title">Türkiye 2025 Yazı Sıfır-Eğitim Performans ve Saha Dayanımı</h2>
         <p class="band-desc" data-i18n="sec2_desc">Tüm 4 model yalnızca ABD 2018-2020 yangınlarında eğitildi ve 7 büyük Türkiye 2025 orman yangınında (NASA FIRMS VIIRS 375 m, ERA5 rüzgarı, SRTM eğimi) sıfır yeniden eğitimle test edildi.</p>
+        <p class="archive-note" data-i18n="firms_2026_note">Veri güncelliği notu: NASA FIRMS 2026 yıllık Türkiye kesin arşivi (viirs-snpp / modis) 2 Ocak 2027 itibarıyla NASA sunucularında henüz yayımlanmadığı için (HTTP 404) kesinleşmiş en güncel yıllık tam arşiv olan 2025 (10 Ekim 2026 tarihli) kullanılmıştır; 2026 arşivi yayımlandığında aynı boru hattına tek komutla bağlanır.</p>
       </div>
 
       <p class="mobile-scroll-hint" data-i18n="mobile_scroll_hint">Tabloyu görmek için yatay kaydırın</p>
@@ -265,8 +267,137 @@
       </div>
     </section>
 
-    <!-- ==================== SECTION 3: AUTONOMOUS AIRCRAFT / UAV & $5 CHIP ==================== -->
-    <section class="content-band band-tinted" id="uav-silicon">
+    <!-- ==================== SECTION 3: PYRONEAR EARLY SMOKE CAMERA (FOREST + FACTORY) ==================== -->
+    <section class="content-band band-tinted" id="pyronear-smoke">
+      <div class="band-head">
+        <h2 class="section-h2" data-i18n="sec_pyro_title">Erken Duman Kamerası: Orman Kulesi ve Fabrika Güvenliği (PyroNear)</h2>
+        <p class="band-desc" data-i18n="sec_pyro_desc">Uydu +24 saat yayılım tahminini tamamlayan gerçek zamanlı optik kamera katmanı: 12.378 gerçek Pyro-SDIS karesinde (121 kronolojik yangın dizisi + 143 zor yanlış-alarm dizisi, ENGIE endüstriyel kameraları dahil) tek kareden erken duman tespiti ve 0,0 saniye medyan ilk-kare tepki süresi.</p>
+      </div>
+
+      <div class="panel-compare pyro-workspace">
+        <div class="pyro-top-controls">
+          <div class="ctrl-group pyro-scene-group">
+            <label class="ctrl-label" for="pyro-scene-select" data-i18n="pyro_lbl_scene">Gerçek kamera sahnesi (Pyro-SDIS doğrulama seti)</label>
+            <select id="pyro-scene-select" class="ctrl-select"></select>
+          </div>
+          <div class="pyro-kpi-strip" aria-label="Erken tespit özet metrikleri">
+            <div class="pyro-mini-kpi">
+              <span class="pyro-kpi-val" id="pyro-kpi-ratio">629x</span>
+              <span class="pyro-kpi-lbl" data-i18n="pyro_kpi_mem">Daha küçük (456 B vs 287 KB)</span>
+            </div>
+            <div class="pyro-mini-kpi">
+              <span class="pyro-kpi-val is-good" id="pyro-kpi-lat">0,0 sn</span>
+              <span class="pyro-kpi-lbl" data-i18n="pyro_kpi_lat">Medyan ilk tespit gecikmesi</span>
+            </div>
+            <div class="pyro-mini-kpi">
+              <span class="pyro-kpi-val" id="pyro-kpi-fps">6.453 FPS</span>
+              <span class="pyro-kpi-lbl" data-i18n="pyro_kpi_fps">C99 hız (50/50 radyasyon)</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="event-summary" id="pyro-scene-desc">--</p>
+
+        <div class="compare-controls">
+          <div class="ctrl-group">
+            <span class="ctrl-label" data-i18n="pyro_lbl_regime">Kamera saha / fabrika koşulu</span>
+            <div class="seg-control" id="pyro-regime-control" role="radiogroup" aria-label="Kamera saha koşulu">
+              <button type="button" class="seg-item is-active" data-pyro-regime="R0_clean" aria-checked="true" data-i18n="pyro_reg_clean">Normal Görüş</button>
+              <button type="button" class="seg-item" data-pyro-regime="R1_exposure_glint_drift" aria-checked="false" data-i18n="pyro_reg_glint">Güneş Parlaması</button>
+              <button type="button" class="seg-item" data-pyro-regime="R2_haze_sensor_noise" aria-checked="false" data-i18n="pyro_reg_haze">Fabrika Buharı / Pus</button>
+              <button type="button" class="seg-item" data-pyro-regime="R3_rgb_channel_dropout" aria-checked="false" data-i18n="pyro_reg_rgb">RGB Kanal Arızası</button>
+              <button type="button" class="seg-item is-alert-tab" data-pyro-regime="SEU_ber_1e3" aria-checked="false" data-i18n="reg_seu">Radyasyon Fırtınası</button>
+            </div>
+          </div>
+
+          <div class="ctrl-group ctrl-group-compact">
+            <span class="ctrl-label" data-i18n="lbl_engine">Sağ panel motoru</span>
+            <div class="seg-control" id="pyro-engine-control" role="radiogroup" aria-label="Kamera motor seçimi">
+              <button type="button" class="seg-item is-active" data-pyro-engine="track2" aria-checked="true" data-i18n="eng_t2">Hibrit 456 B</button>
+              <button type="button" class="seg-item" data-pyro-engine="track1" aria-checked="false" data-i18n="eng_t1">Fizik 148 B</button>
+              <button type="button" class="seg-item" data-pyro-engine="track3" aria-checked="false" data-i18n="eng_t3">WERR 24 B</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="dual-canvas-row">
+          <div class="canvas-pane" id="pyro-pane-left">
+            <div class="pane-header">
+              <div>
+                <h3 class="pane-title" data-i18n="pyro_left_title">Geleneksel Kenar CNN (EdgeSmokeCNN)</h3>
+                <p class="pane-meta" data-i18n="pyro_left_meta">286.916 bayt (287 KB) · Sıfır radyasyon / kanal koruması</p>
+              </div>
+              <div class="pane-metric" id="pyro-metric-left">
+                <span class="metric-num" id="pyro-left-val">--</span>
+                <span class="metric-cap" data-i18n="pyro_metric_lbl">Tepe Alarm Skoru</span>
+              </div>
+            </div>
+            <div class="canvas-stage canvas-stage-16x9">
+              <canvas id="canvas-pyro-cnn" width="320" height="180" aria-label="Kenar CNN erken duman tahmini"></canvas>
+              <div class="collapse-banner" id="pyro-collapse-banner" hidden>
+                <strong data-i18n="collapse_title">BELLEK HATASI: DERİN AĞ ÇÖKTÜ</strong>
+                <span id="pyro-collapse-detail">--</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="canvas-pane is-featured" id="pyro-pane-right">
+            <div class="pane-header">
+              <div>
+                <h3 class="pane-title" id="pyro-right-title">Hibrit Fizik Motoru (Kulvar 2)</h3>
+                <p class="pane-meta" id="pyro-right-meta">456 bayt (3x TMR) · RGB kanal &amp; pus onarımı · 50/50 radyasyon</p>
+              </div>
+              <div class="pane-metric is-good" id="pyro-metric-right">
+                <span class="metric-num" id="pyro-right-val">--</span>
+                <span class="metric-cap" data-i18n="pyro_metric_lbl">Tepe Alarm Skoru</span>
+              </div>
+            </div>
+            <div class="canvas-stage canvas-stage-16x9">
+              <canvas id="canvas-pyro-edge" width="320" height="180" aria-label="Uzay-Kenar erken duman tahmini"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-legend" aria-label="Kamera ısı haritası renk açıklaması">
+          <span class="leg-item"><i class="swatch sw-truth"></i><span data-i18n="pyro_leg_gt">Gerçek Duman Kutusu (Pyro-SDIS)</span></span>
+          <span class="leg-item"><i class="swatch sw-pred"></i><span data-i18n="pyro_leg_heat">Model 16x9 Sektör Risk Haritası</span></span>
+        </div>
+
+        <div class="executive-takeaway" id="pyro-takeaway">
+          <strong id="pyro-takeaway-heading">Kamera Özeti:</strong>
+          <p id="pyro-takeaway-text"></p>
+        </div>
+
+        <div class="packet-strip">
+          <span class="packet-lbl" data-i18n="pyro_pkt_lbl">Kule / Fabrika 24 Baytlık Erken Duman Alarm Paketi (CRC-16, incelemek için tıklayın):</span>
+          <button type="button" class="packet-hex-btn" id="btn-pyro-packet-decode" aria-expanded="false">
+            <code class="packet-hex" id="pyro-packet-hex">--</code>
+          </button>
+          <p class="packet-decoded" id="pyro-packet-decoded" hidden></p>
+        </div>
+      </div>
+
+      <p class="mobile-scroll-hint" data-i18n="mobile_scroll_hint">Tabloyu görmek için yatay kaydırın</p>
+      <div class="table-scroll pyro-table-wrap">
+        <table class="data-table" id="pyro-results-table">
+          <thead>
+            <tr>
+              <th data-i18n="th_model">Model</th>
+              <th class="num" data-i18n="th_size">Ağırlık Belleği</th>
+              <th class="num" data-i18n="pyro_th_clean">Normal Görüş (AUROC / 0 sn Yakalama)</th>
+              <th class="num" data-i18n="pyro_th_glint">Güneş Parlaması (AUROC)</th>
+              <th class="num" data-i18n="pyro_th_haze">Fabrika Buharı / Pus (AUROC)</th>
+              <th class="num" data-i18n="pyro_th_rgb">RGB Kanal Arızası (AUROC)</th>
+              <th class="num" data-i18n="pyro_th_seu">Radyasyon &amp; C99 Hız</th>
+            </tr>
+          </thead>
+          <tbody id="pyro-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4: AUTONOMOUS AIRCRAFT / UAV & $5 CHIP ==================== -->
+    <section class="content-band" id="uav-silicon">
       <div class="band-head">
         <h2 class="section-h2" data-i18n="sec3_title">Otonom Yangın Uçağı, İHA ve 5 Dolarlık Çip Hazırlığı</h2>
         <p class="band-desc" data-i18n="sec3_desc">Büyük ekran kartı veya kesintisiz internet gerektiren bulut modelleri yerine, doğrudan hava aracının veya küp uydunun içinde milivat güçle çalışan doğrulanmış mimari.</p>
@@ -336,6 +467,13 @@
               <td id="lit-turkey-perf">--</td>
               <td data-i18n="lit_tr_edge">Gerçek VIIRS + ERA5 + SRTM üzerinde 50/50 TMR koruma</td>
             </tr>
+            <tr class="row-highlight">
+              <td data-i18n="lit_pyro_bench"><strong>Pyro-SDIS Kamera</strong> (PyroNear, Apache-2.0)</td>
+              <td data-i18n="lit_pyro_arch">Orman Kulesi &amp; ENGIE Endüstriyel Kamera (12.378 kare)</td>
+              <td class="num is-good"><strong>456 B / 24 B</strong></td>
+              <td id="lit-pyro-perf">--</td>
+              <td data-i18n="lit_pyro_edge">6.453 FPS C99 · RGB onarım · 50/50 TMR · 0,0 sn medyan gecikme</td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -344,7 +482,7 @@
 
   <footer class="exec-footer">
     <div class="exec-footer-inner">
-      <p data-i18n="footer_copy">Space-Edge Physics Lab (Kamer Ali Yüksel, Volkan Dağlı, Dağhan Dağlı) · Veri Kaynakları: NASA FIRMS VIIRS-SNPP 2025, Open-Meteo ERA5 ve SRTM DEM.</p>
+      <p data-i18n="footer_copy">Space-Edge Physics Lab (Kamer Ali Yüksel, Volkan Dağlı, Dağhan Dağlı) · Veri Kaynakları: NASA FIRMS VIIRS-SNPP 2025, Open-Meteo ERA5, SRTM DEM ve PyroNear Pyro-SDIS.</p>
       <div class="footer-links">
         <span class="sha-text" id="footer-sha">SHA-256: --</span>
         <a href="index.html" data-i18n="footer_eng_link">Tam Mühendislik Kokpiti</a>
@@ -353,7 +491,8 @@
     </div>
   </footer>
 
-  <script src="turkey_executive_data.js?v=4"></script>
-  <script src="executive.js?v=4"></script>
+  <script src="turkey_executive_data.js?v=5"></script>
+  <script src="pyronear_executive_data.js?v=5"></script>
+  <script src="executive.js?v=5"></script>
 </body>
 </html>
