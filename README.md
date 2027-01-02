@@ -11,7 +11,9 @@
 [![Sprint 3](https://img.shields.io/badge/Sprint%203-C99%20%2B%20iCE40UP5K%20RTL%20SEALED-059669?style=flat)](results/SPRINT3_HARDWARE_SILICON_REPORT.md)
 [![Sprint 4](https://img.shields.io/badge/Sprint%204-All--3%20C99%20%2B%20Dual--Tier%20FPGA%20SEALED-059669?style=flat)](results/SPRINT4_ALL3_HARDWARE_SILICON_REPORT.md)
 [![Sprint 5](https://img.shields.io/badge/Sprint%205-WildfireSpreadTS%202D%2BTime%20SEALED-059669?style=flat)](results/SPRINT5_WILDFIRESPREADTS_REPORT.md)
-[![Live Cockpit](https://img.shields.io/badge/Live%20Demo-Space--Edge%20Mission%20Cockpit-38bdf8?style=flat)](https://pcworm.github.io/space-edge-physics-lab/)
+[![Sprint 6](https://img.shields.io/badge/Sprint%206-Turkey%202025%20FIRMS%20Zero--Shot%20SEALED-059669?style=flat)](results/SPRINT6_TURKEY_FIRMS_2025_REPORT.md)
+[![Live Cockpit](https://img.shields.io/badge/Live%20Demo-Engineering%20Cockpit-38bdf8?style=flat)](https://pcworm.github.io/space-edge-physics-lab/)
+[![Executive TR 2025](https://img.shields.io/badge/Live%20Briefing-Turkey%202025%20Executive%20Mode-0369a1?style=flat)](https://pcworm.github.io/space-edge-physics-lab/executive.html)
 
 ---
 
@@ -41,6 +43,7 @@ This repository benchmarks lightweight, radiation-tolerant, and interpretable ph
 | **Sprint 2A: `UAV-SEAD` (1,255 PX4 Flights)** | **Track 2 Hybrid (`0.640` AUROC)** (`364 B`) | Edge 1D-TCN FP32 (`0.615`, `62.2 KB`) | **Track 3 C99 (`11.2 us / 89.1 kHz`)** (`24 B`) | Edge TCN `70-90%` col. vs **T2 Full TMR `0%` (50/50)** |
 | **Sprint 2B: `NanoBench` (107 Crazyflie 2.1)** | **Track 2 Hybrid (`0.958` AUROC)** (`420 B`) | Edge 1D-TCN FP32 (`0.809`, `64.8 KB`) | **Track 3 C99 (`21.1 us / 47.4 kHz`)** (`24 B`) | Edge TCN `70-90%` col. vs **T2 Full TMR `0%` (50/50)** |
 | **Sprint 5: `WildfireSpreadTS` (2D+Time 2021)** | **Track 2 Hybrid (`0.426` Full / `0.227` Frontier AP)** (`456 B`) | Edge U-Net FP32 (`0.251 / 0.157`, `247.2 KB`) | **Track 3 (`11.95 ms / 83.7 Hz`)** (`24 B`) | Edge U-Net **`100%` col. (`F1=0.000`)** vs **T2 Full TMR `0%` (50/50)** |
+| **Sprint 6: Turkey 2025 Zero-Shot (`NASA FIRMS`)** | **Track 2 Hybrid (`0.957` AUROC / `0.072` AP, `12x` glint)** (`456 B`) | Edge U-Net FP32 (`0.834 / 0.050` clean; `0.690 / 0.006` glint) | **Track 3 (`24 B`, `0.951` AUROC)** | Edge U-Net **`50/50` col. (`F1=0.000`)** vs **T2/T3 TMR `50/50` survival** |
 
 ---
 

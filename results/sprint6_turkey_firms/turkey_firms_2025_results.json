@@ -1,0 +1,732 @@
+{
+  "sprint": "Sprint 6: Cross-Continent Zero-Shot Turkey Summer 2025 Wildfires (NASA FIRMS VIIRS-SNPP + ERA5 + SRTM DEM)",
+  "completed_utc": "2027-01-02T00:31:08.502157+00:00",
+  "wall_seconds": 1006.48,
+  "zero_shot_protocol": "All 4 models trained strictly on US 2018-2020 WildfireSpreadTS; ZERO Turkish training data.",
+  "data_sources": {
+    "active_fire": "NASA FIRMS VIIRS-SNPP 375m Country Archive 2025 (viirs-snpp_2025_Turkey.csv, 39,421 detections)",
+    "meteorology": "Open-Meteo ERA5 Reanalysis Historical Weather API (real daily Tmax/Tmin/Wind/RH/Precip)",
+    "topography": "Open-Meteo SRTM/Copernicus 90m Digital Elevation Model (real slope & uphill aspect)"
+  },
+  "turkey_dataset_stats": {
+    "n_megafires": 7,
+    "n_multiday_triplets": 11,
+    "total_pixels_evaluated": 180224,
+    "total_active_px_t": 1122,
+    "total_active_px_tp1": 508,
+    "total_newly_burned_px": 404
+  },
+  "results_matrix": {
+    "baseline_edge_unet_fp32": {
+      "R0_clean": {
+        "auroc": 0.8339,
+        "ap": 0.0504,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "frontier_auroc": 0.686,
+        "frontier_ap": 0.0593,
+        "frontier_f1": 0.0
+      },
+      "R1_sensor_scale_drift": {
+        "auroc": 0.6897,
+        "ap": 0.006,
+        "f1": 0.019,
+        "precision": 0.0151,
+        "recall": 0.0256,
+        "frontier_auroc": 0.6664,
+        "frontier_ap": 0.0332,
+        "frontier_f1": 0.0047
+      },
+      "R2_noise_and_viirs_glitches": {
+        "auroc": 0.8492,
+        "ap": 0.0482,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "frontier_auroc": 0.7028,
+        "frontier_ap": 0.0582,
+        "frontier_f1": 0.0
+      },
+      "R3a_weather_outage_50": {
+        "auroc": 0.8533,
+        "ap": 0.0774,
+        "f1": 0.0073,
+        "precision": 0.0513,
+        "recall": 0.0039,
+        "frontier_auroc": 0.7589,
+        "frontier_ap": 0.0947,
+        "frontier_f1": 0.0
+      }
+    },
+    "track1_physics_148b": {
+      "R0_clean": {
+        "auroc": 0.957,
+        "ap": 0.07,
+        "f1": 0.146,
+        "precision": 0.0852,
+        "recall": 0.5118,
+        "frontier_auroc": 0.8016,
+        "frontier_ap": 0.0774,
+        "frontier_f1": 0.1443
+      },
+      "R1_sensor_scale_drift": {
+        "auroc": 0.957,
+        "ap": 0.07,
+        "f1": 0.146,
+        "precision": 0.0852,
+        "recall": 0.5118,
+        "frontier_auroc": 0.8016,
+        "frontier_ap": 0.0774,
+        "frontier_f1": 0.1443
+      },
+      "R2_noise_and_viirs_glitches": {
+        "auroc": 0.9559,
+        "ap": 0.069,
+        "f1": 0.1434,
+        "precision": 0.0835,
+        "recall": 0.5079,
+        "frontier_auroc": 0.7993,
+        "frontier_ap": 0.0769,
+        "frontier_f1": 0.1407
+      },
+      "R3a_weather_outage_50": {
+        "auroc": 0.9604,
+        "ap": 0.0827,
+        "f1": 0.1471,
+        "precision": 0.0865,
+        "recall": 0.4902,
+        "frontier_auroc": 0.8105,
+        "frontier_ap": 0.0942,
+        "frontier_f1": 0.1452
+      }
+    },
+    "track2_hybrid_456b": {
+      "R0_clean": {
+        "auroc": 0.9574,
+        "ap": 0.0725,
+        "f1": 0.1499,
+        "precision": 0.0909,
+        "recall": 0.4272,
+        "frontier_auroc": 0.8039,
+        "frontier_ap": 0.08,
+        "frontier_f1": 0.1513
+      },
+      "R1_sensor_scale_drift": {
+        "auroc": 0.9574,
+        "ap": 0.0725,
+        "f1": 0.1499,
+        "precision": 0.0909,
+        "recall": 0.4272,
+        "frontier_auroc": 0.8039,
+        "frontier_ap": 0.08,
+        "frontier_f1": 0.1513
+      },
+      "R2_noise_and_viirs_glitches": {
+        "auroc": 0.956,
+        "ap": 0.0707,
+        "f1": 0.1501,
+        "precision": 0.0906,
+        "recall": 0.437,
+        "frontier_auroc": 0.7999,
+        "frontier_ap": 0.0782,
+        "frontier_f1": 0.1508
+      },
+      "R3a_weather_outage_50": {
+        "auroc": 0.9572,
+        "ap": 0.0717,
+        "f1": 0.1494,
+        "precision": 0.0904,
+        "recall": 0.4311,
+        "frontier_auroc": 0.8024,
+        "frontier_ap": 0.0788,
+        "frontier_f1": 0.1507
+      }
+    },
+    "track3_werr_24b": {
+      "R0_clean": {
+        "auroc": 0.9509,
+        "ap": 0.0585,
+        "f1": 0.1273,
+        "precision": 0.0806,
+        "recall": 0.3031,
+        "frontier_auroc": 0.7867,
+        "frontier_ap": 0.0611,
+        "frontier_f1": 0.1203
+      },
+      "R1_sensor_scale_drift": {
+        "auroc": 0.9509,
+        "ap": 0.0585,
+        "f1": 0.1273,
+        "precision": 0.0806,
+        "recall": 0.3031,
+        "frontier_auroc": 0.7867,
+        "frontier_ap": 0.0611,
+        "frontier_f1": 0.1203
+      },
+      "R2_noise_and_viirs_glitches": {
+        "auroc": 0.9511,
+        "ap": 0.0566,
+        "f1": 0.1197,
+        "precision": 0.0763,
+        "recall": 0.2776,
+        "frontier_auroc": 0.7826,
+        "frontier_ap": 0.0594,
+        "frontier_f1": 0.1118
+      },
+      "R3a_weather_outage_50": {
+        "auroc": 0.9507,
+        "ap": 0.0584,
+        "f1": 0.1227,
+        "precision": 0.0787,
+        "recall": 0.2776,
+        "frontier_auroc": 0.7868,
+        "frontier_ap": 0.0603,
+        "frontier_f1": 0.1114
+      }
+    }
+  },
+  "seu_radiation_audit": {
+    "ber": 0.001,
+    "n_trials": 50,
+    "unet_247kb_flips_sample": 1957,
+    "unet_247kb_collapse_rate": 1.0,
+    "unet_247kb_mean_ap": 0.0024,
+    "unet_247kb_mean_f1": 0.0,
+    "track2_456b_tmr_collapse_rate": 0.0,
+    "track2_456b_tmr_survival_str": "50/50",
+    "track3_72b_tmr_collapse_rate": 0.0,
+    "track3_72b_tmr_survival_str": "50/50"
+  },
+  "literature_context": {
+    "WildfireSpreadTS_NeurIPS2023": {
+      "citation": "Gerard et al. (NeurIPS 2023, Zenodo 8006177)",
+      "our_sprint5_blind2021_track2_clean_ap": 0.44,
+      "our_sprint5_blind2021_track2_stress_ap": 0.426,
+      "our_sprint5_blind2021_unet_stress_ap": 0.251
+    },
+    "TS_SatFire_NatureSciData": {
+      "citation": "Zhao, Gerard & Ban (Nature Scientific Data / KTH)",
+      "reference_model": "SwinUNETR-3D (multi-million parameter 3D transformer, GPU-bound)",
+      "reported_progression_f1_range": "0.35-0.41 (clean GPU, cloud/radiation untested)",
+      "edge_hardware_contrast": "Requires GPU & tens of MB VRAM vs our 456 B TMR / 24 B WERR on $5 iCE40UP5K (0 BRAM, 50/50 SEU survival)"
+    }
+  },
+  "events": [
+    {
+      "id": "izmir_cesme_seferihisar_2025",
+      "name_tr": "İzmir (Çeşme / Seferihisar / Urla)",
+      "name_en": "Izmir (Cesme / Seferihisar / Urla)",
+      "region_tr": "Ege Kıyısı",
+      "region_en": "Aegean Coast",
+      "lat": 38.27,
+      "lon": 26.458,
+      "days": [
+        "2025-07-02",
+        "2025-07-03",
+        "2025-07-04"
+      ],
+      "summary_tr": "2025 yazının en yüksek ısıl gücüne ulaşan Ege yangını (23.739 MW toplam FRP, sert kuzey-kuzeydoğu rüzgarı).",
+      "summary_en": "Highest radiative-power Aegean wildfire of Summer 2025 (23,739 MW total FRP, severe NNE wind).",
+      "total_detections": 481,
+      "total_frp_mw": 23774.3,
+      "max_frp_mw": 687.2,
+      "elev_min_m": 0.0,
+      "elev_max_m": 422.0,
+      "daily_stats": [
+        {
+          "date": "2025-07-02",
+          "n_viirs_detections": 91,
+          "active_pixels_375m": 85,
+          "total_frp_mw": 1146.8,
+          "max_frp_mw": 187.1,
+          "tmax_c": 32.8,
+          "tmin_c": 22.9,
+          "wind_kmh": 37.9,
+          "wind_dir_deg": 31.0,
+          "rh_min_pct": 15.0,
+          "precip_mm": 0.0
+        },
+        {
+          "date": "2025-07-03",
+          "n_viirs_detections": 329,
+          "active_pixels_375m": 278,
+          "total_frp_mw": 21956.7,
+          "max_frp_mw": 687.2,
+          "tmax_c": 32.6,
+          "tmin_c": 21.2,
+          "wind_kmh": 33.8,
+          "wind_dir_deg": 29.0,
+          "rh_min_pct": 17.0,
+          "precip_mm": 0.0
+        },
+        {
+          "date": "2025-07-04",
+          "n_viirs_detections": 61,
+          "active_pixels_375m": 50,
+          "total_frp_mw": 670.8,
+          "max_frp_mw": 61.3,
+          "tmax_c": 33.7,
+          "tmin_c": 21.6,
+          "wind_kmh": 27.5,
+          "wind_dir_deg": 27.0,
+          "rh_min_pct": 19.0,
+          "precip_mm": 0.0
+        }
+      ],
+      "triplet_indices": [
+        0
+      ]
+    },
+    {
+      "id": "canakkale_gelibolu_sarkoy_2025",
+      "name_tr": "Çanakkale / Tekirdağ (Gelibolu / Şarköy)",
+      "name_en": "Canakkale / Tekirdag (Gelibolu / Sarkoy)",
+      "region_tr": "Marmara Boğaz Hattı",
+      "region_en": "Dardanelles Corridor",
+      "lat": 40.614,
+      "lon": 26.971,
+      "days": [
+        "2025-07-15",
+        "2025-07-16",
+        "2025-07-17"
+      ],
+      "summary_tr": "Boğaz rüzgar koridorunda hızla büyüyen çok günlük orman yangını (14.287 MW toplam FRP).",
+      "summary_en": "Fast-advancing strait-corridor forest wildfire driven by coastal winds (14,287 MW total FRP).",
+      "total_detections": 263,
+      "total_frp_mw": 14286.5,
+      "max_frp_mw": 437.2,
+      "elev_min_m": 0.0,
+      "elev_max_m": 684.0,
+      "daily_stats": [
+        {
+          "date": "2025-07-15",
+          "n_viirs_detections": 20,
+          "active_pixels_375m": 19,
+          "total_frp_mw": 838.0,
+          "max_frp_mw": 90.4,
+          "tmax_c": 31.8,
+          "tmin_c": 22.0,
+          "wind_kmh": 24.4,
+          "wind_dir_deg": 56.0,
+          "rh_min_pct": 29.0,
+          "precip_mm": 0.0
+        },
+        {
+          "date": "2025-07-16",
+          "n_viirs_detections": 240,
+          "active_pixels_375m": 174,
+          "total_frp_mw": 13434.4,
+          "max_frp_mw": 437.2,
+          "tmax_c": 30.1,
+          "tmin_c": 22.1,
+          "wind_kmh": 23.6,
+          "wind_dir_deg": 73.0,
+          "rh_min_pct": 32.0,
+          "precip_mm": 0.0
+        },
+        {
+          "date": "2025-07-17",
+          "n_viirs_detections": 3,
+          "active_pixels_375m": 3,
+          "total_frp_mw": 14.1,
+          "max_frp_mw": 11.5,
+          "tmax_c": 30.0,
+          "tmin_c": 20.2,
+          "wind_kmh": 17.1,
+          "wind_dir_deg": 97.0,
+          "rh_min_pct": 39.0,
+          "precip_mm": 0.0
+        }
+      ],
+      "triplet_indices": [
+        1
+      ]
+    },
+    {
+      "id": "sakarya_bilecik_tarakli_2025",
+      "name_tr": "Sakarya / Bilecik (Taraklı / Geyve / Göynük)",
+      "name_en": "Sakarya / Bilecik (Tarakli / Geyve / Goynuk)",
+      "region_tr": "Batı Karadeniz Geçidi",
+      "region_en": "NW Anatolian Ridge",
+      "lat": 40.358,
+      "lon": 30.388,
+      "days": [
+        "2025-06-27",
+        "2025-06-28",
+        "2025-06-29"
+      ],
+      "summary_tr": "Dik orman vadilerinde il sınırı aşan Haziran 2025 büyük orman yangını (11.382 MW toplam FRP).",
+      "summary_en": "Cross-province June 2025 ridge-and-valley forest wildfire (11,382 MW total FRP).",
+      "total_detections": 391,
+      "total_frp_mw": 11381.3,
+      "max_frp_mw": 541.2,
+      "elev_min_m": 0.0,
+      "elev_max_m": 1501.0,
+      "daily_stats": [
+        {
+          "date": "2025-06-27",
+          "n_viirs_detections": 148,
+          "active_pixels_375m": 123,
+          "total_frp_mw": 4152.2,
+          "max_frp_mw": 255.0,
+          "tmax_c": 32.6,
+          "tmin_c": 15.4,
+          "wind_kmh": 20.7,
+          "wind_dir_deg": 25.0,
+          "rh_min_pct": 18.0,
+          "precip_mm": 0.0
+        },
+        {
+          "date": "2025-06-28",
+          "n_viirs_detections": 216,
+          "active_pixels_375m": 172,
+          "total_frp_mw": 7160.2,
+          "max_frp_mw": 541.2,
+          "tmax_c": 27.5,
+          "tmin_c": 14.1,
+          "wind_kmh": 20.7,
+          "wind_dir_deg": 4.0,
+          "rh_min_pct": 20.0,
+          "precip_mm": 0.0
+        },
+        {
+          "date": "2025-06-29",
+          "n_viirs_detections": 27,
+          "active_pixels_375m": 25,
+          "total_frp_mw": 68.8,
+          "max_frp_mw": 7.3,
+          "tmax_c": 20.8,
+          "tmin_c": 12.5,
+          "wind_kmh": 23.1,
+          "wind_dir_deg": 353.0,
+          "rh_min_pct": 51.0,
+          "precip_mm": 3.7
+        }
+      ],
+      "triplet_indices": [
+        2
+      ]
+    },
+    {
+      "id": "bilecik_osmaneli_geyve_2025",
+      "name_tr": "Bilecik / Sakarya (Osmaneli / Geyve 2. Dalga)",
+      "name_en": "Bilecik / Sakarya (Osmaneli / Geyve Wave 2)",
+      "region_tr": "Sakarya Vadisi",
+      "region_en": "Sakarya Valley",
+      "lat": 40.413,
+      "lon": 30.111,
+      "days": [
+        "2025-07-21",
+        "2025-07-22",
+        "2025-07-23",
+        "2025-07-24"
+      ],
+      "summary_tr": "Temmuz sonunda 4 gün boyunca aktif cephe genişleten vadi yangını (7.766 MW toplam FRP).",
+      "summary_en": "Four-day late-July valley wildfire with sustained active front expansion (7,766 MW total FRP).",
+      "total_detections": 323,
+      "total_frp_mw": 7704.3,
+      "max_frp_mw": 263.4,
+      "elev_min_m": 20.0,
+      "elev_max_m": 1276.0,
+      "daily_stats": [
+        {
+          "date": "2025-07-21",
+          "n_viirs_detections": 167,
+          "active_pixels_375m": 109,
+          "total_frp_mw": 5773.1,
+          "max_frp_mw": 263.4,
+          "tmax_c": 31.8,
+          "tmin_c": 16.8,
+          "wind_kmh": 13.2,
+          "wind_dir_deg": 33.0,
+          "rh_min_pct": 19.0,
+          "precip_mm": 0.0
+        },
+        {
+          "date": "2025-07-22",
+          "n_viirs_detections": 96,
+          "active_pixels_375m": 86,
+          "total_frp_mw": 911.3,
+          "max_frp_mw": 227.4,
+          "tmax_c": 36.0,
+          "tmin_c": 16.7,
+          "wind_kmh": 11.7,
+          "wind_dir_deg": 46.0,
+          "rh_min_pct": 15.0,
+          "precip_mm": 0.0
+        },
+        {
+          "date": "2025-07-23",
+          "n_viirs_detections": 30,
+          "active_pixels_375m": 30,
+          "total_frp_mw": 366.1,
+          "max_frp_mw": 55.8,
+          "tmax_c": 36.5,
+          "tmin_c": 19.4,
+          "wind_kmh": 15.5,
+          "wind_dir_deg": 29.0,
+          "rh_min_pct": 15.0,
+          "precip_mm": 0.0
+        },
+        {
+          "date": "2025-07-24",
+          "n_viirs_detections": 30,
+          "active_pixels_375m": 26,
+          "total_frp_mw": 653.8,
+          "max_frp_mw": 143.5,
+          "tmax_c": 36.1,
+          "tmin_c": 20.4,
+          "wind_kmh": 16.4,
+          "wind_dir_deg": 26.0,
+          "rh_min_pct": 18.0,
+          "precip_mm": 0.0
+        }
+      ],
+      "triplet_indices": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "karabuk_safranbolu_ovacik_2025",
+      "name_tr": "Karabük (Safranbolu / Ovacık)",
+      "name_en": "Karabuk (Safranbolu / Ovacik)",
+      "region_tr": "Batı Karadeniz Ormanları",
+      "region_en": "Western Black Sea Forests",
+      "lat": 41.09,
+      "lon": 32.775,
+      "days": [
+        "2025-07-23",
+        "2025-07-24",
+        "2025-07-25",
+        "2025-07-26",
+        "2025-07-27"
+      ],
+      "summary_tr": "5 gün kesintisiz yanan en uzun çok-günlü Temmuz 2025 orman yangını (6.350 MW, 425 VIIRS tespiti).",
+      "summary_en": "Longest continuous multi-day forest wildfire of July 2025 (5 active days, 6,350 MW, 425 VIIRS hits).",
+      "total_detections": 437,
+      "total_frp_mw": 6380.2,
+      "max_frp_mw": 284.4,
+      "elev_min_m": 196.0,
+      "elev_max_m": 1606.0,
+      "daily_stats": [
+        {
+          "date": "2025-07-23",
+          "n_viirs_detections": 62,
+          "active_pixels_375m": 52,
+          "total_frp_mw": 365.9,
+          "max_frp_mw": 22.6,
+          "tmax_c": 34.5,
+          "tmin_c": 12.7,
+          "wind_kmh": 14.1,
+          "wind_dir_deg": 359.0,
+          "rh_min_pct": 15.0,
+          "precip_mm": 0.0
+        },
+        {
+          "date": "2025-07-24",
+          "n_viirs_detections": 67,
+          "active_pixels_375m": 60,
+          "total_frp_mw": 554.6,
+          "max_frp_mw": 46.8,
+          "tmax_c": 34.7,
+          "tmin_c": 16.7,
+          "wind_kmh": 16.3,
+          "wind_dir_deg": 352.0,
+          "rh_min_pct": 17.0,
+          "precip_mm": 0.0
+        },
+        {
+          "date": "2025-07-25",
+          "n_viirs_detections": 117,
+          "active_pixels_375m": 98,
+          "total_frp_mw": 4009.0,
+          "max_frp_mw": 284.4,
+          "tmax_c": 32.3,
+          "tmin_c": 16.7,
+          "wind_kmh": 11.7,
+          "wind_dir_deg": 23.0,
+          "rh_min_pct": 17.0,
+          "precip_mm": 0.0
+        },
+        {
+          "date": "2025-07-26",
+          "n_viirs_detections": 88,
+          "active_pixels_375m": 62,
+          "total_frp_mw": 1063.4,
+          "max_frp_mw": 73.0,
+          "tmax_c": 32.8,
+          "tmin_c": 13.8,
+          "wind_kmh": 15.3,
+          "wind_dir_deg": 38.0,
+          "rh_min_pct": 13.0,
+          "precip_mm": 0.0
+        },
+        {
+          "date": "2025-07-27",
+          "n_viirs_detections": 103,
+          "active_pixels_375m": 81,
+          "total_frp_mw": 387.4,
+          "max_frp_mw": 17.6,
+          "tmax_c": 37.8,
+          "tmin_c": 11.6,
+          "wind_kmh": 10.6,
+          "wind_dir_deg": 13.0,
+          "rh_min_pct": 11.0,
+          "precip_mm": 0.0
+        }
+      ],
+      "triplet_indices": [
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "bursa_orhaneli_harmancik_2025",
+      "name_tr": "Bursa (Orhaneli / Harmancık)",
+      "name_en": "Bursa (Orhaneli / Harmancik)",
+      "region_tr": "Uludağ Güneyi",
+      "region_en": "Southern Uludag Slopes",
+      "lat": 39.729,
+      "lon": 29.08,
+      "days": [
+        "2025-07-27",
+        "2025-07-28",
+        "2025-07-29"
+      ],
+      "summary_tr": "Uludağ güney eteklerinde yüksek eğimli kızılçam-karaçam orman yangını (4.840 MW, zirve 368,5 MW).",
+      "summary_en": "High-slope pine forest wildfire on the southern Uludag massif (4,840 MW, peak 368.5 MW).",
+      "total_detections": 141,
+      "total_frp_mw": 4839.8,
+      "max_frp_mw": 368.5,
+      "elev_min_m": 303.0,
+      "elev_max_m": 1496.0,
+      "daily_stats": [
+        {
+          "date": "2025-07-27",
+          "n_viirs_detections": 80,
+          "active_pixels_375m": 75,
+          "total_frp_mw": 3885.1,
+          "max_frp_mw": 368.5,
+          "tmax_c": 37.2,
+          "tmin_c": 15.3,
+          "wind_kmh": 14.4,
+          "wind_dir_deg": 48.0,
+          "rh_min_pct": 12.0,
+          "precip_mm": 0.0
+        },
+        {
+          "date": "2025-07-28",
+          "n_viirs_detections": 46,
+          "active_pixels_375m": 43,
+          "total_frp_mw": 893.9,
+          "max_frp_mw": 153.6,
+          "tmax_c": 37.1,
+          "tmin_c": 18.9,
+          "wind_kmh": 17.2,
+          "wind_dir_deg": 289.0,
+          "rh_min_pct": 12.0,
+          "precip_mm": 0.0
+        },
+        {
+          "date": "2025-07-29",
+          "n_viirs_detections": 15,
+          "active_pixels_375m": 12,
+          "total_frp_mw": 60.9,
+          "max_frp_mw": 26.1,
+          "tmax_c": 34.4,
+          "tmin_c": 18.3,
+          "wind_kmh": 10.9,
+          "wind_dir_deg": 245.0,
+          "rh_min_pct": 18.0,
+          "precip_mm": 0.0
+        }
+      ],
+      "triplet_indices": [
+        8
+      ]
+    },
+    {
+      "id": "izmir_odemis_beydag_2025",
+      "name_tr": "İzmir (Ödemiş / Tosunlar / Beydağ)",
+      "name_en": "Izmir (Odemis / Tosunlar / Beydag)",
+      "region_tr": "Küçük Menderes Dağları",
+      "region_en": "Kucuk Menderes Mountains",
+      "lat": 38.303,
+      "lon": 27.909,
+      "days": [
+        "2025-07-01",
+        "2025-07-02",
+        "2025-07-03",
+        "2025-07-04"
+      ],
+      "summary_tr": "Temmuz başında 4 gün boyunca dağlık arazide yayılan İzmir iç kesim yangını (2.082 MW, 206 tespit).",
+      "summary_en": "Four-day inland mountainous Izmir wildfire across steep ridges (2,082 MW, 206 detections).",
+      "total_detections": 188,
+      "total_frp_mw": 2039.0,
+      "max_frp_mw": 182.2,
+      "elev_min_m": 0.0,
+      "elev_max_m": 1843.0,
+      "daily_stats": [
+        {
+          "date": "2025-07-01",
+          "n_viirs_detections": 6,
+          "active_pixels_375m": 6,
+          "total_frp_mw": 41.4,
+          "max_frp_mw": 12.1,
+          "tmax_c": 33.2,
+          "tmin_c": 18.8,
+          "wind_kmh": 26.7,
+          "wind_dir_deg": 6.0,
+          "rh_min_pct": 21.0,
+          "precip_mm": 0.0
+        },
+        {
+          "date": "2025-07-02",
+          "n_viirs_detections": 38,
+          "active_pixels_375m": 35,
+          "total_frp_mw": 278.0,
+          "max_frp_mw": 25.0,
+          "tmax_c": 32.3,
+          "tmin_c": 19.3,
+          "wind_kmh": 27.6,
+          "wind_dir_deg": 11.0,
+          "rh_min_pct": 14.0,
+          "precip_mm": 0.0
+        },
+        {
+          "date": "2025-07-03",
+          "n_viirs_detections": 102,
+          "active_pixels_375m": 84,
+          "total_frp_mw": 1492.4,
+          "max_frp_mw": 182.2,
+          "tmax_c": 31.5,
+          "tmin_c": 15.7,
+          "wind_kmh": 20.7,
+          "wind_dir_deg": 18.0,
+          "rh_min_pct": 13.0,
+          "precip_mm": 0.0
+        },
+        {
+          "date": "2025-07-04",
+          "n_viirs_detections": 42,
+          "active_pixels_375m": 37,
+          "total_frp_mw": 227.2,
+          "max_frp_mw": 12.9,
+          "tmax_c": 32.2,
+          "tmin_c": 17.5,
+          "wind_kmh": 17.4,
+          "wind_dir_deg": 14.0,
+          "rh_min_pct": 14.0,
+          "precip_mm": 0.0
+        }
+      ],
+      "triplet_indices": [
+        9,
+        10
+      ]
+    }
+  ]
+}
